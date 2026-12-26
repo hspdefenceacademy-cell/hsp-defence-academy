@@ -239,11 +239,11 @@
       </header>
 
       <!-- Main Scroll Content -->
-      <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-6 py-5 pb-40 sm:pb-28 lg:pb-10 space-y-6"></main>
+      <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-6 py-5 pb-28 lg:pb-10 space-y-6"></main>
     </div>
 
     <!-- Mobile Bottom App Bar -->
-    <nav id="mobile-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--card)] border-t border-[var(--border)] px-2 py-2.5 grid grid-cols-3 sm:grid-cols-6 gap-2"></nav>
+    <nav id="mobile-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--card)] border-t border-[var(--border)] px-1.5 py-2 grid grid-cols-6 gap-1"></nav>
   </div>
 
   <!-- Toast -->
@@ -800,9 +800,9 @@
         const col = navColors[item.id] || "#C8962E";
         const active = state.tab === item.id;
         return `
-          <button onclick="switchTab('${item.id}')" class="flex flex-col items-center justify-center py-3 px-2 rounded-2xl font-extrabold transition shadow-sm" style="${active ? `background:${col}; color:#FFFFFF;` : `background:${col}1F; color:${col}; border: 1.5px solid ${col}44;`}">
-            <svg class="w-8 h-8 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
-            <span class="whitespace-nowrap leading-tight" style="font-size: 14px;">${t(item.key).split(" ")[0]}</span>
+          <button onclick="switchTab('${item.id}')" class="flex flex-col items-center justify-center py-2 px-0.5 rounded-xl font-bold transition shadow-xs" style="${active ? `background:${col}; color:#FFFFFF;` : `background:${col}18; color:${col};`}">
+            <svg class="w-6 h-6 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+            <span class="truncate max-w-full leading-tight" style="font-size: 12px;">${t(item.key).split(" ")[0]}</span>
           </button>
         `;
       }).join("");
@@ -892,14 +892,14 @@
       const ebookCnt = PDF_LIBRARY.filter(p => p.format === "e-Book" || p.type === "paid").length;
 
       const quickTiles = [
-        { label: state.lang === 'hi' ? "फ्री कोर्स" : "Free Courses", sub: `${freeCourseCnt} ${freeCourseCnt === 1 ? 'Batch' : 'Batches'}`, color: "#1F8A5B", action: "switchTab('courses', { courseFilter: 'free' })", icon: "▶" },
-        { label: state.lang === 'hi' ? "पेड बैच" : "Paid Batches", sub: `${paidCourseCnt} ${paidCourseCnt === 1 ? 'Batch' : 'Batches'}`, color: "#C8962E", action: "switchTab('courses', { courseFilter: 'paid' })", icon: "★" },
-        { label: state.lang === 'hi' ? "फ्री मॉक टेस्ट" : "Free Tests", sub: `${freeTestCnt} ${freeTestCnt === 1 ? 'Test' : 'Tests'}`, color: "#1F8A5B", action: "switchTab('tests', { testFilter: 'free' })", icon: "✎" },
-        { label: state.lang === 'hi' ? "पेड टेस्ट सीरीज़" : "Paid Series", sub: `${paidTestCnt} ${paidTestCnt === 1 ? 'Test' : 'Tests'}`, color: "#2F5233", action: "switchTab('tests', { testFilter: 'paid' })", icon: "▤" },
-        { label: state.lang === 'hi' ? "डेली लाइव क्विज़" : "Daily Quiz", sub: `${quizQCnt > 0 ? quizQCnt + ' Qs' : '0 Quizzes'}`, color: "#C0392B", action: "switchTab('quiz')", icon: "⚡" },
-        { label: state.lang === 'hi' ? "सरकारी जॉब" : "Govt Jobs", sub: `${JOB_UPDATES.length} Updates`, color: "#1E3A5F", action: "switchTab('jobs')", icon: "◉" },
-        { label: state.lang === 'hi' ? "फ्री PDF नोट्स" : "Free PDFs", sub: `${freePdfCnt} PDFs`, color: "#1F8A5B", action: "switchTab('pdfs', { pdfFilter: 'free' })", icon: "⤓" },
-        { label: state.lang === 'hi' ? "पेड ई-बुक्स" : "e-Books", sub: `${ebookCnt} e-Books`, color: "#C97A16", action: "switchTab('pdfs', { pdfFilter: 'ebook' })", icon: "▣" }
+        { label: state.lang === 'hi' ? "फ्री कोर्स" : "Free Courses", sub: `${freeCourseCnt} ${freeCourseCnt === 1 ? 'Batch' : 'Batches'}`, color: "#16A34A", action: "switchTab('courses', { courseFilter: 'free' })", icon: "▶" },
+        { label: state.lang === 'hi' ? "पेड बैच" : "Paid Batches", sub: `${paidCourseCnt} ${paidCourseCnt === 1 ? 'Batch' : 'Batches'}`, color: "#D97706", action: "switchTab('courses', { courseFilter: 'paid' })", icon: "★" },
+        { label: state.lang === 'hi' ? "फ्री मॉक टेस्ट" : "Free Tests", sub: `${freeTestCnt} ${freeTestCnt === 1 ? 'Test' : 'Tests'}`, color: "#0284C7", action: "switchTab('tests', { testFilter: 'free' })", icon: "✎" },
+        { label: state.lang === 'hi' ? "पेड टेस्ट सीरीज़" : "Paid Series", sub: `${paidTestCnt} ${paidTestCnt === 1 ? 'Test' : 'Tests'}`, color: "#4338CA", action: "switchTab('tests', { testFilter: 'paid' })", icon: "▤" },
+        { label: state.lang === 'hi' ? "डेली लाइव क्विज़" : "Daily Quiz", sub: `${quizQCnt > 0 ? quizQCnt + ' Qs' : '0 Quizzes'}`, color: "#DC2626", action: "switchTab('quiz')", icon: "⚡" },
+        { label: state.lang === 'hi' ? "सरकारी जॉब" : "Govt Jobs", sub: `${JOB_UPDATES.length} Updates`, color: "#1D4ED8", action: "switchTab('jobs')", icon: "◉" },
+        { label: state.lang === 'hi' ? "फ्री PDF नोट्स" : "Free PDFs", sub: `${freePdfCnt} PDFs`, color: "#0F766E", action: "switchTab('pdfs', { pdfFilter: 'free' })", icon: "⤓" },
+        { label: state.lang === 'hi' ? "पेड ई-बुक्स" : "e-Books", sub: `${ebookCnt} e-Books`, color: "#EA580C", action: "switchTab('pdfs', { pdfFilter: 'ebook' })", icon: "▣" }
       ];
 
       const featured = COURSES.slice(0, 3);
@@ -950,16 +950,16 @@
             `).join("")}
           </section>
 
-          <!-- Quick Access Tiles -->
-          <section class="space-y-3">
-            <h2 class="text-base font-bold">${t('quick_access')}</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Quick Access Tiles (2x Large Colorful Cards) -->
+          <section class="space-y-3.5">
+            <h2 class="text-lg font-extrabold">${t('quick_access')}</h2>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
               ${quickTiles.map(tile => `
-                <button onclick="${tile.action}" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-center gap-3 text-left card-hover">
-                  <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-base font-bold shrink-0" style="background: ${tile.color};">${tile.icon}</div>
+                <button onclick="${tile.action}" class="rounded-2xl p-5 sm:p-6 min-h-[126px] flex flex-col items-center justify-center gap-3 text-center text-white shadow-md transition hover:scale-[1.02] hover:opacity-95" style="background: ${tile.color};">
+                  <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-white text-2xl sm:text-3xl font-bold shrink-0" style="background: rgba(255,255,255,0.22);">${tile.icon}</div>
                   <div class="min-w-0">
-                    <div class="text-sm font-semibold truncate">${tile.label}</div>
-                    <div class="text-xs text-[var(--muted-foreground)]">${tile.sub}</div>
+                    <div class="text-base sm:text-lg font-extrabold leading-tight">${tile.label}</div>
+                    <div class="text-xs sm:text-sm font-semibold text-white/90 mt-1">${tile.sub}</div>
                   </div>
                 </button>
               `).join("")}
