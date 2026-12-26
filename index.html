@@ -2082,6 +2082,17 @@
       try {
         localStorage.setItem(CATALOG_KEY, JSON.stringify({ COURSES, JOB_UPDATES, PDF_LIBRARY, QUIZ_SETS }));
       } catch {}
+      if (typeof isSupabaseReady === "function" && isSupabaseReady() && state.sessionRole === "admin" && state.sbAccessToken) {
+        sbFetch("/rest/v1/catalog_store", {
+          method: "POST",
+          headers: { "Prefer": "resolution=merge-duplicates" },
+          body: JSON.stringify({
+            id: "main",
+            payload: { COURSES, JOB_UPDATES, PDF_LIBRARY, QUIZ_SETS },
+            updated_at: new Date().toISOString()
+          })
+        }).catch(() => {});
+      }
     }
 
     function loadAuthStore() {
@@ -2260,8 +2271,8 @@
           ${authModalMode === 'student_login' ? `
             <form onsubmit="handleStudentLogin(event)" class="space-y-3">
               <div>
-                <label class="text-xs text-[var(--muted-foreground)] block mb-1">Email / Mobile ID</label>
-                <input id="sl-email" type="text" required placeholder="e.g. arjun@student.in" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">Email Address</label>
+                <input id="sl-email" type="email" required placeholder="e.g. student@gmail.com" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
               </div>
               <div>
                 <label class="text-xs text-[var(--muted-foreground)] block mb-1">Password</label>
@@ -2279,8 +2290,8 @@
                 <input id="ss-name" type="text" required placeholder="e.g. Rohit Kumar" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
               </div>
               <div>
-                <label class="text-xs text-[var(--muted-foreground)] block mb-1">Email / Mobile ID</label>
-                <input id="ss-email" type="text" required placeholder="e.g. rohit@student.in" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">Email Address</label>
+                <input id="ss-email" type="email" required placeholder="e.g. student@gmail.com" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
               </div>
               <div>
                 <label class="text-xs text-[var(--muted-foreground)] block mb-1">Create Password (min 6 chars)</label>
@@ -2340,6 +2351,7 @@
     function showAuthErr(msg) {
       const el = document.getElementById("auth-err");
       if (!el) return;
+      el.style.color = "var(--hsp-crimson)";
       el.textContent = msg;
       el.classList.remove("hidden");
     }
@@ -3234,6 +3246,12 @@
         showToast("Payment request marked Rejected.");
       }
       saveState();
+      if (isSupabaseReady() && state.sbAccessToken) {
+        sbFetch("/rest/v1/payment_requests?id=eq." + encodeURIComponent(reqId), {
+          method: "PATCH",
+          body: JSON.stringify({ status: decision })
+        }).catch(() => {});
+      }
       renderAll();
     }
 
@@ -3493,7 +3511,7 @@
 
 
 
-    // Auto-bridge auth actions to Supabase Auth when configured
+    // Auto-bridge auth actions to Supabase Auth when configured (hardened)
     const _origStudentSignup = handleStudentSignup;
     handleStudentSignup = async function(e) {
       if (!isSupabaseReady()) return _origStudentSignup(e);
@@ -3501,31 +3519,50 @@
       const name = document.getElementById("ss-name").value.trim();
       const email = document.getElementById("ss-email").value.trim().toLowerCase();
       const pass = document.getElementById("ss-pass").value;
+      if (!email.includes("@")) return showAuthErr("Please enter a valid email address (e.g. name@gmail.com).");
       try {
         const res = await sbFetch("/auth/v1/signup", {
           method: "POST",
           body: JSON.stringify({ email, password: pass, data: { name } })
         });
         const data = await res.json();
-        if (!res.ok) return showAuthErr(data.msg || data.error_description || "Signup failed.");
+        if (!res.ok) {
+          const msg = data.msg || data.error_description || data.message || "Signup failed.";
+          return showAuthErr(msg);
+        }
         if (data.access_token) {
           state.sbAccessToken = data.access_token;
           state.sbUserId = data.user?.id || "";
           await sbFetch("/rest/v1/profiles", {
             method: "POST",
             headers: { "Prefer": "resolution=merge-duplicates" },
-            body: JSON.stringify({ id: state.sbUserId, name, email, target_exam: state.userExam || "NDA / CDS" })
+            body: JSON.stringify({
+              id: state.sbUserId,
+              name,
+              email,
+              target_exam: state.userExam || "NDA / CDS",
+              last_seen: new Date().toISOString()
+            })
           }).catch(() => {});
+          state.sessionRole = "student";
+          state.sessionEmail = email;
+          state.userName = name;
+          saveState();
+          closeModal();
+          renderAll();
+          showToast("Cloud student account created & logged in!");
+        } else {
+          // Email confirmation is ON in Supabase — do not create a broken half-logged-in session
+          const errEl = document.getElementById("auth-err");
+          if (errEl) {
+            errEl.style.color = "var(--hsp-emerald)";
+            errEl.textContent = "Account created! Please check your email inbox (or Spam) and click the confirmation link, then log in.";
+            errEl.classList.remove("hidden");
+          }
+          showToast("Confirm your email to complete signup!");
         }
-        state.sessionRole = "student";
-        state.sessionEmail = email;
-        state.userName = name;
-        saveState();
-        closeModal();
-        renderAll();
-        showToast(data.access_token ? "Cloud student account created!" : "Check your email to confirm account.");
       } catch {
-        showAuthErr("Could not reach Supabase Auth.");
+        showAuthErr("Could not reach Supabase Auth. Check your internet connection.");
       }
     };
 
@@ -3541,18 +3578,43 @@
           body: JSON.stringify({ email, password: pass })
         });
         const data = await res.json();
-        if (!res.ok) return showAuthErr(data.error_description || data.msg || "Invalid login credentials.");
+        if (!res.ok) {
+          const raw = (data.error_description || data.msg || data.message || "").toLowerCase();
+          if (raw.includes("confirm")) {
+            return showAuthErr("Please confirm your email first (check Inbox/Spam).");
+          }
+          // Try local fallback if student had registered locally earlier
+          const store = loadAuthStore();
+          const localAcc = (store.students || []).find(s => s.email === email);
+          if (localAcc) {
+            const h = await hashSecret(pass, localAcc.salt);
+            if (h === localAcc.hash) return _origStudentLogin(e);
+          }
+          return showAuthErr(data.error_description || data.msg || "Invalid email or password.");
+        }
         state.sbAccessToken = data.access_token;
         state.sbUserId = data.user?.id || "";
         state.sessionRole = "student";
         state.sessionEmail = email;
         state.userName = data.user?.user_metadata?.name || email.split("@")[0];
+        // Ensure student profile exists in public.profiles even if signup required email confirm
+        sbFetch("/rest/v1/profiles", {
+          method: "POST",
+          headers: { "Prefer": "resolution=merge-duplicates" },
+          body: JSON.stringify({
+            id: state.sbUserId,
+            name: state.userName,
+            email,
+            target_exam: state.userExam || "NDA / CDS",
+            last_seen: new Date().toISOString()
+          })
+        }).catch(() => {});
         saveState();
         closeModal();
         renderAll();
-        showToast("Logged in via Supabase!");
+        showToast("Logged in! Welcome, " + state.userName);
       } catch {
-        showAuthErr("Could not reach Supabase Auth.");
+        showAuthErr("Could not reach Supabase Auth. Check your internet connection.");
       }
     };
 
@@ -3568,14 +3630,33 @@
           body: JSON.stringify({ email, password: pass })
         });
         const data = await res.json();
-        if (!res.ok) return _origAdminLogin(e); // fallback to local admin check if user hasn't signed up in Supabase yet
+        if (!res.ok) {
+          const raw = (data.error_description || data.msg || data.message || "").toLowerCase();
+          if (raw.includes("confirm")) {
+            return showAuthErr("Admin email not confirmed yet — check Inbox/Spam or disable 'Confirm email' in Supabase Auth.");
+          }
+          return _origAdminLogin(e); // fallback to local admin credentials if set locally
+        }
         state.sbAccessToken = data.access_token;
         state.sbUserId = data.user?.id || "";
         const adCheck = await sbFetch("/rest/v1/admins?select=user_id&limit=1");
+        if (adCheck.status === 404) {
+          // Table missing — allow user into panel with clear warning so they can see instructions
+          state.sessionRole = "admin";
+          state.sessionEmail = email;
+          state.tab = "admin";
+          state.adminSub = "analytics";
+          cloudCache.statusMsg = "Supabase connected, but tables are missing (HTTP 404). Paste & Run supabase_schema.sql in Supabase SQL Editor.";
+          saveState();
+          closeModal();
+          renderAll();
+          showToast("Run supabase_schema.sql in Supabase SQL Editor!");
+          return;
+        }
         const adRows = adCheck.ok ? await adCheck.json() : [];
         if (!adRows.length) {
           state.sbAccessToken = "";
-          return showAuthErr("Signed in, but this email is not added to public.admins table yet.");
+          return showAuthErr("Signed in, but this email is not in public.admins yet. Run the INSERT INTO public.admins SQL once.");
         }
         state.sessionRole = "admin";
         state.sessionEmail = email;
