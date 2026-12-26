@@ -839,32 +839,35 @@
       return str.toLowerCase().includes(state.search.trim().toLowerCase());
     }
 
-    function courseCardHTML(c) {
+    function courseCardHTML(c, isWide = false) {
       const isEnrolled = state.enrolledCourses.includes(c.id);
       const title = state.lang === "hi" ? c.titleHi : c.title;
       return `
-        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col card-hover">
-          <div onclick="openCourseModal('${c.id}')" class="p-4 text-white relative cursor-pointer" style="background: linear-gradient(135deg, ${c.accent} 0%, #151B16 100%);">
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex ${isWide ? 'flex-col md:flex-row' : 'flex-col'} shadow-sm card-hover">
+          <div onclick="openCourseModal('${c.id}')" class="${isWide ? 'md:w-3/5 p-6 sm:p-7 flex flex-col justify-between' : 'p-5'} text-white relative cursor-pointer" style="background: linear-gradient(135deg, ${c.accent} 0%, #151B16 100%);">
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-black/35">${c.exam}</span>
-              <span class="text-xs font-bold px-2 py-0.5 rounded-md ${c.type === 'free' ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-neutral-900'}">${c.type === 'free' ? t('free') : '₹' + c.price}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-black/35">${c.exam}</span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-md ${c.type === 'free' ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-neutral-900'}">${c.type === 'free' ? t('free') : '₹' + c.price}</span>
             </div>
-            <h3 class="font-bold text-base leading-snug line-clamp-2 min-h-[2.75rem]">${title}</h3>
-            <div class="mt-2 text-xs text-white/85 flex items-center justify-between gap-2"><span>${c.instructor}</span>${c.isRealYouTube ? `<span class="px-1.5 py-0.5 rounded bg-black/35 text-[11px] font-semibold">Math • Science • GK</span>` : ""}</div>
+            <h3 class="font-extrabold ${isWide ? 'text-xl sm:text-2xl' : 'text-lg min-h-[3rem]'} leading-snug">${title}</h3>
+            <div class="mt-2.5 text-sm text-white/90 flex flex-wrap items-center justify-between gap-2">
+              <span class="font-semibold">${c.instructor}</span>
+              ${c.isRealYouTube ? `<div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-lg bg-amber-500/90 text-white text-xs font-bold">Math (61)</span><span class="px-2.5 py-1 rounded-lg bg-emerald-600/90 text-white text-xs font-bold">Science (9)</span><span class="px-2.5 py-1 rounded-lg bg-sky-600/90 text-white text-xs font-bold">GK &amp; GS (11)</span></div>` : ""}
+            </div>
           </div>
-          <div class="p-4 flex-1 flex flex-col gap-3">
-            <div class="grid grid-cols-3 gap-2 text-center text-xs py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-              <div><div class="font-semibold tabular">${c.lectures}</div><div class="text-[var(--muted-foreground)]">Classes</div></div>
-              <div><div class="font-semibold tabular">${c.hours}</div><div class="text-[var(--muted-foreground)]">Content</div></div>
-              <div><div class="font-semibold tabular">★ ${c.rating}</div><div class="text-[var(--muted-foreground)]">${c.students}</div></div>
+          <div class="${isWide ? 'md:w-2/5 p-6 flex flex-col justify-between' : 'p-5 flex-1 flex flex-col'} gap-4">
+            <div class="grid grid-cols-3 gap-2.5 text-center py-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div><div class="font-extrabold ${isWide ? 'text-lg' : 'text-base'} tabular">${c.lectures}</div><div class="text-xs text-[var(--muted-foreground)]">Classes</div></div>
+              <div><div class="font-extrabold ${isWide ? 'text-sm sm:text-base' : 'text-sm'} tabular">${c.hours}</div><div class="text-xs text-[var(--muted-foreground)]">Content</div></div>
+              <div><div class="font-extrabold ${isWide ? 'text-lg' : 'text-base'} tabular">★ ${c.rating}</div><div class="text-xs text-[var(--muted-foreground)]">${c.students}</div></div>
             </div>
-            <div class="mt-auto flex items-center justify-between gap-2 pt-1">
+            <div class="mt-auto flex items-center justify-between gap-3 pt-1">
               <div>
                 ${c.type === 'free'
-                  ? `<span class="font-bold text-sm" style="color: var(--hsp-emerald);">${t('free')}</span>`
-                  : `<span class="font-bold text-base tabular">₹${c.price}</span> <span class="text-xs line-through text-[var(--muted-foreground)] tabular">₹${c.mrp}</span>`}
+                  ? `<span class="font-extrabold ${isWide ? 'text-lg' : 'text-base'}" style="color: var(--hsp-emerald);">${t('free')}</span>`
+                  : `<span class="font-extrabold text-lg tabular">₹${c.price}</span> <span class="text-xs line-through text-[var(--muted-foreground)] tabular">₹${c.mrp}</span>`}
               </div>
-              <button onclick="openCourseModal('${c.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${isEnrolled ? 'btn-olive' : 'btn-gold'}">
+              <button onclick="openCourseModal('${c.id}')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition shadow-sm ${isEnrolled ? 'btn-olive' : 'btn-gold'}">
                 ${isEnrolled ? t('enrolled') + ' ✓' : (c.type === 'free' ? t('start_free') : t('enroll_now'))}
               </button>
             </div>
@@ -966,14 +969,14 @@
             </div>
           </section>
 
-          <!-- Featured Courses -->
-          <section class="space-y-3">
+          <!-- Featured Courses (Full-width & Large when 1-2 batches) -->
+          <section class="space-y-3.5">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold">${t('featured_courses')}</h2>
-              <button onclick="switchTab('courses')" class="text-xs font-semibold hover:underline" style="color: var(--hsp-gold);">${t('view_all')} →</button>
+              <h2 class="text-lg font-extrabold">${t('featured_courses')}</h2>
+              <button onclick="switchTab('courses')" class="text-sm font-semibold hover:underline" style="color: var(--hsp-gold);">${t('view_all')} →</button>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              ${featured.map(courseCardHTML).join("")}
+            <div class="grid grid-cols-1 ${featured.length === 1 ? '' : (featured.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3')} gap-4">
+              ${featured.map(c => courseCardHTML(c, featured.length === 1)).join("")}
             </div>
           </section>
 
