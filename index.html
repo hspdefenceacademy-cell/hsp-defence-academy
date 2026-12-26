@@ -318,7 +318,7 @@
         type: "free",
         price: 0,
         mrp: 0,
-        instructor: "Deepanshu Sagar Sir",
+        instructor: "Dipanshu Sagar Sir",
         lectures: 81,
         hours: "Real Playlists",
         rating: 5.0,
@@ -326,7 +326,7 @@
         validity: "Lifetime",
         accent: "#2F5233",
         isRealYouTube: true,
-        summary: "100% Free complete batch by Deepanshu Sagar Sir with real YouTube playlists organized into Math, Science, and GK & GS sections for Airforce, Navy, Coastguard & Army aspirants.",
+        summary: "100% Free complete batch by Dipanshu Sagar Sir with real YouTube playlists organized into Math, Science, and GK & GS sections for Airforce, Navy, Coastguard & Army aspirants.",
         syllabus: [
           "Math Section — Tech. Maths One Shot & Rapid Revision (61 Videos)",
           "Science Section — Complete Defence Science Classes (9 Videos)",
@@ -391,7 +391,7 @@
         type: "free",
         price: 0,
         mrp: 0,
-        instructor: "Deepanshu Sagar Sir",
+        instructor: "Dipanshu Sagar Sir",
         lectures: 68,
         hours: "54 hrs",
         rating: 4.9,
@@ -409,7 +409,7 @@
         type: "paid",
         price: 1999,
         mrp: 4999,
-        instructor: "Deepanshu Sagar Sir",
+        instructor: "Dipanshu Sagar Sir",
         lectures: 185,
         hours: "210 hrs",
         rating: 4.8,
@@ -427,7 +427,7 @@
         type: "paid",
         price: 2499,
         mrp: 5999,
-        instructor: "Deepanshu Sagar Sir",
+        instructor: "Dipanshu Sagar Sir",
         lectures: 210,
         hours: "240 hrs",
         rating: 4.9,
@@ -445,7 +445,7 @@
         type: "paid",
         price: 999,
         mrp: 2499,
-        instructor: "Deepanshu Sagar Sir",
+        instructor: "Dipanshu Sagar Sir",
         lectures: 96,
         hours: "82 hrs",
         rating: 4.7,
@@ -463,7 +463,7 @@
         type: "free",
         price: 0,
         mrp: 0,
-        instructor: "Deepanshu Sagar Sir",
+        instructor: "Dipanshu Sagar Sir",
         lectures: 42,
         hours: "38 hrs",
         rating: 4.9,
@@ -481,7 +481,7 @@
         type: "paid",
         price: 699,
         mrp: 1999,
-        instructor: "Deepanshu Sagar Sir",
+        instructor: "Dipanshu Sagar Sir",
         lectures: 120,
         hours: "110 hrs",
         rating: 4.8,
@@ -499,7 +499,7 @@
         type: "free",
         price: 0,
         mrp: 0,
-        instructor: "Deepanshu Sagar Sir",
+        instructor: "Dipanshu Sagar Sir",
         lectures: 35,
         hours: "29 hrs",
         rating: 4.8,
@@ -517,7 +517,7 @@
         type: "paid",
         price: 849,
         mrp: 2199,
-        instructor: "Deepanshu Sagar Sir",
+        instructor: "Dipanshu Sagar Sir",
         lectures: 88,
         hours: "74 hrs",
         rating: 4.7,
@@ -1920,7 +1920,7 @@
           <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-3">
             <div class="min-w-0">
               <div class="font-bold text-sm truncate">${escapeHtml(title)}</div>
-              <div class="text-xs text-[var(--muted-foreground)]">Deepanshu Sagar Sir • HSP Defence Academy</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Dipanshu Sagar Sir • HSP Defence Academy</div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <a href="https://www.youtube.com/playlist?list=${encodeURIComponent(pid)}" target="_blank" rel="noopener noreferrer" class="btn-gold px-3 py-1.5 rounded-lg text-xs">Open on YouTube ↗</a>
@@ -1968,7 +1968,7 @@
                         <div class="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                           <div class="min-w-0">
                             <div class="text-xs font-semibold leading-snug">${escapeHtml(pl.name)}</div>
-                            <div class="text-xs text-[var(--muted-foreground)]">${pl.videos} Classes • Deepanshu Sagar Sir</div>
+                            <div class="text-xs text-[var(--muted-foreground)]">${pl.videos} Classes • Dipanshu Sagar Sir</div>
                           </div>
                           <div class="flex items-center gap-1.5 shrink-0">
                             <button type="button" onclick="openPlaylistPlayer('${pl.pid}', '${escapeHtml(pl.name).replace(/'/g, "&#39;")}')" class="btn-olive px-2.5 py-1.5 rounded-lg text-xs">Watch Here</button>
@@ -2469,8 +2469,8 @@
         if (Array.isArray(parsed.PDF_LIBRARY)) PDF_LIBRARY.splice(0, PDF_LIBRARY.length, ...parsed.PDF_LIBRARY);
         if (Array.isArray(parsed.QUIZ_SETS)) QUIZ_SETS.splice(0, QUIZ_SETS.length, ...parsed.QUIZ_SETS);
         COURSES.forEach(c => {
-          if (c.instructor && /HSP Sir|Capt\.|Maj\.|Er\. Rohit|Ankit Sir|HSP Reasoning|HSP Technical/i.test(c.instructor)) {
-            c.instructor = "Deepanshu Sagar Sir";
+          if (c.instructor && /d[e]{2}panshu|HSP Sir|Capt\.|Maj\.|Er\. Rohit|Ankit Sir|HSP Reasoning|HSP Technical/i.test(c.instructor)) {
+            c.instructor = "Dipanshu Sagar Sir";
           }
         });
         if (!COURSES.some(c => c.id === "c_real_anca")) {
@@ -2900,7 +2900,7 @@
                   <input id="ac-price" type="number" min="0" value="0" placeholder="Price (₹)" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
                   <input id="ac-lectures" type="number" min="1" value="30" placeholder="Classes" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
                 </div>
-                <input id="ac-inst" value="Deepanshu Sagar Sir" placeholder="Instructor" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <input id="ac-inst" value="Dipanshu Sagar Sir" placeholder="Instructor" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
                 <button type="submit" class="btn-gold w-full py-2.5 rounded-xl text-sm">+ Add Course</button>
               </form>
               <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl divide-y divide-[var(--border)] h-fit">
@@ -3302,7 +3302,7 @@
         type,
         price,
         mrp: type === "free" ? 0 : price * 2,
-        instructor: document.getElementById("ac-inst").value.trim() || "Deepanshu Sagar Sir",
+        instructor: document.getElementById("ac-inst").value.trim() || "Dipanshu Sagar Sir",
         lectures,
         hours: Math.round(lectures * 0.9) + " hrs",
         rating: 5.0,
