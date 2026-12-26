@@ -996,6 +996,13 @@
         razorpayLink: ""
       },
       paymentRequests: [],
+      localVisits: [],
+      supabaseConfig: {
+        url: "",
+        anonKey: ""
+      },
+      sbAccessToken: "",
+      sbUserId: "",
       userName: "Cadet Arjun",
       userExam: "NDA / CDS",
       xp: 420,
@@ -1029,6 +1036,8 @@
         merged.paymentConfig = { ...DEFAULT_STATE.paymentConfig, ...(parsed.paymentConfig || {}) };
         if (!merged.paymentConfig.whatsapp) merged.paymentConfig.whatsapp = "918937913561";
         if (!Array.isArray(merged.paymentRequests)) merged.paymentRequests = [];
+        if (!Array.isArray(merged.localVisits)) merged.localVisits = [];
+        merged.supabaseConfig = { ...DEFAULT_STATE.supabaseConfig, ...(parsed.supabaseConfig || {}) };
         return merged;
       } catch {
         return { ...DEFAULT_STATE };
@@ -2707,6 +2716,7 @@
         ["jobs", `Jobs (${JOB_UPDATES.length})`],
         ["pdfs", `PDFs (${PDF_LIBRARY.length})`],
         ["quiz", `Quiz Qs (${QUIZ_SETS[0]?.questions.length || 0})`],
+        ["analytics", "Visitors & Cloud"],
         ["payments", `Payments (${state.paymentRequests.filter(r => r.status === "Pending").length})`],
         ["auth", "Auth & Backup"]
       ];
@@ -2870,6 +2880,127 @@
               </div>
             </div>
           ` : ''}
+
+          ${state.adminSub === 'analytics' ? (() => {
+            const sbReady = isSupabaseReady();
+            const visitsSource = (sbReady && cloudCache.visits.length) ? cloudCache.visits : (state.localVisits || []);
+            const studentsSource = (sbReady && cloudCache.students.length) ? cloudCache.students : (store.students || []);
+            const todayStr = new Date().toISOString().slice(0, 10);
+            const todayCount = visitsSource.filter(v => (v.visited_at || v.ts || "").slice(0, 10) === todayStr).length;
+            const uniqueVisitors = new Set(visitsSource.map(v => v.visitor_id || v.visitorId)).size;
+            const sc = state.supabaseConfig || {};
+            return `
+              <div class="space-y-4">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+                    <div class="text-xl font-extrabold tabular" style="color: var(--hsp-gold);">${visitsSource.length}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">${sbReady ? 'Cloud Total Visits' : 'Total Visits (This Browser)'}</div>
+                  </div>
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+                    <div class="text-xl font-extrabold tabular" style="color: var(--hsp-emerald);">${todayCount}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Today's Visits</div>
+                  </div>
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+                    <div class="text-xl font-extrabold tabular">${uniqueVisitors}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Unique Visitors</div>
+                  </div>
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+                    <div class="text-xl font-extrabold tabular" style="color: var(--hsp-gold);">${studentsSource.length}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">${sbReady ? 'Registered Students (All Phones)' : 'Students (Local Browser)'}</div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                  <form onsubmit="saveSupabaseConfig(event)" class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 h-fit">
+                    <div class="flex items-center justify-between gap-2">
+                      <h2 class="font-bold text-sm">Supabase Live Database (Free Tier)</h2>
+                      <span class="text-xs font-semibold px-2 py-0.5 rounded ${sbReady ? 'badge-free' : 'badge-amber'}">${sbReady ? 'Configured' : 'Local Mode'}</span>
+                    </div>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                      Connect a free project from <strong>supabase.com</strong> to track <strong>every visitor &amp; student across all phones</strong>, sync courses/jobs/PDFs, and verify UPI orders centrally.
+                    </p>
+                    <div>
+                      <label class="text-xs text-[var(--muted-foreground)] block mb-1">Supabase Project URL</label>
+                      <input id="sb-url" value="${escapeHtml(sc.url || '')}" placeholder="https://xxxxxxxx.supabase.co" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                    </div>
+                    <div>
+                      <label class="text-xs text-[var(--muted-foreground)] block mb-1">Publishable / Anon Key (Public — NEVER service_role)</label>
+                      <input id="sb-key" value="${escapeHtml(sc.anonKey || '')}" placeholder="eyJ... or sb_publishable_..." class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="submit" class="btn-gold flex-1 py-2 rounded-xl text-xs">Save &amp; Test Connection</button>
+                      ${sbReady ? `<button type="button" onclick="syncAllToSupabase()" class="btn-olive px-3 py-2 rounded-xl text-xs">Push Catalog</button>` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1 border-t border-[var(--border)] text-xs">
+                      <a href="./supabase_schema.sql" target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline" style="color: var(--hsp-gold);">1. Open SQL Schema File →</a>
+                      ${sbReady ? `<button type="button" onclick="refreshCloudDashboard()" class="font-semibold hover:underline ml-auto" style="color: var(--hsp-emerald);">↻ Refresh Live Stats</button>` : ''}
+                    </div>
+                    <div id="sb-status" class="text-xs text-[var(--muted-foreground)]">${escapeHtml(cloudCache.statusMsg || '')}</div>
+                  </form>
+
+                  <div class="lg:col-span-3 space-y-4">
+                    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+                      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+                        <h2 class="font-bold text-sm">Registered Students (${studentsSource.length})</h2>
+                        <span class="text-xs text-[var(--muted-foreground)]">${sbReady ? 'Live Supabase' : 'Local Preview'}</span>
+                      </div>
+                      <div class="overflow-x-auto max-h-60">
+                        <table class="w-full text-xs">
+                          <thead>
+                            <tr class="text-[var(--muted-foreground)] bg-[var(--background)] border-b border-[var(--border)]">
+                              <th class="text-left px-4 py-2 font-medium">Name</th>
+                              <th class="text-left px-4 py-2 font-medium">Email / ID</th>
+                              <th class="text-left px-4 py-2 font-medium">Target</th>
+                              <th class="text-right px-4 py-2 font-medium">Joined</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-[var(--border)]">
+                            ${studentsSource.length ? studentsSource.map(s => `
+                              <tr>
+                                <td class="px-4 py-2 font-semibold">${escapeHtml(s.name || '')}</td>
+                                <td class="px-4 py-2 text-[var(--muted-foreground)]">${escapeHtml(s.email || '')}</td>
+                                <td class="px-4 py-2">${escapeHtml(s.target_exam || 'NDA / CDS')}</td>
+                                <td class="px-4 py-2 text-right tabular">${escapeHtml((s.joined_at || s.joined || '').toString().slice(0, 10))}</td>
+                              </tr>
+                            `).join("") : `<tr><td colspan="4" class="px-4 py-5 text-center text-[var(--muted-foreground)]">No students registered yet.</td></tr>`}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+                      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+                        <h2 class="font-bold text-sm">Recent Website Visits</h2>
+                        <span class="text-xs text-[var(--muted-foreground)]">${sbReady ? 'All Devices' : 'This Browser'}</span>
+                      </div>
+                      <div class="overflow-x-auto max-h-64">
+                        <table class="w-full text-xs">
+                          <thead>
+                            <tr class="text-[var(--muted-foreground)] bg-[var(--background)] border-b border-[var(--border)]">
+                              <th class="text-left px-4 py-2 font-medium">Visitor</th>
+                              <th class="text-left px-4 py-2 font-medium">Page</th>
+                              <th class="text-left px-4 py-2 font-medium">Device</th>
+                              <th class="text-right px-4 py-2 font-medium">Time</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-[var(--border)]">
+                            ${visitsSource.slice(0, 25).map(v => `
+                              <tr>
+                                <td class="px-4 py-2 font-medium">${escapeHtml(v.user_email || v.userEmail || 'Guest ' + String(v.visitor_id || v.visitorId || '').slice(-4))}</td>
+                                <td class="px-4 py-2">${escapeHtml(v.page_tab || v.pageTab || 'home')}</td>
+                                <td class="px-4 py-2 text-[var(--muted-foreground)]">${escapeHtml(v.device || 'Web')}</td>
+                                <td class="px-4 py-2 text-right tabular">${escapeHtml(String(v.visited_at || v.ts || '').replace('T', ' ').slice(0, 16))}</td>
+                              </tr>
+                            `).join("")}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          })() : ''}
 
           ${state.adminSub === 'payments' ? (() => {
             const pc = state.paymentConfig || {};
@@ -3368,7 +3499,347 @@
       showToast("Social links & subscriber count updated!");
     }
 
+
+    // ---------------- Free Supabase Cloud Sync (Optional Zero-CDN Fetch Wrapper) ----------------
+    const VISITOR_KEY = "hsp_visitor_id_v1";
+    const cloudCache = { visits: [], students: [], statusMsg: "" };
+
+    function getVisitorId() {
+      try {
+        let id = localStorage.getItem(VISITOR_KEY);
+        if (!id) {
+          id = "v_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+          localStorage.setItem(VISITOR_KEY, id);
+        }
+        return id;
+      } catch {
+        return "v_session";
+      }
+    }
+
+    function detectDevice() {
+      const ua = navigator.userAgent || "";
+      if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return "Mobile";
+      return "Desktop";
+    }
+
+    function isSupabaseReady() {
+      const sc = state.supabaseConfig || {};
+      return Boolean(sc.url && /^https?:\/\//i.test(sc.url.trim()) && sc.anonKey && sc.anonKey.trim().length > 15);
+    }
+
+    function sbHeaders(extra = {}) {
+      const sc = state.supabaseConfig || {};
+      const bearer = state.sbAccessToken || sc.anonKey;
+      return {
+        "apikey": sc.anonKey.trim(),
+        "Authorization": "Bearer " + bearer.trim(),
+        "Content-Type": "application/json",
+        ...extra
+      };
+    }
+
+    async function sbFetch(path, opts = {}) {
+      const base = (state.supabaseConfig.url || "").trim().replace(/\/+$/, "");
+      return fetch(base + path, {
+        ...opts,
+        headers: sbHeaders(opts.headers || {})
+      });
+    }
+
+    async function logSiteVisit(pageTab = "home") {
+      const visitorId = getVisitorId();
+      const entry = {
+        visitor_id: visitorId,
+        user_email: state.sessionEmail || null,
+        page_tab: pageTab,
+        device: detectDevice(),
+        visited_at: new Date().toISOString()
+      };
+      state.localVisits = [entry, ...(state.localVisits || [])].slice(0, 120);
+      saveState();
+
+      if (!isSupabaseReady()) return;
+      try {
+        await sbFetch("/rest/v1/site_visits", {
+          method: "POST",
+          body: JSON.stringify(entry)
+        });
+      } catch {}
+    }
+
+    async function saveSupabaseConfig(e) {
+      e.preventDefault();
+      const url = document.getElementById("sb-url").value.trim().replace(/\/+$/, "");
+      const anonKey = document.getElementById("sb-key").value.trim();
+      state.supabaseConfig = { url, anonKey };
+      saveState();
+      cloudCache.statusMsg = "Testing connection...";
+      renderAll();
+
+      if (!isSupabaseReady()) {
+        cloudCache.statusMsg = "Please enter a valid Project URL and Publishable/Anon key.";
+        renderAll();
+        return;
+      }
+      try {
+        const res = await sbFetch("/rest/v1/catalog_store?select=id&limit=1");
+        if (res.ok) {
+          cloudCache.statusMsg = "Connected to Supabase! Click 'Push Catalog' to upload your courses/jobs/PDFs.";
+          showToast("Supabase connected!");
+          await refreshCloudDashboard();
+        } else {
+          cloudCache.statusMsg = "Reached Supabase, but table missing (HTTP " + res.status + "). Run supabase_schema.sql in SQL Editor first.";
+          showToast("Run supabase_schema.sql in Supabase first.");
+        }
+      } catch (err) {
+        cloudCache.statusMsg = "Connection failed. Check Project URL / CORS.";
+      }
+      renderAll();
+    }
+
+    async function syncAllToSupabase() {
+      if (!isSupabaseReady()) return showToast("Configure Supabase URL & Key first.");
+      try {
+        const catRes = await sbFetch("/rest/v1/catalog_store", {
+          method: "POST",
+          headers: { "Prefer": "resolution=merge-duplicates" },
+          body: JSON.stringify({
+            id: "main",
+            payload: { COURSES, JOB_UPDATES, PDF_LIBRARY, QUIZ_SETS },
+            updated_at: new Date().toISOString()
+          })
+        });
+        const setRes = await sbFetch("/rest/v1/app_settings", {
+          method: "POST",
+          headers: { "Prefer": "resolution=merge-duplicates" },
+          body: JSON.stringify({
+            id: "main",
+            payload: {
+              ytSubscribers: state.ytSubscribers,
+              contactEmail: state.contactEmail,
+              socialLinks: state.socialLinks,
+              paymentConfig: {
+                upiId: state.paymentConfig.upiId,
+                payeeName: state.paymentConfig.payeeName,
+                whatsapp: state.paymentConfig.whatsapp,
+                razorpayLink: state.paymentConfig.razorpayLink
+              }
+            },
+            updated_at: new Date().toISOString()
+          })
+        });
+        if (catRes.ok && setRes.ok) {
+          cloudCache.statusMsg = "Catalog & settings pushed live to Supabase!";
+          showToast("Synced to Supabase!");
+        } else {
+          cloudCache.statusMsg = "Sign in with your Supabase Admin email first (RLS protected). HTTP " + catRes.status;
+          showToast("Admin Supabase login required to write.");
+        }
+      } catch {
+        cloudCache.statusMsg = "Sync failed.";
+      }
+      renderAll();
+    }
+
+    async function pullCatalogFromSupabase() {
+      if (!isSupabaseReady()) return;
+      try {
+        const res = await sbFetch("/rest/v1/catalog_store?id=eq.main&select=payload");
+        if (res.ok) {
+          const rows = await res.json();
+          const data = rows?.[0]?.payload;
+          if (data) {
+            if (Array.isArray(data.COURSES)) COURSES.splice(0, COURSES.length, ...data.COURSES);
+            if (Array.isArray(data.JOB_UPDATES)) JOB_UPDATES.splice(0, JOB_UPDATES.length, ...data.JOB_UPDATES);
+            if (Array.isArray(data.PDF_LIBRARY)) PDF_LIBRARY.splice(0, PDF_LIBRARY.length, ...data.PDF_LIBRARY);
+            if (Array.isArray(data.QUIZ_SETS)) QUIZ_SETS.splice(0, QUIZ_SETS.length, ...data.QUIZ_SETS);
+            saveCatalog();
+          }
+        }
+        const sRes = await sbFetch("/rest/v1/app_settings?id=eq.main&select=payload");
+        if (sRes.ok) {
+          const sRows = await sRes.json();
+          const sd = sRows?.[0]?.payload;
+          if (sd) {
+            if (sd.ytSubscribers) state.ytSubscribers = sd.ytSubscribers;
+            if (sd.contactEmail) state.contactEmail = sd.contactEmail;
+            if (sd.socialLinks) state.socialLinks = { ...state.socialLinks, ...sd.socialLinks };
+            if (sd.paymentConfig) state.paymentConfig = { ...state.paymentConfig, ...sd.paymentConfig };
+            saveState();
+          }
+        }
+        renderAll();
+      } catch {}
+    }
+
+    async function refreshCloudDashboard() {
+      if (!isSupabaseReady()) return;
+      try {
+        const [vRes, pRes, oRes] = await Promise.all([
+          sbFetch("/rest/v1/site_visits?select=*&order=visited_at.desc&limit=100"),
+          sbFetch("/rest/v1/profiles?select=*&order=joined_at.desc&limit=200"),
+          sbFetch("/rest/v1/payment_requests?select=*&order=created_at.desc&limit=100")
+        ]);
+        if (vRes.ok) cloudCache.visits = await vRes.json();
+        if (pRes.ok) cloudCache.students = await pRes.json();
+        if (oRes.ok) {
+          const orders = await oRes.json();
+          if (Array.isArray(orders) && orders.length) {
+            state.paymentRequests = orders.map(o => ({
+              id: o.id, itemType: o.item_type, itemId: o.item_id, itemTitle: o.item_title,
+              amount: o.amount, studentName: o.student_name, contact: o.contact,
+              utr: o.utr, status: o.status, date: String(o.created_at || "").slice(0, 10)
+            }));
+          }
+        }
+        if (vRes.ok || pRes.ok) {
+          cloudCache.statusMsg = "Live stats refreshed (" + cloudCache.visits.length + " visits, " + cloudCache.students.length + " students).";
+        } else {
+          cloudCache.statusMsg = "To read all visitors/students, make sure you are signed in via Supabase Admin account.";
+        }
+      } catch {
+        cloudCache.statusMsg = "Could not load cloud stats.";
+      }
+      renderAll();
+    }
+
+    // Best-effort mirror of UPI order to Supabase when configured
+    const _origSubmitUpiOrder = submitUpiOrder;
+    submitUpiOrder = function(e, itemType, itemId, itemTitle, amount) {
+      const utrVal = (document.getElementById("chk-utr")?.value || "").trim();
+      const sName = (document.getElementById("chk-name")?.value || "").trim();
+      const sContact = (document.getElementById("chk-contact")?.value || "").trim();
+      _origSubmitUpiOrder(e, itemType, itemId, itemTitle, amount);
+      if (isSupabaseReady() && state.paymentRequests[0]) {
+        const rec = state.paymentRequests[0];
+        sbFetch("/rest/v1/payment_requests", {
+          method: "POST",
+          body: JSON.stringify({
+            id: rec.id,
+            user_id: state.sbUserId || null,
+            item_type: itemType,
+            item_id: itemId,
+            item_title: itemTitle,
+            amount: Number(amount),
+            student_name: sName,
+            contact: sContact,
+            utr: utrVal,
+            status: "Pending"
+          })
+        }).catch(() => {});
+      }
+    };
+
+
+
+    // Auto-bridge auth actions to Supabase Auth when configured
+    const _origStudentSignup = handleStudentSignup;
+    handleStudentSignup = async function(e) {
+      if (!isSupabaseReady()) return _origStudentSignup(e);
+      e.preventDefault();
+      const name = document.getElementById("ss-name").value.trim();
+      const email = document.getElementById("ss-email").value.trim().toLowerCase();
+      const pass = document.getElementById("ss-pass").value;
+      try {
+        const res = await sbFetch("/auth/v1/signup", {
+          method: "POST",
+          body: JSON.stringify({ email, password: pass, data: { name } })
+        });
+        const data = await res.json();
+        if (!res.ok) return showAuthErr(data.msg || data.error_description || "Signup failed.");
+        if (data.access_token) {
+          state.sbAccessToken = data.access_token;
+          state.sbUserId = data.user?.id || "";
+          await sbFetch("/rest/v1/profiles", {
+            method: "POST",
+            headers: { "Prefer": "resolution=merge-duplicates" },
+            body: JSON.stringify({ id: state.sbUserId, name, email, target_exam: state.userExam || "NDA / CDS" })
+          }).catch(() => {});
+        }
+        state.sessionRole = "student";
+        state.sessionEmail = email;
+        state.userName = name;
+        saveState();
+        closeModal();
+        renderAll();
+        showToast(data.access_token ? "Cloud student account created!" : "Check your email to confirm account.");
+      } catch {
+        showAuthErr("Could not reach Supabase Auth.");
+      }
+    };
+
+    const _origStudentLogin = handleStudentLogin;
+    handleStudentLogin = async function(e) {
+      if (!isSupabaseReady()) return _origStudentLogin(e);
+      e.preventDefault();
+      const email = document.getElementById("sl-email").value.trim().toLowerCase();
+      const pass = document.getElementById("sl-pass").value;
+      try {
+        const res = await sbFetch("/auth/v1/token?grant_type=password", {
+          method: "POST",
+          body: JSON.stringify({ email, password: pass })
+        });
+        const data = await res.json();
+        if (!res.ok) return showAuthErr(data.error_description || data.msg || "Invalid login credentials.");
+        state.sbAccessToken = data.access_token;
+        state.sbUserId = data.user?.id || "";
+        state.sessionRole = "student";
+        state.sessionEmail = email;
+        state.userName = data.user?.user_metadata?.name || email.split("@")[0];
+        saveState();
+        closeModal();
+        renderAll();
+        showToast("Logged in via Supabase!");
+      } catch {
+        showAuthErr("Could not reach Supabase Auth.");
+      }
+    };
+
+    const _origAdminLogin = handleAdminLogin;
+    handleAdminLogin = async function(e) {
+      if (!isSupabaseReady()) return _origAdminLogin(e);
+      e.preventDefault();
+      const email = document.getElementById("ad-login-email").value.trim().toLowerCase();
+      const pass = document.getElementById("ad-login-pass").value;
+      try {
+        const res = await sbFetch("/auth/v1/token?grant_type=password", {
+          method: "POST",
+          body: JSON.stringify({ email, password: pass })
+        });
+        const data = await res.json();
+        if (!res.ok) return _origAdminLogin(e); // fallback to local admin check if user hasn't signed up in Supabase yet
+        state.sbAccessToken = data.access_token;
+        state.sbUserId = data.user?.id || "";
+        const adCheck = await sbFetch("/rest/v1/admins?select=user_id&limit=1");
+        const adRows = adCheck.ok ? await adCheck.json() : [];
+        if (!adRows.length) {
+          state.sbAccessToken = "";
+          return showAuthErr("Signed in, but this email is not added to public.admins table yet.");
+        }
+        state.sessionRole = "admin";
+        state.sessionEmail = email;
+        state.tab = "admin";
+        state.adminSub = "analytics";
+        saveState();
+        closeModal();
+        await refreshCloudDashboard();
+        showToast("Supabase Admin verified!");
+      } catch {
+        return _origAdminLogin(e);
+      }
+    };
+
+    const _origLogout = logoutSession;
+    logoutSession = function() {
+      state.sbAccessToken = "";
+      state.sbUserId = "";
+      _origLogout();
+    };
+
     loadCatalog();
+    logSiteVisit(state.tab);
+    if (isSupabaseReady()) { pullCatalogFromSupabase(); }
 
     // ---------------- Render Loop ----------------
     function renderAll() {
