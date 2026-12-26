@@ -654,7 +654,7 @@
         upiId: "7505885927@nyes",
         payeeName: "HSP Defence Academy",
         whatsapp: "918937913561",
-        qrDataUrl: "",
+        qrDataUrl: "./assets/upi-qr.png",
         razorpayLink: ""
       },
       paymentRequests: [],
@@ -697,6 +697,7 @@
         merged.paymentConfig = { ...DEFAULT_STATE.paymentConfig, ...(parsed.paymentConfig || {}) };
         if (!merged.paymentConfig.whatsapp) merged.paymentConfig.whatsapp = "918937913561";
         if (!merged.paymentConfig.upiId) merged.paymentConfig.upiId = "7505885927@nyes";
+        if (!merged.paymentConfig.qrDataUrl) merged.paymentConfig.qrDataUrl = "./assets/upi-qr.png";
         if (!Array.isArray(merged.paymentRequests)) merged.paymentRequests = [];
         if (!Array.isArray(merged.localVisits)) merged.localVisits = [];
         merged.supabaseConfig = { ...DEFAULT_STATE.supabaseConfig, ...(parsed.supabaseConfig || {}) };
@@ -1098,10 +1099,9 @@
                     </div>
                     ${unlocked
                       ? `<button onclick="startMock('${ts.id}')" class="btn-gold px-4 py-2 rounded-xl text-xs">${lastAttempt ? t('retake_test') : t('start_test')}</button>`
-                      : `<div class="flex gap-2">
-                           <button onclick="startMock('${ts.id}')" class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition">Try Demo</button>
-                           <button onclick="unlockTestSeries('${ts.id}')" class="btn-gold px-3.5 py-2 rounded-xl text-xs">Unlock ₹${ts.price}</button>
-                         </div>`}
+                      : hasPendingPayment("test", ts.id)
+                        ? `<span class="badge-amber px-3 py-2 rounded-xl text-xs font-semibold">Pending Verification ⏳</span>`
+                        : `<button onclick="unlockTestSeries('${ts.id}')" class="btn-gold px-3.5 py-2 rounded-xl text-xs">Pay ₹${ts.price} to Unlock</button>`}
                   </div>
                 </article>
               `;
@@ -1595,7 +1595,7 @@
                 <div class="text-xs text-[var(--muted-foreground)]">${c.type === "free" ? "Instant free access" : "0% fee Direct UPI / Payment Link"}</div>
               </div>
               <button onclick="enrollCourse('${c.id}')" class="px-5 py-2.5 rounded-xl text-sm ${enrolled ? 'btn-olive' : 'btn-gold'}">
-                ${enrolled ? 'Already Enrolled ✓' : (c.type === 'free' ? 'Start Free Now' : 'Enroll (Demo)')}
+                ${enrolled ? 'Already Enrolled ✓' : (c.type === 'free' ? 'Start Free Now' : (hasPendingPayment('course', c.id) ? 'Pending Verification ⏳' : 'Pay ₹' + c.price + ' via UPI'))}
               </button>
             </div>
           </div>
@@ -1613,7 +1613,11 @@
         return;
       }
       if (c.type === "paid" && c.price > 0 && state.sessionRole !== "admin") {
-        openPaymentModal("course", c.id, c.title, c.price);
+        if (hasPendingPayment("course", c.id)) {
+          showToast("Payment pending verification — batch stays locked until approved!");
+        } else {
+          openPaymentModal("course", c.id, c.title, c.price);
+        }
         return;
       }
       state.enrolledCourses.push(id);
@@ -1722,7 +1726,9 @@
                 <button onclick="downloadSampleNote('${p.id}')" class="btn-gold flex-1 py-2.5 rounded-xl text-sm">Download Sample Notes</button>
                 <button onclick="toggleSavePdf('${p.id}'); openPdfModal('${p.id}')" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border)] bg-[var(--background)]">${state.savedPdfs.includes(p.id) ? 'Saved ★' : 'Save'}</button>
               ` : `
-                <button onclick="unlockPdf('${p.id}')" class="btn-gold flex-1 py-2.5 rounded-xl text-sm">Unlock ${p.format} — ₹${p.price} (Demo)</button>
+                ${hasPendingPayment('pdf', p.id)
+                  ? `<div class="flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold text-center badge-amber">Payment Pending Verification ⏳ (Locked until approved)</div>`
+                  : `<button onclick="unlockPdf('${p.id}')" class="btn-gold flex-1 py-2.5 rounded-xl text-sm">Pay ₹${p.price} via UPI to Unlock</button>`}
               `}
             </div>
           </div>
@@ -1747,6 +1753,11 @@
 
     function downloadSampleNote(id) {
       const p = PDF_LIBRARY.find(x => x.id === id);
+      if (!p) return;
+      if (p.type === "paid" && !state.unlockedPdfs.includes(p.id) && state.sessionRole !== "admin") {
+        showToast("Locked! Complete UPI payment & wait for Admin approval.");
+        return;
+      }
       const text = `HSP DEFENCE ACADEMY — SAMPLE NOTES\nTitle: ${p.title}\nSubject: ${p.subject}\n\n` + p.previewText.join("\n\n");
       const blob = new Blob([text], { type: "text/plain" });
       const url = URL.createObjectURL(blob);
@@ -1878,6 +1889,15 @@
     function startMock(testId) {
       const ts = TEST_SERIES.find(x => x.id === testId);
       if (!ts) return;
+      if (ts.type === "paid" && !state.purchasedTests.includes(ts.id) && state.sessionRole !== "admin") {
+        const pending = hasPendingPayment("test", ts.id);
+        if (pending) {
+          showToast("Payment pending verification — test unlocks once Admin approves!");
+        } else {
+          openPaymentModal("test", ts.id, ts.title, ts.price);
+        }
+        return;
+      }
       activeMock = {
         testId,
         idx: 0,
@@ -2829,7 +2849,7 @@
                     <div>
                       <label class="text-xs text-[var(--muted-foreground)] block mb-1">Optional: Upload Your UPI QR Code Image</label>
                       <input id="pay-qr-file" type="file" accept="image/*" onchange="adminUploadQr(event)" class="w-full text-xs text-[var(--muted-foreground)]" />
-                      ${pc.qrDataUrl ? `<div class="mt-2 flex items-center gap-2"><img src="${pc.qrDataUrl}" alt="QR" class="w-16 h-16 rounded-lg border border-[var(--border)] object-contain bg-white p-1" /><button type="button" onclick="state.paymentConfig.qrDataUrl=''; saveState(); renderAll()" class="text-xs badge-alert px-2 py-1 rounded">Remove QR</button></div>` : ''}
+                      ${pc.qrDataUrl ? `<div class="mt-2 flex items-center gap-2"><img src="${pc.qrDataUrl}" alt="QR" class="w-20 h-28 rounded-lg border border-[var(--border)] object-contain bg-white p-1" /><button type="button" onclick="state.paymentConfig.qrDataUrl=''; saveState(); renderAll()" class="text-xs badge-alert px-2 py-1 rounded">Remove QR</button></div>` : ''}
                     </div>
                     <button type="submit" class="btn-gold w-full py-2.5 rounded-xl text-sm">Save Payment Settings</button>
                   </form>
@@ -3102,6 +3122,11 @@
 
 
 
+
+    function hasPendingPayment(itemType, itemId) {
+      return (state.paymentRequests || []).some(r => r.itemType === itemType && r.itemId === itemId && r.status === "Pending");
+    }
+
     function openPaymentModal(itemType, itemId, itemTitle, amount) {
       const pc = state.paymentConfig || {};
       const upiId = (pc.upiId || "").trim();
@@ -3126,9 +3151,12 @@
 
           ${upiId ? `
             <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
-              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--hsp-gold);">Step 1: Pay directly via UPI (PhonePe / GPay / Paytm)</div>
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--hsp-gold);">Step 1: Pay directly via Navi / PhonePe / GPay / Paytm QR</div>
               <div class="flex flex-col sm:flex-row items-center gap-3">
-                ${pc.qrDataUrl ? `<img src="${pc.qrDataUrl}" alt="UPI QR Code" class="w-32 h-32 rounded-xl border border-[var(--border)] bg-white p-1.5 object-contain shrink-0" />` : ''}
+                ${pc.qrDataUrl ? `<div class="flex flex-col items-center gap-1.5 shrink-0">
+                  <img src="${pc.qrDataUrl}" alt="UPI QR Code" class="w-40 h-52 sm:w-44 sm:h-56 rounded-xl border border-[var(--border)] bg-white p-1 object-contain shadow-sm" />
+                  <a href="${pc.qrDataUrl}" download="HSP-Defence-UPI-QR.png" class="text-xs font-semibold hover:underline" style="color: var(--hsp-gold);">Save QR Image ⤓</a>
+                </div>` : ''}
                 <div class="flex-1 w-full space-y-2">
                   <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
                     <div class="min-w-0">
@@ -3171,7 +3199,7 @@
               ${waClean ? `<button type="button" onclick="sendPaymentWhatsapp('${escapeHtml(itemTitle).replace(/'/g, "&#39;")}', ${amount}, '${waClean}')" class="btn-olive px-3.5 py-2.5 rounded-xl text-xs">Send on WhatsApp</button>` : ''}
             </div>
             <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Payment verify hote hi course/test/PDF <strong>My Library</strong> mein unlock ho jaayega. (Note: live multi-device verification ke liye PocketBase/Supabase backend joda jaata hai.)
+              <strong>जब तक आपका पेमेंट कन्फर्म होकर Approve नहीं होता, तब तक बैच / टेस्ट / PDF पूरी तरह LOCK रहेगा।</strong> Approve होते ही <strong>My Library</strong> में खुल जाएगा। (Note: live multi-device verification ke liye PocketBase/Supabase backend joda jaata hai.)
             </div>
           </form>
         </div>
@@ -3796,6 +3824,11 @@
       });
     };
 
+    if (!localStorage.getItem("hsp_upi_qr_v1")) {
+      state.paymentConfig = { ...state.paymentConfig, upiId: "7505885927@nyes", qrDataUrl: "./assets/upi-qr.png", payeeName: "HSP Defence Academy", whatsapp: "918937913561" };
+      saveState();
+      localStorage.setItem("hsp_upi_qr_v1", "1");
+    }
     if (!localStorage.getItem("hsp_upi_live_v1")) {
       state.paymentConfig = { ...state.paymentConfig, upiId: "7505885927@nyes", payeeName: "HSP Defence Academy", whatsapp: "918937913561" };
       saveState();
