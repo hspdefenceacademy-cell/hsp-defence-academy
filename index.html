@@ -670,6 +670,7 @@
         anonKey: "sb_publishable_lzhJaI61IUpk9ctOLfB4Zg_Dk-_FMY9"
       },
       sbAccessToken: "",
+      sbRefreshToken: "",
       sbUserId: "",
       emailAlertsEnabled: false,
       userName: "Cadet Arjun",
@@ -2368,10 +2369,7 @@
                 <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
                 <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>
               </svg>
-              <span>${state.lang === 'hi' ? 'शेयर करें (Share)' : 'Share'}</span>
-            </button>
-            <button type="button" onclick="promptInstallOrPin()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition">
-              <span>${state.lang === 'hi' ? 'होम पर पिन करें' : 'Pin App'}</span>
+              <span>${state.lang === 'hi' ? 'वेबसाइट शेयर करें' : 'Share Website'}</span>
             </button>
           </div>
         </div>
@@ -3733,6 +3731,7 @@
         if (data.access_token) {
           state.sbAccessToken = data.access_token;
           state.sbUserId = data.user?.id || "";
+        if (data.refresh_token) state.sbRefreshToken = data.refresh_token;
           await sbFetch("/rest/v1/profiles", {
             method: "POST",
             headers: { "Prefer": "resolution=merge-duplicates" },
@@ -3794,6 +3793,7 @@
         }
         state.sbAccessToken = data.access_token;
         state.sbUserId = data.user?.id || "";
+        if (data.refresh_token) state.sbRefreshToken = data.refresh_token;
         state.sessionRole = "student";
         state.sessionEmail = email;
         state.userName = data.user?.user_metadata?.name || email.split("@")[0];
@@ -3839,6 +3839,7 @@
         }
         state.sbAccessToken = data.access_token;
         state.sbUserId = data.user?.id || "";
+        if (data.refresh_token) state.sbRefreshToken = data.refresh_token;
         const adCheck = await sbFetch("/rest/v1/admins?select=user_id&limit=1");
         if (adCheck.status === 404) {
           // Table missing — allow user into panel with clear warning so they can see instructions
@@ -3874,6 +3875,7 @@
     const _origLogout = logoutSession;
     logoutSession = function() {
       state.sbAccessToken = "";
+      state.sbRefreshToken = "";
       state.sbUserId = "";
       _origLogout();
     };
@@ -4002,8 +4004,31 @@
       localStorage.setItem("hsp_catalog_cleanup_v2", "1");
     }
     loadCatalog();
+
+    async function refreshSupabaseSession() {
+      if (!isSupabaseReady() || !state.sbRefreshToken) return;
+      try {
+        const res = await fetch(state.supabaseConfig.url.trim().replace(/\/+$/, "") + "/auth/v1/token?grant_type=refresh_token", {
+          method: "POST",
+          headers: {
+            "apikey": state.supabaseConfig.anonKey.trim(),
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ refresh_token: state.sbRefreshToken })
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.access_token) {
+          state.sbAccessToken = data.access_token;
+          if (data.refresh_token) state.sbRefreshToken = data.refresh_token;
+          if (data.user?.id) state.sbUserId = data.user.id;
+          saveState();
+        }
+      } catch {}
+    }
+
     if (isSupabaseReady()) {
-      pullCatalogFromSupabase().finally(() => { if (!window.__sbTablesMissing) logSiteVisit(state.tab); });
+      refreshSupabaseSession().finally(() => pullCatalogFromSupabase().finally(() => { if (!window.__sbTablesMissing) logSiteVisit(state.tab); }));
     } else {
       logSiteVisit(state.tab);
     }
