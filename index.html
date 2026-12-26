@@ -212,6 +212,12 @@
             <button id="auth-header-btn" onclick="openAuthModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-3 rounded-lg text-xs font-semibold whitespace-nowrap btn-gold transition">
               <span>Login</span>
             </button>
+            <button onclick="openShareModal()" class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition" aria-label="Share Website" title="Share Website">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>
+              </svg>
+            </button>
             <button onclick="switchTab('jobs')" class="relative p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition" aria-label="Job Updates">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
@@ -898,6 +904,7 @@
                 <button onclick="switchTab('courses')" class="btn-gold px-4 py-2.5 rounded-xl text-sm">${t('explore_courses')}</button>
                 <button onclick="switchTab('quiz')" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/25 text-white transition">${t('start_quiz')}</button>
                 <button onclick="openYoutubeModal()" class="px-3.5 py-2.5 rounded-xl text-sm font-medium bg-black/35 hover:bg-black/50 border border-white/20 text-white transition">YouTube Channel</button>
+                <button type="button" onclick="openShareModal()" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/25 text-white transition">Share</button>
                 <a href="./downloads/HSP-Defence-Academy-v1.0.apk" download class="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white transition hover:opacity-90" style="background: #1F8A5B;">Download Android App</a>
               </div>
               </div>
@@ -1807,6 +1814,73 @@
       showToast("Profile updated!");
     }
 
+
+    const SITE_SHARE_URL = "https://hspdefenceacademy-cell.github.io/hsp-defence-academy/";
+    const SITE_SHARE_TEXT = "HSP Defence Academy (by Dipanshu Sagar Sir) — Air Force, Navy, Army, Coast Guard, NDA, CDS, Railway, UP & Delhi Police की तैयारी! FREE Batch (81+ YouTube Classes), Mock Tests, Job Alerts & More.\nमेहनत जो हम कहें और सफलता जो आप चाहें। Selected हैं, Selection दिलाएंगे!\n\nयहाँ खोलें: " + SITE_SHARE_URL;
+
+    function openShareModal() {
+      const waHref = "https://wa.me/?text=" + encodeURIComponent(SITE_SHARE_TEXT);
+      const tgHref = "https://t.me/share/url?url=" + encodeURIComponent(SITE_SHARE_URL) + "&text=" + encodeURIComponent("HSP Defence Academy by Dipanshu Sagar Sir — FREE Batch, Mock Tests & Job Alerts! Selected हैं, Selection दिलाएंगे!");
+      openModal(`
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl fade-in">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="${LOGO_IMAGE}" alt="HSP Defence Academy" class="w-11 h-11 rounded-full object-cover shrink-0" style="border: 2px solid var(--hsp-gold);" />
+              <div>
+                <h2 class="text-base font-bold leading-tight">${state.lang === 'hi' ? 'वेबसाइट दोस्तों के साथ शेयर करें' : 'Share HSP Defence Academy'}</h2>
+                <div class="text-xs text-[var(--muted-foreground)]">${state.lang === 'hi' ? 'ज़्यादा से ज़्यादा स्टूडेंट्स तक पहुँचाएँ' : 'Help friends access FREE classes & mock tests'}</div>
+              </div>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full border border-[var(--border)] text-sm shrink-0">✕</button>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs space-y-1">
+            <div class="font-semibold">Website Link</div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="truncate text-[var(--muted-foreground)]">${SITE_SHARE_URL}</span>
+              <button type="button" onclick="copySiteLink()" class="btn-gold px-2.5 py-1 rounded-lg text-xs shrink-0">Copy</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl text-sm font-semibold text-white text-center transition hover:opacity-90" style="background: #1F8A5B;">WhatsApp पर शेयर करें</a>
+            <a href="${tgHref}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl text-sm font-semibold text-white text-center transition hover:opacity-90" style="background: #229ED9;">Telegram पर शेयर करें</a>
+          </div>
+
+          ${navigator.share ? `
+            <button type="button" onclick="shareNative()" class="btn-olive w-full py-2.5 rounded-xl text-sm">${state.lang === 'hi' ? 'अन्य ऐप से शेयर करें (More Apps)' : 'Share via Other Apps'}</button>
+          ` : `
+            <button type="button" onclick="copySiteLink()" class="btn-olive w-full py-2.5 rounded-xl text-sm">${state.lang === 'hi' ? 'लिंक कॉपी करें' : 'Copy Website Link'}</button>
+          `}
+        </div>
+      `);
+    }
+
+    function copySiteLink() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SITE_SHARE_URL)
+          .then(() => showToast("Website link copied! Share it with friends."))
+          .catch(() => showToast("Link: " + SITE_SHARE_URL));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = SITE_SHARE_URL;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("Website link copied!"); } catch { showToast("Link: " + SITE_SHARE_URL); }
+        document.body.removeChild(ta);
+      }
+    }
+
+    async function shareNative() {
+      try {
+        await navigator.share({
+          title: "HSP Defence Academy",
+          text: SITE_SHARE_TEXT,
+          url: SITE_SHARE_URL
+        });
+      } catch {}
+    }
+
     function openYoutubeModal() {
       openModal(`
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-md w-full overflow-hidden shadow-2xl fade-in">
@@ -2202,6 +2276,13 @@
                 <span>WhatsApp: 8937913561</span>
               </a>
             ` : ''}
+            <button type="button" onclick="openShareModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold btn-gold transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>
+              </svg>
+              <span>${state.lang === 'hi' ? 'वेबसाइट शेयर करें' : 'Share Website'}</span>
+            </button>
             <a href="mailto:${escapeHtml(state.contactEmail || 'hspdefenceacademy@gmail.com')}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
               <span>${escapeHtml(state.contactEmail || 'hspdefenceacademy@gmail.com')}</span>
