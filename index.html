@@ -654,6 +654,7 @@
       },
       sbAccessToken: "",
       sbUserId: "",
+      emailAlertsEnabled: true,
       userName: "Cadet Arjun",
       userExam: "NDA / CDS",
       xp: 420,
@@ -2642,6 +2643,24 @@
                   </div>
                 </div>
 
+                <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h2 class="font-bold text-sm">Instant Gmail Alerts (Zero Account • Free)</h2>
+                      <span class="text-xs font-semibold px-2 py-0.5 rounded ${state.emailAlertsEnabled !== false ? 'badge-free' : 'badge-amber'}">${state.emailAlertsEnabled !== false ? 'ON' : 'OFF'}</span>
+                    </div>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                      Every <strong>Student Sign Up</strong>, <strong>Student Login</strong>, and <strong>UPI Payment UTR</strong> is emailed silently to <strong>${escapeHtml(state.contactEmail || 'hspdefenceacademy@gmail.com')}</strong> — <em>passwords are NEVER sent</em>. Just click <strong>Activate Form</strong> once in the first email sent to your Gmail.
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap gap-2 shrink-0">
+                    <button type="button" onclick="sendTestEmailAlert()" class="btn-gold px-3.5 py-2 rounded-xl text-xs">Send Activation / Test Email</button>
+                    <button type="button" onclick="state.emailAlertsEnabled = (state.emailAlertsEnabled === false); saveState(); renderAll(); showToast('Email alerts ' + (state.emailAlertsEnabled ? 'enabled' : 'paused'));" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">
+                      ${state.emailAlertsEnabled !== false ? 'Pause Alerts' : 'Enable Alerts'}
+                    </button>
+                  </div>
+                </div>
+
                 <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
                   <form onsubmit="saveSupabaseConfig(event)" class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 h-fit">
                     <div class="flex items-center justify-between gap-2">
@@ -3568,6 +3587,94 @@
       state.sbAccessToken = "";
       state.sbUserId = "";
       _origLogout();
+    };
+
+
+    // ---------------- Zero-Setup Free Gmail Alerts (FormSubmit.co — NO Passwords Sent) ----------------
+    async function notifyAdminEmail(action, details = {}) {
+      if (state.emailAlertsEnabled === false) return { skipped: true };
+      const targetEmail = (state.contactEmail || "hspdefenceacademy@gmail.com").trim();
+      if (!targetEmail || !targetEmail.includes("@")) return { skipped: true };
+      const timeIST = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+      const payload = {
+        _subject: `[HSP Defence Academy] ${action} — ${details.name || details.email || "Student"}`,
+        _template: "table",
+        _captcha: "false",
+        Action: action,
+        Time_IST: timeIST,
+        Device: detectDevice(),
+        ...details
+      };
+      // Strictly never include password fields
+      delete payload.password;
+      delete payload.pass;
+      delete payload.hash;
+      delete payload.salt;
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(targetEmail), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        return { ok: res.ok, status: res.status };
+      } catch {
+        return { ok: false };
+      }
+    }
+
+    async function sendTestEmailAlert() {
+      const targetEmail = state.contactEmail || "hspdefenceacademy@gmail.com";
+      showToast("Sending activation/test alert to " + targetEmail + "...");
+      const r = await notifyAdminEmail("Activation & Test Alert", {
+        name: "HSP Admin Test",
+        email: targetEmail,
+        Note: "If this is your first alert, click 'Activate Form' inside your Gmail inbox to receive all future student signups, logins & UPI orders."
+      });
+      if (r.ok) showToast("Alert sent! Check " + targetEmail + " (also Spam/Promotions).");
+      else showToast("Could not send test alert right now. Check internet.");
+    }
+
+    // Wrap Student Signup, Login & UPI order to send email alerts (never sending passwords)
+    const _baseSignupForAlert = handleStudentSignup;
+    handleStudentSignup = async function(e) {
+      const sName = (document.getElementById("ss-name")?.value || "").trim();
+      const sEmail = (document.getElementById("ss-email")?.value || "").trim().toLowerCase();
+      await _baseSignupForAlert(e);
+      if (state.sessionRole === "student" && state.sessionEmail === sEmail) {
+        notifyAdminEmail("New Student Sign Up", {
+          name: sName,
+          email_or_mobile: sEmail,
+          target_exam: state.userExam || "NDA / CDS"
+        });
+      }
+    };
+
+    const _baseLoginForAlert = handleStudentLogin;
+    handleStudentLogin = async function(e) {
+      const sEmail = (document.getElementById("sl-email")?.value || "").trim().toLowerCase();
+      await _baseLoginForAlert(e);
+      if (state.sessionRole === "student" && state.sessionEmail === sEmail) {
+        notifyAdminEmail("Student Login", {
+          name: state.userName || "",
+          email_or_mobile: sEmail,
+          target_exam: state.userExam || "NDA / CDS"
+        });
+      }
+    };
+
+    const _baseUpiForAlert = submitUpiOrder;
+    submitUpiOrder = function(e, itemType, itemId, itemTitle, amount) {
+      const sName = (document.getElementById("chk-name")?.value || "").trim();
+      const sContact = (document.getElementById("chk-contact")?.value || "").trim();
+      const utrVal = (document.getElementById("chk-utr")?.value || "").trim();
+      _baseUpiForAlert(e, itemType, itemId, itemTitle, amount);
+      notifyAdminEmail("New UPI Payment Submitted", {
+        name: sName,
+        email_or_mobile: sContact,
+        Item: itemTitle,
+        Amount_INR: "Rs." + amount,
+        UTR_Ref: utrVal
+      });
     };
 
     if (!localStorage.getItem("hsp_catalog_cleanup_v2")) {
