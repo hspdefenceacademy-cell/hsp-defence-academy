@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hspdefenceacademy-cell.github.io/hsp-defence-academy/sitemap.xml
