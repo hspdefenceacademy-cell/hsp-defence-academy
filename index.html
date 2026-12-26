@@ -651,7 +651,7 @@
       },
       contactEmail: "hspdefenceacademy@gmail.com",
       paymentConfig: {
-        upiId: "",
+        upiId: "7505885927@nyes",
         payeeName: "HSP Defence Academy",
         whatsapp: "918937913561",
         qrDataUrl: "",
@@ -696,6 +696,7 @@
         if (!merged.contactEmail) merged.contactEmail = "hspdefenceacademy@gmail.com";
         merged.paymentConfig = { ...DEFAULT_STATE.paymentConfig, ...(parsed.paymentConfig || {}) };
         if (!merged.paymentConfig.whatsapp) merged.paymentConfig.whatsapp = "918937913561";
+        if (!merged.paymentConfig.upiId) merged.paymentConfig.upiId = "7505885927@nyes";
         if (!Array.isArray(merged.paymentRequests)) merged.paymentRequests = [];
         if (!Array.isArray(merged.localVisits)) merged.localVisits = [];
         merged.supabaseConfig = { ...DEFAULT_STATE.supabaseConfig, ...(parsed.supabaseConfig || {}) };
@@ -3795,6 +3796,11 @@
       });
     };
 
+    if (!localStorage.getItem("hsp_upi_live_v1")) {
+      state.paymentConfig = { ...state.paymentConfig, upiId: "7505885927@nyes", payeeName: "HSP Defence Academy", whatsapp: "918937913561" };
+      saveState();
+      localStorage.setItem("hsp_upi_live_v1", "1");
+    }
     if (!localStorage.getItem("hsp_supabase_live_v1")) {
       state.emailAlertsEnabled = false;
       state.supabaseConfig = { url: "https://smjtdosswxcycflhihut.supabase.co", anonKey: "sb_publishable_lzhJaI61IUpk9ctOLfB4Zg_Dk-_FMY9" };
