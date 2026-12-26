@@ -43,3 +43,5 @@
 - Instagram: https://www.instagram.com/victorymindset_official
 - Facebook: https://www.facebook.com/share/1JvbW2ZmCe/
 - Telegram: https://t.me/hspdefenceacademy
+- WhatsApp Only: https://wa.me/918937913561 (8937913561 — no call number)
+- Contact Email: hspdefenceacademy@gmail.com
