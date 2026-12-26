@@ -1412,6 +1412,17 @@
             <button onclick="openProfileModal()" class="btn-gold px-4 py-2 rounded-xl text-xs self-start sm:self-center">Edit Profile</button>
           </div>
 
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${LOGO_IMAGE}" alt="HSP Defence" class="w-10 h-10 rounded-full object-cover shrink-0" style="border: 1.5px solid var(--hsp-gold);" />
+              <div class="min-w-0">
+                <div class="font-bold text-sm leading-tight">${state.lang === 'hi' ? 'होम स्क्रीन पर पिन करें (1-Tap App Access)' : 'Pin to Home Screen (Stay Logged In)'}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${state.lang === 'hi' ? 'एक बार लॉगिन करें और होम स्क्रीन पर पिन कर दें — अगली बार बिना लॉगिन सीधे खुलेगा।' : 'Log in once and pin to your home screen — opens like an app with your session saved.'}</div>
+              </div>
+            </div>
+            <button type="button" onclick="promptInstallOrPin()" class="btn-gold px-4 py-2 rounded-xl text-xs shrink-0">${state.lang === 'hi' ? 'होम स्क्रीन पर जोड़ें' : 'Pin / Install App'}</button>
+          </div>
+
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
             ${[
               [enrolled.length, "Enrolled Courses"],
@@ -1817,6 +1828,67 @@
 
     const SITE_SHARE_URL = "https://hspdefenceacademy-cell.github.io/hsp-defence-academy/";
     const SITE_SHARE_TEXT = "HSP Defence Academy (by Dipanshu Sagar Sir) — Air Force, Navy, Army, Coast Guard, NDA, CDS, Railway, UP & Delhi Police की तैयारी! FREE Batch (81+ YouTube Classes), Mock Tests, Job Alerts & More.\nमेहनत जो हम कहें और सफलता जो आप चाहें। Selected हैं, Selection दिलाएंगे!\n\nयहाँ खोलें: " + SITE_SHARE_URL;
+
+
+    // ---------------- PWA Pin / Add to Home Screen Support ----------------
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      renderNavs();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      showToast("HSP Defence Academy pinned to your Home Screen!");
+      renderAll();
+    });
+
+    async function promptInstallOrPin() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        try {
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            showToast("Installing HSP Defence Academy to your Home Screen...");
+          }
+        } catch {}
+        deferredInstallPrompt = null;
+        return;
+      }
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+      openModal(`
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl fade-in">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="${LOGO_IMAGE}" alt="HSP Defence Academy" class="w-11 h-11 rounded-full object-cover shrink-0" style="border: 2px solid var(--hsp-gold);" />
+              <div>
+                <h2 class="text-base font-bold leading-tight">${state.lang === 'hi' ? 'होम स्क्रीन पर पिन करें (Pin App)' : 'Pin to Home Screen'}</h2>
+                <div class="text-xs text-[var(--muted-foreground)]">${state.lang === 'hi' ? 'आपका लॉगिन अपने-आप सेव रहेगा!' : 'Your login stays saved automatically!'}</div>
+              </div>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full border border-[var(--border)] text-sm shrink-0">✕</button>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs space-y-2 leading-relaxed">
+            ${isIOS ? `
+              <div><strong>iPhone / Safari:</strong></div>
+              <div>1. नीचे बीच में <strong>Share (↑)</strong> बटन दबाएँ।</div>
+              <div>2. <strong>Add to Home Screen</strong> चुनें → <strong>Add</strong> दबाएँ।</div>
+            ` : `
+              <div><strong>Android / Chrome / Edge:</strong></div>
+              <div>1. ऊपर दाएँ <strong>⋮ (3 Dots)</strong> मेनू दबाएँ।</div>
+              <div>2. <strong>Add to Home screen / Install app</strong> चुनें।</div>
+              <div>3. अब होम स्क्रीन के आइकॉन से 1-क्लिक में ऐप खुलेगा और आपका लॉगिन भी बना रहेगा!</div>
+            `}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="./downloads/HSP-Defence-Academy-v1.0.apk" download class="btn-olive flex-1 py-2.5 rounded-xl text-xs text-center">Download APK (Android)</a>
+            <button type="button" onclick="closeModal()" class="btn-gold px-5 py-2.5 rounded-xl text-xs">OK</button>
+          </div>
+        </div>
+      `);
+    }
 
     function openShareModal() {
       const waHref = "https://wa.me/?text=" + encodeURIComponent(SITE_SHARE_TEXT);
@@ -2298,6 +2370,9 @@
               </svg>
               <span>${state.lang === 'hi' ? 'शेयर करें (Share)' : 'Share'}</span>
             </button>
+            <button type="button" onclick="promptInstallOrPin()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition">
+              <span>${state.lang === 'hi' ? 'होम पर पिन करें' : 'Pin App'}</span>
+            </button>
           </div>
         </div>
       `;
@@ -2350,6 +2425,7 @@
               ${state.sessionRole === 'admin'
                 ? `<button onclick="closeModal(); switchTab('admin')" class="btn-gold flex-1 py-2.5 rounded-xl text-sm">Open Admin Panel</button>`
                 : `<button onclick="closeModal(); switchTab('library')" class="btn-gold flex-1 py-2.5 rounded-xl text-sm">Open My Library</button>`}
+              <button onclick="closeModal(); promptInstallOrPin()" class="btn-olive px-3.5 py-2.5 rounded-xl text-sm">Pin App</button>
               <button onclick="logoutSession()" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border)] bg-[var(--background)]">Logout</button>
             </div>
             <div class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
