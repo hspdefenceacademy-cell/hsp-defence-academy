@@ -384,24 +384,6 @@
         ]
       },
       {
-        id: "c1",
-        title: "Agniveer Army GD Complete Foundation",
-        titleHi: "अग्निवीर आर्मी GD कम्प्लीट फाउंडेशन",
-        exam: "Agniveer",
-        type: "free",
-        price: 0,
-        mrp: 0,
-        instructor: "Dipanshu Sagar Sir",
-        lectures: 68,
-        hours: "54 hrs",
-        rating: 4.9,
-        students: "18.4k",
-        validity: "Lifetime",
-        accent: "#1F8A5B",
-        summary: "Full YouTube-linked foundation batch covering General Knowledge, General Science, Basic Maths, and Reasoning for Army GD & Tradesman.",
-        syllabus: ["Number System & Simplification", "Indian History & Polity Core", "Physics, Chemistry & Bio One-Liners", "Reasoning & Pattern Drills", "Physical 1600m Strategy"]
-      },
-      {
         id: "c2",
         title: "NDA (I) 2027 Shaurya Pro Batch",
         titleHi: "NDA (I) 2027 शौर्य प्रो बैच",
@@ -456,24 +438,6 @@
         syllabus: ["Physics Numericals & Laws", "Technical Maths Fast Tricks", "RAGA Reasoning & Static GK", "English Spotting Errors", "Phase-II GD Topics"]
       },
       {
-        id: "c5",
-        title: "Static GK & Defence Current Affairs Marathon",
-        titleHi: "स्टैटिक GK और डिफेंस करंट अफेयर्स मैराथन",
-        exam: "CDS",
-        type: "free",
-        price: 0,
-        mrp: 0,
-        instructor: "Dipanshu Sagar Sir",
-        lectures: 42,
-        hours: "38 hrs",
-        rating: 4.9,
-        students: "24.1k",
-        validity: "Lifetime",
-        accent: "#1F8A5B",
-        summary: "Free high-yield playlists on military exercises, missile systems, ranks, awards, national parks, and top 500 exam-repeated GK facts.",
-        syllabus: ["Indian Defence Exercises", "Missiles, Submarines & Aircrafts", "Military Ranks & Commands", "Awards, Books & Authors", "Last 6 Months Current Affairs"]
-      },
-      {
         id: "c6",
         title: "SSC GD Constable Sankalp Batch",
         titleHi: "SSC GD कांस्टेबल संकल्प बैच",
@@ -490,24 +454,6 @@
         accent: "#C97A16",
         summary: "Bilingual coverage of Elementary Maths, General Intelligence, Hindi/English, and General Awareness designed specifically for SSC GD merit.",
         syllabus: ["Percentage, Profit-Loss & SI/CI", "Verbal & Non-Verbal Reasoning", "Hindi Vyakaran / English", "SSC PYQ Speed Practice"]
-      },
-      {
-        id: "c7",
-        title: "NDA Maths PYQ Free Practice Series",
-        titleHi: "NDA मैथ्स PYQ फ्री प्रैक्टिस सीरीज़",
-        exam: "NDA",
-        type: "free",
-        price: 0,
-        mrp: 0,
-        instructor: "Dipanshu Sagar Sir",
-        lectures: 35,
-        hours: "29 hrs",
-        rating: 4.8,
-        students: "13.2k",
-        validity: "Lifetime",
-        accent: "#1F8A5B",
-        summary: "Step-by-step free video solutions of last 10 years NDA Mathematics tricky questions with time-saving elimination shortcuts.",
-        syllabus: ["Quadratic & Complex Numbers", "Probability & Statistics", "Vectors & Straight Lines", "Differentiation Shortcuts"]
       },
       {
         id: "c8",
@@ -1081,7 +1027,7 @@
       userExam: "NDA / CDS",
       xp: 420,
       streak: 5,
-      enrolledCourses: ["c1"],
+      enrolledCourses: ["c_real_anca"],
       purchasedTests: [],
       unlockedPdfs: ["p1"],
       savedPdfs: ["p1", "p2"],
@@ -1266,7 +1212,7 @@
     // ---------------- Tab Views ----------------
     function renderHome() {
       const quickTiles = [
-        { label: state.lang === 'hi' ? "फ्री कोर्स" : "Free Courses", sub: "3 Batches", color: "#1F8A5B", action: "switchTab('courses', { courseFilter: 'free' })", icon: "▶" },
+        { label: state.lang === 'hi' ? "फ्री कोर्स" : "Free Courses", sub: "1 Batch", color: "#1F8A5B", action: "switchTab('courses', { courseFilter: 'free' })", icon: "▶" },
         { label: state.lang === 'hi' ? "पेड बैच" : "Paid Batches", sub: "5 Batches", color: "#C8962E", action: "switchTab('courses', { courseFilter: 'paid' })", icon: "★" },
         { label: state.lang === 'hi' ? "फ्री मॉक टेस्ट" : "Free Tests", sub: "Live Now", color: "#1F8A5B", action: "switchTab('tests', { testFilter: 'free' })", icon: "✎" },
         { label: state.lang === 'hi' ? "पेड टेस्ट सीरीज़" : "Paid Series", sub: "120+ Tests", color: "#2F5233", action: "switchTab('tests', { testFilter: 'paid' })", icon: "▤" },
@@ -2473,6 +2419,10 @@
             c.instructor = "Dipanshu Sagar Sir";
           }
         });
+        // Remove old demo free courses except the real YouTube playlist batch
+        for (let i = COURSES.length - 1; i >= 0; i--) {
+          if (["c1", "c5", "c7"].includes(COURSES[i].id)) COURSES.splice(i, 1);
+        }
         if (!COURSES.some(c => c.id === "c_real_anca")) {
           const seedReal = SEED_CATALOG.COURSES.find(c => c.id === "c_real_anca");
           if (seedReal) COURSES.unshift(JSON.parse(JSON.stringify(seedReal)));
