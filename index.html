@@ -16,6 +16,11 @@
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
+      --background: #F4F5F2;
+      --card: #FFFFFF;
+      --border: #E0E3DD;
+      --foreground: #171D18;
+      --muted-foreground: #5C665E;
       --hsp-gold: #C8962E;
       --hsp-gold-strong: #A6791C;
       --hsp-gold-soft: rgba(200, 150, 46, 0.14);
@@ -70,6 +75,12 @@
       transform: translateY(-2px);
       border-color: var(--hsp-gold);
     }
+
+
+    header { background-color: var(--card); box-shadow: 0 1px 0 rgba(0,0,0,0.04); }
+    #mobile-nav { background-color: var(--card); box-shadow: 0 -2px 10px rgba(0,0,0,0.06); }
+    #modal-root > div { background-color: var(--card); color: var(--foreground); }
+    body { background-color: var(--background); color: var(--foreground); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
 
     .modal-backdrop {
       background: rgba(8, 12, 10, 0.68);
@@ -170,13 +181,13 @@
     <div class="flex-1 flex flex-col min-w-0">
 
       <!-- Top Header -->
-      <header class="sticky top-0 z-20 bg-[var(--card)] border-b border-[var(--border)]">
-        <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-3">
+      <header class="sticky top-0 z-40 bg-[var(--card)] border-b border-[var(--border)]">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
           <!-- Mobile brand -->
           <div class="flex items-center gap-2.5 lg:hidden min-w-0">
             <img src="./assets/logo.jpg" alt="HSP Defence Academy" class="w-9 h-9 rounded-full object-cover shrink-0" style="border: 1.5px solid #C8962E;" />
             <div class="min-w-0">
-              <div class="font-bold text-sm leading-tight truncate">HSP Defence</div>
+              <div class="font-bold text-sm leading-tight whitespace-nowrap">HSP Defence</div>
               <div class="text-xs text-[var(--muted-foreground)] leading-tight">Academy</div>
             </div>
           </div>
@@ -191,14 +202,14 @@
 
           <!-- Right Actions -->
           <div class="flex items-center gap-2 shrink-0">
-            <button id="lang-toggle" onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition tabular" title="Switch language">
+            <button id="lang-toggle" onclick="toggleLang()" class="px-2 py-1.5 sm:px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition tabular" title="Switch language">
               EN / हिं
             </button>
             <a href="https://youtube.com/@hsp_defence_academy" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-crimson)] transition">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#E03131"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3-5 3z"/></svg>
               <span>YouTube</span>
             </a>
-            <button id="auth-header-btn" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold btn-gold transition">
+            <button id="auth-header-btn" onclick="openAuthModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-3 rounded-lg text-xs font-semibold whitespace-nowrap btn-gold transition">
               <span>Login</span>
             </button>
             <button onclick="switchTab('jobs')" class="relative p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition" aria-label="Job Updates">
@@ -226,7 +237,7 @@
     </div>
 
     <!-- Mobile Bottom App Bar -->
-    <nav id="mobile-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[var(--card)] border-t border-[var(--border)] px-1 py-1.5 grid grid-cols-6 gap-0.5"></nav>
+    <nav id="mobile-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--card)] border-t border-[var(--border)] px-1 py-1.5 grid grid-cols-6 gap-0.5"></nav>
   </div>
 
   <!-- Toast -->
@@ -754,7 +765,7 @@
         <button onclick="switchTab('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition ${state.tab === item.id ? 'nav-active' : 'text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]'}">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
           <span class="truncate">${t(item.key)}</span>
-          ${item.id === 'quiz' ? `<span class="ml-auto text-xs font-semibold px-1.5 py-0.5 rounded badge-alert">Live</span>` : ''}
+          ${item.id === 'quiz' && QUIZ_SETS.some(qs => qs.questions && qs.questions.length > 0) ? `<span class="ml-auto text-xs font-semibold px-1.5 py-0.5 rounded badge-alert">Live</span>` : ''}
         </button>
       `).join("");
 
@@ -804,7 +815,7 @@
       const title = state.lang === "hi" ? c.titleHi : c.title;
       return `
         <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col card-hover">
-          <div class="p-4 text-white relative" style="background: linear-gradient(135deg, ${c.accent} 0%, #151B16 100%);">
+          <div onclick="openCourseModal('${c.id}')" class="p-4 text-white relative cursor-pointer" style="background: linear-gradient(135deg, ${c.accent} 0%, #151B16 100%);">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-black/35">${c.exam}</span>
               <span class="text-xs font-bold px-2 py-0.5 rounded-md ${c.type === 'free' ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-neutral-900'}">${c.type === 'free' ? t('free') : '₹' + c.price}</span>
@@ -1530,7 +1541,7 @@
       const enrolled = state.enrolledCourses.includes(c.id);
       openModal(`
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl fade-in">
-          <div class="p-5 text-white flex items-start justify-between gap-3" style="background: linear-gradient(135deg, ${c.accent} 0%, #151B16 100%);">
+          <div class="sticky top-0 z-10 p-5 text-white flex items-start justify-between gap-3" style="background: linear-gradient(135deg, ${c.accent} 0%, #151B16 100%);">
             <div>
               <span class="text-xs font-semibold px-2 py-0.5 rounded bg-black/35">${c.exam} • ${c.type === 'free' ? 'FREE' : '₹' + c.price}</span>
               <h2 class="text-lg font-bold mt-2">${state.lang === 'hi' ? c.titleHi : c.title}</h2>
@@ -3337,12 +3348,13 @@
       state.localVisits = [entry, ...(state.localVisits || [])].slice(0, 120);
       saveState();
 
-      if (!isSupabaseReady()) return;
+      if (!isSupabaseReady() || window.__sbTablesMissing) return;
       try {
-        await sbFetch("/rest/v1/site_visits", {
+        const vr = await sbFetch("/rest/v1/site_visits", {
           method: "POST",
           body: JSON.stringify(entry)
         });
+        if (vr && vr.status === 404) window.__sbTablesMissing = true;
       } catch {}
     }
 
@@ -3421,9 +3433,10 @@
     }
 
     async function pullCatalogFromSupabase() {
-      if (!isSupabaseReady()) return;
+      if (!isSupabaseReady() || window.__sbTablesMissing) return;
       try {
         const res = await sbFetch("/rest/v1/catalog_store?id=eq.main&select=payload");
+        if (res.status === 404) { window.__sbTablesMissing = true; return; }
         if (res.ok) {
           const rows = await res.json();
           const data = rows?.[0]?.payload;
@@ -3792,8 +3805,11 @@
       localStorage.setItem("hsp_catalog_cleanup_v2", "1");
     }
     loadCatalog();
-    logSiteVisit(state.tab);
-    if (isSupabaseReady()) { pullCatalogFromSupabase(); }
+    if (isSupabaseReady()) {
+      pullCatalogFromSupabase().finally(() => { if (!window.__sbTablesMissing) logSiteVisit(state.tab); });
+    } else {
+      logSiteVisit(state.tab);
+    }
 
     // ---------------- Render Loop ----------------
     function renderAll() {
