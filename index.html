@@ -212,7 +212,7 @@
             <button id="auth-header-btn" onclick="openAuthModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 sm:px-3 rounded-lg text-xs font-semibold whitespace-nowrap btn-gold transition">
               <span>Login</span>
             </button>
-            <button onclick="openShareModal()" class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition" aria-label="Share Website" title="Share Website">
+            <button onclick="openShareModal()" class="p-2 rounded-lg text-white transition hover:opacity-90" style="background: #0284C7;" aria-label="Share Website" title="Share Website">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
                 <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>
@@ -903,9 +903,9 @@
               <div class="text-xs font-semibold tracking-wide text-white/90">Think Positive • Stay Motivated • Keep Going</div>
               <div class="flex flex-wrap items-center gap-2.5 pt-2">
                 <button onclick="switchTab('courses')" class="btn-gold px-4 py-2.5 rounded-xl text-sm">${t('explore_courses')}</button>
-                <button onclick="switchTab('quiz')" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/25 text-white transition">${t('start_quiz')}</button>
-                <button onclick="openYoutubeModal()" class="px-3.5 py-2.5 rounded-xl text-sm font-medium bg-black/35 hover:bg-black/50 border border-white/20 text-white transition">YouTube Channel</button>
-                <button type="button" onclick="openShareModal()" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/25 text-white transition">Share</button>
+                <button onclick="switchTab('quiz')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white shadow-sm transition hover:opacity-90" style="background: #D96B1C;">${t('start_quiz')}</button>
+                <button onclick="openYoutubeModal()" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white shadow-sm transition hover:opacity-90" style="background: #DC2626;">YouTube Channel</button>
+                <button type="button" onclick="openShareModal()" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white shadow-sm transition hover:opacity-90" style="background: #0284C7;">Share</button>
                 <a href="./downloads/HSP-Defence-Academy-v1.0.apk" download class="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white transition hover:opacity-90" style="background: #1F8A5B;">Download Android App</a>
               </div>
               </div>
@@ -1421,7 +1421,7 @@
                 <div class="text-xs text-[var(--muted-foreground)]">${state.lang === 'hi' ? 'एक बार लॉगिन करें और होम स्क्रीन पर पिन कर दें — अगली बार बिना लॉगिन सीधे खुलेगा।' : 'Log in once and pin to your home screen — opens like an app with your session saved.'}</div>
               </div>
             </div>
-            <button type="button" onclick="promptInstallOrPin()" class="btn-gold px-4 py-2 rounded-xl text-xs shrink-0">${state.lang === 'hi' ? 'होम स्क्रीन पर जोड़ें' : 'Pin / Install App'}</button>
+            <button type="button" onclick="promptInstallOrPin()" class="px-4 py-2 rounded-xl text-xs font-bold text-white shrink-0 transition hover:opacity-90" style="background: #0F766E;">${state.lang === 'hi' ? 'होम स्क्रीन पर जोड़ें' : 'Pin / Install App'}</button>
           </div>
 
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -2349,7 +2349,7 @@
                 <span>WhatsApp: 8937913561</span>
               </a>
             ` : ''}
-            <a href="mailto:${escapeHtml(state.contactEmail || 'hspdefenceacademy@gmail.com')}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition">
+            <a href="mailto:${escapeHtml(state.contactEmail || 'hspdefenceacademy@gmail.com')}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white shadow-sm transition hover:opacity-90" style="background: #1D4ED8;">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
               <span>${escapeHtml(state.contactEmail || 'hspdefenceacademy@gmail.com')}</span>
             </a>
@@ -2370,6 +2370,10 @@
                 <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>
               </svg>
               <span>${state.lang === 'hi' ? 'वेबसाइट शेयर करें' : 'Share Website'}</span>
+            </button>
+            <button type="button" onclick="promptInstallOrPin()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white shadow-sm transition hover:opacity-90" style="background: #0F766E;">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>
+              <span>${state.lang === 'hi' ? 'होम पर पिन करें' : 'Pin App'}</span>
             </button>
           </div>
         </div>
