@@ -1,0 +1,3374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSP Defence Academy — Complete Learning Web App</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#2F5233" />
+  <meta property="og:title" content="HSP Defence Academy — Complete Learning App" />
+  <meta property="og:description" content="Free & Paid Courses, Mock Tests, Daily Live Quiz, Sarkari Job Updates, PDF Notes & e-Books for NDA, CDS, Agniveer, Airforce, Navy & SSC GD." />
+  <meta property="og:image" content="./assets/hero.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="description" content="HSP Defence Academy complete web app for NDA, CDS, Agniveer, Airforce, Navy, and SSC GD aspirants: Free & Paid Courses, Mock Tests, Daily Live Quiz, Sarkari Job Updates, PDF Notes & e-Books." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --hsp-gold: #C8962E;
+      --hsp-gold-strong: #A6791C;
+      --hsp-gold-soft: rgba(200, 150, 46, 0.14);
+      --hsp-olive: #2F5233;
+      --hsp-olive-soft: rgba(47, 82, 51, 0.14);
+      --hsp-emerald: #1F8A5B;
+      --hsp-emerald-soft: rgba(31, 138, 91, 0.14);
+      --hsp-crimson: #C0392B;
+      --hsp-crimson-soft: rgba(192, 57, 43, 0.13);
+      --hsp-amber: #C97A16;
+      --hsp-amber-soft: rgba(201, 122, 22, 0.14);
+      --hsp-navy: #1E3A5F;
+      --hsp-navy-soft: rgba(30, 58, 95, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .hero-scrim {
+      background: linear-gradient(
+        95deg,
+        rgba(14, 19, 15, 0.90) 0%,
+        rgba(14, 19, 15, 0.72) 48%,
+        rgba(14, 19, 15, 0.34) 100%
+      );
+    }
+    @media (max-width: 639px) {
+      .hero-scrim {
+        background: linear-gradient(
+          180deg,
+          rgba(14, 19, 15, 0.62) 0%,
+          rgba(14, 19, 15, 0.88) 100%
+        );
+      }
+    }
+
+    .nav-active {
+      background-color: var(--hsp-gold-soft);
+      color: var(--hsp-gold);
+      font-weight: 600;
+    }
+
+    .card-hover {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: var(--hsp-gold);
+    }
+
+    .modal-backdrop {
+      background: rgba(8, 12, 10, 0.68);
+      backdrop-filter: blur(4px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+
+    .btn-gold {
+      background-color: var(--hsp-gold);
+      color: #111512;
+      font-weight: 600;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-gold:hover { background-color: #D8A63C; }
+    .btn-gold:active { transform: scale(0.98); }
+
+    .btn-olive {
+      background-color: var(--hsp-olive);
+      color: #F4F7F4;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+    }
+    .btn-olive:hover { background-color: #3A643F; }
+
+    .badge-free {
+      background-color: var(--hsp-emerald-soft);
+      color: var(--hsp-emerald);
+    }
+    .badge-paid {
+      background-color: var(--hsp-gold-soft);
+      color: var(--hsp-gold);
+    }
+    .badge-alert {
+      background-color: var(--hsp-crimson-soft);
+      color: var(--hsp-crimson);
+    }
+    .badge-amber {
+      background-color: var(--hsp-amber-soft);
+      color: var(--hsp-amber);
+    }
+    .badge-navy {
+      background-color: var(--hsp-navy-soft);
+      color: #4B83C3;
+    }
+
+    .book-cover-pattern {
+      background-image: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 55%, rgba(0,0,0,0.22) 100%);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+
+  <div id="app" class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen bg-[var(--card)] border-r border-[var(--border)] z-30">
+      <div class="p-5 border-b border-[var(--border)] flex items-center gap-3">
+        <img src="./assets/logo.jpg" alt="HSP Defence Academy Logo" class="w-11 h-11 rounded-full object-cover shrink-0 shadow-md" style="border: 2px solid #C8962E;" />
+        <div class="min-w-0">
+          <div class="font-bold text-sm tracking-wide leading-tight">HSP DEFENCE</div>
+          <div class="text-xs text-[var(--muted-foreground)] tracking-wider">ACADEMY APP</div>
+        </div>
+      </div>
+
+      <nav id="desktop-nav" class="flex-1 p-3 space-y-1 overflow-y-auto"></nav>
+
+      <div class="p-4 border-t border-[var(--border)] space-y-3">
+        <div class="rounded-xl p-3 bg-[var(--background)] border border-[var(--border)]">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="text-[var(--muted-foreground)]" data-i18n="streak_label">Study Streak</span>
+            <span class="font-semibold tabular" style="color: var(--hsp-gold);" id="sidebar-streak">5 Days</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]" data-i18n="xp_label">Quiz XP</span>
+            <span class="font-semibold tabular text-[var(--foreground)]" id="sidebar-xp">420 XP</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-[var(--border)] mt-2.5 overflow-hidden">
+            <div id="sidebar-xp-bar" class="h-full rounded-full" style="width: 42%; background-color: var(--hsp-gold);"></div>
+          </div>
+        </div>
+
+        <button onclick="openProfileModal()" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-[var(--background)] transition text-left">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--hsp-olive); color: #F4F7F4;" id="sidebar-avatar">AR</div>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-semibold truncate" id="sidebar-user-name">Cadet Arjun</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate" id="sidebar-user-exam">Target: NDA / CDS</div>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-[var(--card)] border-b border-[var(--border)]">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-3">
+          <!-- Mobile brand -->
+          <div class="flex items-center gap-2.5 lg:hidden min-w-0">
+            <img src="./assets/logo.jpg" alt="HSP Defence Academy" class="w-9 h-9 rounded-full object-cover shrink-0" style="border: 1.5px solid #C8962E;" />
+            <div class="min-w-0">
+              <div class="font-bold text-sm leading-tight truncate">HSP Defence</div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-tight">Academy</div>
+            </div>
+          </div>
+
+          <!-- Search -->
+          <div class="hidden sm:flex items-center flex-1 max-w-md relative">
+            <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input id="global-search" type="text" placeholder="Search courses, tests, jobs, PDFs..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] focus:outline-none focus:border-[var(--hsp-gold)] text-[var(--foreground)] placeholder-[var(--muted-foreground)]" />
+          </div>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="lang-toggle" onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition tabular" title="Switch language">
+              EN / हिं
+            </button>
+            <a href="https://youtube.com/@hsp_defence_academy" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-crimson)] transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#E03131"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3-5 3z"/></svg>
+              <span>YouTube</span>
+            </a>
+            <button id="auth-header-btn" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold btn-gold transition">
+              <span>Login</span>
+            </button>
+            <button onclick="switchTab('jobs')" class="relative p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition" aria-label="Job Updates">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style="background: var(--hsp-crimson);"></span>
+            </button>
+            <button onclick="switchTab('library')" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs" style="background: var(--hsp-olive); color: #F4F7F4;" id="mobile-avatar">AR</button>
+          </div>
+        </div>
+        <!-- Mobile search bar -->
+        <div class="sm:hidden px-4 pb-3">
+          <div class="relative">
+            <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input id="global-search-mobile" type="text" placeholder="Search courses, tests, jobs, PDFs..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-[var(--background)] border border-[var(--border)] focus:outline-none text-[var(--foreground)] placeholder-[var(--muted-foreground)]" />
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Scroll Content -->
+      <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-6 py-5 pb-24 lg:pb-10 space-y-6"></main>
+    </div>
+
+    <!-- Mobile Bottom App Bar -->
+    <nav id="mobile-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[var(--card)] border-t border-[var(--border)] px-1 py-1.5 grid grid-cols-6 gap-0.5"></nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl text-sm font-medium shadow-xl border border-[var(--border)]" style="background: #1B241E; color: #F3F6F4;"></div>
+
+  <!-- Modal Host -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 modal-backdrop"></div>
+
+  <script>
+    // Embedded compressed images (injected post-save so artifact stays 100% self-contained)
+    const HERO_IMAGE = "./assets/hero.jpg";
+    const LOGO_IMAGE = "./assets/logo.jpg";
+    const TRAINING_IMAGE = "./assets/training.jpg";
+
+    // ---------------- I18N Dictionary ----------------
+    const I18N = {
+      en: {
+        nav_home: "Home",
+        nav_courses: "Courses",
+        nav_tests: "Test Series",
+        nav_quiz: "Daily Quiz",
+        nav_jobs: "Job Updates",
+        nav_pdfs: "PDF & e-Books",
+        nav_library: "My Library",
+        nav_admin: "Admin Panel",
+        streak_label: "Study Streak",
+        xp_label: "Quiz XP",
+        hero_title: "Crack NDA, CDS, Agniveer & Defence Exams",
+        hero_sub: "Complete preparation ecosystem by HSP Defence Academy — Free & Paid Courses, Full-Length Mock Tests, Daily Live Quiz, Sarkari Job Alerts, PDF Notes & e-Books.",
+        explore_courses: "Explore Courses",
+        start_quiz: "Start Daily Quiz",
+        quick_access: "Quick Access",
+        featured_courses: "Featured Online Batches",
+        view_all: "View All",
+        latest_jobs: "Latest Sarkari Job Updates",
+        today_challenge: "Today's Live Quiz Challenge",
+        free: "FREE",
+        paid: "PAID",
+        all: "All",
+        enrolled: "Enrolled",
+        enroll_now: "Enroll Now",
+        start_free: "Start Free",
+        start_test: "Start Test",
+        retake_test: "Retake Test",
+        search_ph: "Search courses, tests, jobs, PDFs...",
+        demo_note: "Interactive Preview • Sample demo data persisted locally in your browser"
+      },
+      hi: {
+        nav_home: "होम",
+        nav_courses: "कोर्स",
+        nav_tests: "टेस्ट सीरीज़",
+        nav_quiz: "डेली क्विज़",
+        nav_jobs: "जॉब अपडेट",
+        nav_pdfs: "PDF / ई-बुक",
+        nav_library: "मेरी लाइब्रेरी",
+        nav_admin: "एडमिन पैनल",
+        streak_label: "स्टडी स्ट्रीक",
+        xp_label: "क्विज़ XP",
+        hero_title: "NDA, CDS, अग्निवीर और सभी डिफेंस परीक्षाओं की तैयारी",
+        hero_sub: "HSP डिफेंस एकेडमी का कम्प्लीट ऐप प्लेटफॉर्म — फ्री और पेड कोर्सेस, मॉक टेस्ट, डेली लाइव क्विज़, सरकारी जॉब अलर्ट, PDF नोट्स और ई-बुक्स एक ही जगह।",
+        explore_courses: "कोर्स देखें",
+        start_quiz: "डेली क्विज़ खेलें",
+        quick_access: "त्वरित एक्सेस",
+        featured_courses: "प्रमुख ऑनलाइन बैच",
+        view_all: "सभी देखें",
+        latest_jobs: "ताज़ा सरकारी जॉब अपडेट",
+        today_challenge: "आज का लाइव क्विज़ चैलेंज",
+        free: "फ्री",
+        paid: "पेड",
+        all: "सभी",
+        enrolled: "जॉइन्ड",
+        enroll_now: "अभी जुड़ें",
+        start_free: "फ्री शुरू करें",
+        start_test: "टेस्ट दें",
+        retake_test: "दोबारा दें",
+        search_ph: "कोर्स, टेस्ट, जॉब, PDF खोजें...",
+        demo_note: "इंटरैक्टिव प्रीव्यू • डेमो डेटा आपके ब्राउज़र में सुरक्षित रहता है"
+      }
+    };
+
+    // ---------------- Seed Data ----------------
+    const COURSES = [
+      {
+        id: "c1",
+        title: "Agniveer Army GD Complete Foundation",
+        titleHi: "अग्निवीर आर्मी GD कम्प्लीट फाउंडेशन",
+        exam: "Agniveer",
+        type: "free",
+        price: 0,
+        mrp: 0,
+        instructor: "HSP Sir & Team",
+        lectures: 68,
+        hours: "54 hrs",
+        rating: 4.9,
+        students: "18.4k",
+        validity: "Lifetime",
+        accent: "#1F8A5B",
+        summary: "Full YouTube-linked foundation batch covering General Knowledge, General Science, Basic Maths, and Reasoning for Army GD & Tradesman.",
+        syllabus: ["Number System & Simplification", "Indian History & Polity Core", "Physics, Chemistry & Bio One-Liners", "Reasoning & Pattern Drills", "Physical 1600m Strategy"]
+      },
+      {
+        id: "c2",
+        title: "NDA (I) 2027 Shaurya Pro Batch",
+        titleHi: "NDA (I) 2027 शौर्य प्रो बैच",
+        exam: "NDA",
+        type: "paid",
+        price: 1999,
+        mrp: 4999,
+        instructor: "Capt. Vikram (Retd.) & HSP Team",
+        lectures: 185,
+        hours: "210 hrs",
+        rating: 4.8,
+        students: "6.2k",
+        validity: "12 Months",
+        accent: "#C8962E",
+        summary: "Comprehensive live + recorded batch for Maths & GAT with weekly doubt sessions, chapter-wise DPPs, printed-style PDF notes, and 25 mock tests.",
+        syllabus: ["Matrices, Determinants & Calculus", "Trigonometry & 3D Geometry", "English Grammar & Comprehension", "Geography, Economy & Current Affairs", "SSB Basics & OLQ Orientation"]
+      },
+      {
+        id: "c3",
+        title: "CDS Officer Selection Target Batch",
+        titleHi: "CDS ऑफिसर सेलेक्शन टारगेट बैच",
+        exam: "CDS",
+        type: "paid",
+        price: 2499,
+        mrp: 5999,
+        instructor: "HSP Sir & Maj. Mehta (Retd.)",
+        lectures: 210,
+        hours: "240 hrs",
+        rating: 4.9,
+        students: "4.1k",
+        validity: "12 Months",
+        accent: "#2F5233",
+        summary: "Complete IMA / INA / AFA / OTA coverage with dedicated English editorial analysis, GS deep dives, and Elementary Maths shortcuts.",
+        syllabus: ["Elementary Maths Complete", "English Vocabulary & Cloze Tests", "Modern History & Defence Polity", "Monthly Current Affairs Magazines", "PYQ Analysis (2018–2026)"]
+      },
+      {
+        id: "c4",
+        title: "Airforce Group X & Y Crash Course",
+        titleHi: "एयरफोर्स ग्रुप X और Y क्रैश कोर्स",
+        exam: "Airforce / Navy",
+        type: "paid",
+        price: 999,
+        mrp: 2499,
+        instructor: "Er. Rohit & HSP Faculty",
+        lectures: 96,
+        hours: "82 hrs",
+        rating: 4.7,
+        students: "8.9k",
+        validity: "6 Months",
+        accent: "#1E3A5F",
+        summary: "Fast-track revision covering Physics, Technical Maths, English, and RAGA with exam-level practice sets and Phase II GD prep.",
+        syllabus: ["Physics Numericals & Laws", "Technical Maths Fast Tricks", "RAGA Reasoning & Static GK", "English Spotting Errors", "Phase-II GD Topics"]
+      },
+      {
+        id: "c5",
+        title: "Static GK & Defence Current Affairs Marathon",
+        titleHi: "स्टैटिक GK और डिफेंस करंट अफेयर्स मैराथन",
+        exam: "CDS",
+        type: "free",
+        price: 0,
+        mrp: 0,
+        instructor: "HSP Sir",
+        lectures: 42,
+        hours: "38 hrs",
+        rating: 4.9,
+        students: "24.1k",
+        validity: "Lifetime",
+        accent: "#1F8A5B",
+        summary: "Free high-yield playlists on military exercises, missile systems, ranks, awards, national parks, and top 500 exam-repeated GK facts.",
+        syllabus: ["Indian Defence Exercises", "Missiles, Submarines & Aircrafts", "Military Ranks & Commands", "Awards, Books & Authors", "Last 6 Months Current Affairs"]
+      },
+      {
+        id: "c6",
+        title: "SSC GD Constable Sankalp Batch",
+        titleHi: "SSC GD कांस्टेबल संकल्प बैच",
+        exam: "SSC GD",
+        type: "paid",
+        price: 699,
+        mrp: 1999,
+        instructor: "HSP Reasoning & Hindi Team",
+        lectures: 120,
+        hours: "110 hrs",
+        rating: 4.8,
+        students: "11.5k",
+        validity: "9 Months",
+        accent: "#C97A16",
+        summary: "Bilingual coverage of Elementary Maths, General Intelligence, Hindi/English, and General Awareness designed specifically for SSC GD merit.",
+        syllabus: ["Percentage, Profit-Loss & SI/CI", "Verbal & Non-Verbal Reasoning", "Hindi Vyakaran / English", "SSC PYQ Speed Practice"]
+      },
+      {
+        id: "c7",
+        title: "NDA Maths PYQ Free Practice Series",
+        titleHi: "NDA मैथ्स PYQ फ्री प्रैक्टिस सीरीज़",
+        exam: "NDA",
+        type: "free",
+        price: 0,
+        mrp: 0,
+        instructor: "Ankit Sir",
+        lectures: 35,
+        hours: "29 hrs",
+        rating: 4.8,
+        students: "13.2k",
+        validity: "Lifetime",
+        accent: "#1F8A5B",
+        summary: "Step-by-step free video solutions of last 10 years NDA Mathematics tricky questions with time-saving elimination shortcuts.",
+        syllabus: ["Quadratic & Complex Numbers", "Probability & Statistics", "Vectors & Straight Lines", "Differentiation Shortcuts"]
+      },
+      {
+        id: "c8",
+        title: "Indian Navy SSR / MR Agni Batch",
+        titleHi: "इंडियन नेवी SSR / MR अग्नि बैच",
+        exam: "Airforce / Navy",
+        type: "paid",
+        price: 849,
+        mrp: 2199,
+        instructor: "HSP Technical Team",
+        lectures: 88,
+        hours: "74 hrs",
+        rating: 4.7,
+        students: "5.4k",
+        validity: "6 Months",
+        accent: "#1E3A5F",
+        summary: "Dedicated Navy syllabus with Science, Mathematics, English, and General Awareness plus PFT guidance notes.",
+        syllabus: ["Mechanics, Optics & Electricity", "Algebra & Mensuration", "Maritime GK & Geography", "Sectional Speed Drills"]
+      }
+    ];
+
+    const TEST_SERIES = [
+      {
+        id: "t1",
+        title: "Agniveer Army GD All-India Free Mock #1",
+        titleHi: "अग्निवीर आर्मी GD ऑल-इंडिया फ्री मॉक #1",
+        exam: "Agniveer",
+        type: "free",
+        price: 0,
+        totalTests: 1,
+        questionsCount: 6,
+        durationMin: 8,
+        marks: 12,
+        negMark: 0.5,
+        attempts: "14.2k",
+        lang: "EN / HI",
+        questions: [
+          {
+            q: "Where is the headquarters of the Indian Army located?",
+            qHi: "भारतीय थल सेना (Indian Army) का मुख्यालय कहाँ स्थित है?",
+            opts: ["Mumbai", "New Delhi", "Dehradun", "Pune"],
+            ans: 1,
+            exp: "The Integrated Headquarters of the Ministry of Defence (Army) is located in New Delhi."
+          },
+          {
+            q: "Which is the highest peacetime gallantry award in India?",
+            qHi: "भारत में शांतिकाल का सर्वोच्च वीरता पुरस्कार कौन-सा है?",
+            opts: ["Param Vir Chakra", "Kirti Chakra", "Ashoka Chakra", "Shaurya Chakra"],
+            ans: 2,
+            exp: "Ashoka Chakra is India's highest peacetime military decoration, while Param Vir Chakra is the highest wartime award."
+          },
+          {
+            q: "If a train travels 180 km in 3 hours, what is its speed in m/s?",
+            qHi: "यदि एक ट्रेन 3 घंटे में 180 km चलती है, तो उसकी चाल m/s में क्या होगी?",
+            opts: ["15 m/s", "16.67 m/s", "18 m/s", "20 m/s"],
+            ans: 1,
+            exp: "Speed = 180 / 3 = 60 km/h. Convert to m/s: 60 × (5/18) = 16.67 m/s."
+          },
+          {
+            q: "Which gas is most abundant in Earth's atmosphere?",
+            qHi: "पृथ्वी के वायुमंडल में कौन-सी गैस सबसे अधिक मात्रा में पाई जाती है?",
+            opts: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"],
+            ans: 2,
+            exp: "Nitrogen makes up roughly 78% of Earth's atmosphere, followed by Oxygen at ~21%."
+          },
+          {
+            q: "Where is the Indian Military Academy (IMA) situated?",
+            qHi: "भारतीय सैन्य अकादमी (IMA) कहाँ स्थित है?",
+            opts: ["Khadakwasla", "Dehradun", "Chennai", "Gaya"],
+            ans: 1,
+            exp: "IMA is located in Dehradun, Uttarakhand. NDA is in Khadakwasla (Pune) and OTA is in Chennai."
+          },
+          {
+            q: "Find the value of 15% of 400 + 20% of 150.",
+            qHi: "400 का 15% + 150 का 20% का मान ज्ञात कीजिए।",
+            opts: ["80", "90", "95", "100"],
+            ans: 1,
+            exp: "15% of 400 = 60, and 20% of 150 = 30. Total = 60 + 30 = 90."
+          }
+        ]
+      },
+      {
+        id: "t2",
+        title: "NDA (I) Full-Length GAT Mini Mock (Free)",
+        titleHi: "NDA (I) फुल-लेंथ GAT मिनी मॉक (फ्री)",
+        exam: "NDA",
+        type: "free",
+        price: 0,
+        totalTests: 1,
+        questionsCount: 6,
+        durationMin: 10,
+        marks: 24,
+        negMark: 1.33,
+        attempts: "9.8k",
+        lang: "EN / HI",
+        questions: [
+          {
+            q: "The Tropic of Cancer passes through how many Indian states?",
+            qHi: "कर्क रेखा भारत के कितने राज्यों से होकर गुजरती है?",
+            opts: ["6", "7", "8", "9"],
+            ans: 2,
+            exp: "It passes through 8 states: Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram."
+          },
+          {
+            q: "SI unit of electrical resistance is:",
+            qHi: "विद्युत प्रतिरोध (Electrical Resistance) का SI मात्रक है:",
+            opts: ["Volt", "Ampere", "Ohm", "Watt"],
+            ans: 2,
+            exp: "Electrical resistance is measured in Ohms (Ω)."
+          },
+          {
+            q: "Choose the synonym of 'VALOR':",
+            qHi: "'VALOR' का समानार्थी शब्द चुनें:",
+            opts: ["Timidity", "Courage", "Carelessness", "Anger"],
+            ans: 1,
+            exp: "Valor means great courage in the face of danger, especially in battle."
+          },
+          {
+            q: "Who founded the Indian National Army (Azad Hind Fauj) reorganization in Singapore (1943)?",
+            qHi: "सिंगापुर (1943) में आज़ाद हिंद फ़ौज का पुनर्गठन किसने किया था?",
+            opts: ["Bhagat Singh", "Subhas Chandra Bose", "Lala Lajpat Rai", "Bal Gangadhar Tilak"],
+            ans: 1,
+            exp: "Netaji Subhas Chandra Bose took command and reorganized the INA in Singapore in 1943."
+          },
+          {
+            q: "Which mirror is used by dentists to see an enlarged image of teeth?",
+            qHi: "दंत चिकित्सक दाँतों की बड़ी छवि देखने के लिए किस दर्पण का उपयोग करते हैं?",
+            opts: ["Convex Mirror", "Concave Mirror", "Plane Mirror", "Cylindrical Lens"],
+            ans: 1,
+            exp: "A concave mirror forms a magnified virtual image when an object is placed between its pole and focus."
+          },
+          {
+            q: "Article 352 of the Indian Constitution deals with:",
+            qHi: "भारतीय संविधान का अनुच्छेद 352 किससे संबंधित है?",
+            opts: ["Financial Emergency", "National Emergency", "President's Rule", "Right to Equality"],
+            ans: 1,
+            exp: "Article 352 deals with the proclamation of National Emergency on grounds of war, external aggression, or armed rebellion."
+          }
+        ]
+      },
+      {
+        id: "t3",
+        title: "Agniveer Army 50 Full Mock Test Pack",
+        titleHi: "अग्निवीर आर्मी 50 फुल मॉक टेस्ट पैक",
+        exam: "Agniveer",
+        type: "paid",
+        price: 199,
+        totalTests: 50,
+        questionsCount: 5,
+        durationMin: 6,
+        marks: 10,
+        negMark: 0.5,
+        attempts: "6.4k",
+        lang: "EN / HI",
+        questions: [
+          {
+            q: "Which river is known as the 'Sorrow of Bihar'?",
+            qHi: "किस नदी को 'बिहार का शोक' कहा जाता है?",
+            opts: ["Ganga", "Kosi", "Son", "Gandak"],
+            ans: 1,
+            exp: "Kosi is frequently called the Sorrow of Bihar due to its shifting course and recurring floods."
+          },
+          {
+            q: "What is the chemical formula of common salt?",
+            qHi: "साधारण नमक का रासायनिक सूत्र क्या है?",
+            opts: ["HCl", "NaOH", "NaCl", "KCl"],
+            ans: 2,
+            exp: "Sodium chloride (NaCl) is common table salt."
+          },
+          {
+            q: "The equivalent rank of Army 'Major' in the Indian Air Force is:",
+            qHi: "भारतीय थल सेना के 'मेजर' के समकक्ष वायु सेना में कौन-सी रैंक है?",
+            opts: ["Flight Lieutenant", "Squadron Leader", "Wing Commander", "Group Captain"],
+            ans: 1,
+            exp: "Army Major = Air Force Squadron Leader = Navy Lieutenant Commander."
+          },
+          {
+            q: "Average of first 5 prime numbers is:",
+            qHi: "प्रथम 5 अभाज्य संख्याओं का औसत क्या है?",
+            opts: ["5.2", "5.6", "6.0", "5.8"],
+            ans: 1,
+            exp: "First 5 primes: 2, 3, 5, 7, 11. Sum = 28. Average = 28 / 5 = 5.6."
+          },
+          {
+            q: "Who is the Supreme Commander of the Indian Armed Forces?",
+            qHi: "भारतीय सशस्त्र बलों का सर्वोच्च सेनापति कौन होता है?",
+            opts: ["Prime Minister", "Defence Minister", "President of India", "CDS"],
+            ans: 2,
+            exp: "Under Article 53(2), the President of India is the Supreme Commander of the Defence Forces."
+          }
+        ]
+      },
+      {
+        id: "t4",
+        title: "CDS (I) 2027 Complete 30 Test Series",
+        titleHi: "CDS (I) 2027 कम्प्लीट 30 टेस्ट सीरीज़",
+        exam: "CDS",
+        type: "paid",
+        price: 399,
+        totalTests: 30,
+        questionsCount: 5,
+        durationMin: 10,
+        marks: 15,
+        negMark: 0.33,
+        attempts: "3.7k",
+        lang: "EN / HI",
+        questions: [
+          {
+            q: "The 'Malabar' naval exercise involves India, USA, Japan, and:",
+            qHi: "'मालाबार' नौसैनिक अभ्यास में भारत, अमेरिका, जापान और कौन-सा देश शामिल है?",
+            opts: ["France", "Australia", "UK", "South Korea"],
+            ans: 1,
+            exp: "The Quad nations (India, US, Japan, and Australia) participate in Exercise Malabar."
+          },
+          {
+            q: "Which of the following is NOT a fundamental right?",
+            qHi: "निम्नलिखित में से कौन-सा मौलिक अधिकार नहीं है?",
+            opts: ["Right to Equality", "Right to Property", "Right to Freedom", "Right to Constitutional Remedies"],
+            ans: 1,
+            exp: "Right to Property was removed from Fundamental Rights by the 44th Amendment (1978) and made a legal right (Art 300A)."
+          },
+          {
+            q: "Tejas is an indigenous:",
+            qHi: "तेजस (Tejas) एक स्वदेशी क्या है?",
+            opts: ["Main Battle Tank", "Light Combat Aircraft", "Submarine", "Radars System"],
+            ans: 1,
+            exp: "HAL Tejas is India's indigenous supersonic Light Combat Aircraft (LCA)."
+          },
+          {
+            q: "Who wrote 'Discovery of India'?",
+            qHi: "'डिस्कवरी ऑफ इंडिया' पुस्तक किसने लिखी थी?",
+            opts: ["Mahatma Gandhi", "Jawaharlal Nehru", "Sardar Patel", "Rabindranath Tagore"],
+            ans: 1,
+            exp: "Jawaharlal Nehru wrote 'The Discovery of India' while imprisoned in Ahmednagar Fort."
+          },
+          {
+            q: "If x + 1/x = 4, then x² + 1/x² equals:",
+            qHi: "यदि x + 1/x = 4 है, तो x² + 1/x² का मान होगा:",
+            opts: ["12", "14", "16", "18"],
+            ans: 1,
+            exp: "Squaring both sides: x² + 2 + 1/x² = 16 → x² + 1/x² = 14."
+          }
+        ]
+      },
+      {
+        id: "t5",
+        title: "Airforce X/Y & SSC GD 40 Speed Mocks",
+        titleHi: "एयरफोर्स X/Y और SSC GD 40 स्पीड मॉक",
+        exam: "Airforce / Navy",
+        type: "paid",
+        price: 249,
+        totalTests: 40,
+        questionsCount: 5,
+        durationMin: 6,
+        marks: 10,
+        negMark: 0.25,
+        attempts: "7.1k",
+        lang: "EN / HI",
+        questions: [
+          {
+            q: "Dimensional formula of force is:",
+            qHi: "बल (Force) का विमीय सूत्र है:",
+            opts: ["[MLT⁻¹]", "[MLT⁻²]", "[ML²T⁻²]", "[M⁻¹LT⁻²]"],
+            ans: 1,
+            exp: "Force = Mass × Acceleration = M × LT⁻² = [MLT⁻²]."
+          },
+          {
+            q: "Complete the series: 3, 7, 15, 31, ?",
+            qHi: "श्रृंखला पूरी करें: 3, 7, 15, 31, ?",
+            opts: ["55", "61", "63", "65"],
+            ans: 2,
+            exp: "Each term follows (×2 + 1): 31 × 2 + 1 = 63."
+          },
+          {
+            q: "Indian Air Force Day is celebrated every year on:",
+            qHi: "भारतीय वायु सेना दिवस हर वर्ष कब मनाया जाता है?",
+            opts: ["15 January", "8 October", "4 December", "26 July"],
+            ans: 1,
+            exp: "Army Day: 15 Jan | Air Force Day: 8 Oct | Navy Day: 4 Dec | Kargil Vijay Diwas: 26 Jul."
+          },
+          {
+            q: "Choose the correct spelling:",
+            qHi: "सही स्पेलिंग चुनें:",
+            opts: ["Liutenant", "Lieutenant", "Leutenant", "Lietenant"],
+            ans: 1,
+            exp: "The correct spelling is 'Lieutenant'."
+          },
+          {
+            q: "Which vitamin is produced in the human body by sunlight?",
+            qHi: "सूर्य के प्रकाश से मानव शरीर में कौन-सा विटामिन बनता है?",
+            opts: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
+            ans: 3,
+            exp: "Skin synthesizes Vitamin D when exposed to UVB rays in sunlight."
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_SETS = [
+      {
+        id: "q_daily",
+        title: "Daily Live Defence & GK Quiz",
+        titleHi: "डेली लाइव डिफेंस और GK क्विज़",
+        tag: "LIVE TODAY",
+        xpPerQ: 20,
+        players: "2,418",
+        questions: [
+          { q: "Kargil Vijay Diwas is observed every year on which date?", qHi: "कारगिल विजय दिवस प्रत्येक वर्ष किस तिथि को मनाया जाता है?", opts: ["15 January", "26 July", "4 December", "16 December"], ans: 1, exp: "26 July commemorates India's victory in Operation Vijay (1999)." },
+          { q: "Which Indian missile is a supersonic cruise missile developed with Russia?", qHi: "रूस के सहयोग से विकसित भारत की सुपरसोनिक क्रूज़ मिसाइल कौन-सी है?", opts: ["Agni-V", "Prithvi", "BrahMos", "Akash"], ans: 2, exp: "BrahMos is a joint venture between DRDO (India) and NPO Mashinostroyeniya (Russia)." },
+          { q: "Where is the Naval Academy (INA) of India located?", qHi: "भारतीय नौसेना अकादमी (INA) कहाँ स्थित है?", opts: ["Kochi", "Ezhimala", "Visakhapatnam", "Karwar"], ans: 1, exp: "The Indian Naval Academy is situated at Ezhimala, Kannur district, Kerala." },
+          { q: "What is the motto of the Indian Air Force?", qHi: "भारतीय वायु सेना का आदर्श वाक्य (Motto) क्या है?", opts: ["Service Before Self", "Nabha Sparsham Deeptam", "Sham No Varunah", "Valour and Wisdom"], ans: 1, exp: "'Nabha Sparsham Deeptam' (Touch the Sky with Glory) is taken from the Bhagavad Gita." },
+          { q: "Which is the largest freshwater lake in India?", qHi: "भारत की सबसे बड़ी मीठे पानी की झील कौन-सी है?", opts: ["Chilika Lake", "Wular Lake", "Dal Lake", "Sambhar Lake"], ans: 1, exp: "Wular Lake in Jammu & Kashmir is one of Asia's largest freshwater lakes." }
+        ]
+      },
+      {
+        id: "q_maths",
+        title: "Fast Maths & Reasoning Sprint",
+        titleHi: "तेज़ मैथ्स और रीजनिंग स्प्रिंट",
+        tag: "SPEED DRILL",
+        xpPerQ: 25,
+        players: "1,105",
+        questions: [
+          { q: "If A:B = 2:3 and B:C = 4:5, find A:B:C.", qHi: "यदि A:B = 2:3 और B:C = 4:5 है, तो A:B:C ज्ञात करें।", opts: ["8:12:15", "6:12:15", "8:10:15", "2:3:5"], ans: 0, exp: "Multiply first by 4 (8:12) and second by 3 (12:15) → 8:12:15." },
+          { q: "A man buys an item for ₹500 and sells it for ₹625. Profit %?", qHi: "₹500 की वस्तु ₹625 में बेची गई। लाभ प्रतिशत क्या है?", opts: ["20%", "22%", "25%", "30%"], ans: 2, exp: "Profit = 125. Profit % = (125 / 500) × 100 = 25%." },
+          { q: "Simple interest on ₹2000 at 5% per annum for 3 years is:", qHi: "₹2000 पर 5% वार्षिक दर से 3 वर्ष का साधारण ब्याज क्या होगा?", opts: ["₹250", "₹300", "₹350", "₹400"], ans: 1, exp: "SI = (P × R × T) / 100 = (2000 × 5 × 3) / 100 = ₹300." },
+          { q: "Find the odd one out: 16, 25, 36, 48, 64", qHi: "असंगत संख्या चुनें: 16, 25, 36, 48, 64", opts: ["16", "25", "48", "64"], ans: 2, exp: "48 is not a perfect square; all others are squares of integers." },
+          { q: "Ratio of angles of a triangle is 1:2:3. The largest angle is:", qHi: "त्रिभुज के कोणों का अनुपात 1:2:3 है। सबसे बड़ा कोण क्या होगा?", opts: ["60°", "75°", "90°", "120°"], ans: 2, exp: "1+2+3 = 6 parts = 180° → 1 part = 30° → largest = 3×30 = 90°." }
+        ]
+      }
+    ];
+
+    const JOB_UPDATES = [
+      {
+        id: "j1",
+        category: "Recruitment",
+        title: "Indian Army Agniveer CEE Recruitment 2027",
+        org: "Join Indian Army",
+        vacancies: "25,000+ (Approx.)",
+        qualification: "8th / 10th / 12th Pass",
+        age: "17.5 – 21 Years",
+        lastDate: "15 Feb 2027",
+        fee: "₹250 (All Categories)",
+        status: "Active",
+        posted: "Today",
+        process: ["Online CEE Written Exam", "Physical Fitness & Measurement (1600m Run)", "Medical Examination", "Final Merit List"]
+      },
+      {
+        id: "j2",
+        category: "Recruitment",
+        title: "UPSC NDA & NA (I) 2027 Notification Out",
+        org: "Union Public Service Commission",
+        vacancies: "406 Posts",
+        qualification: "12th Pass / Appearing (PCM for AF/Navy)",
+        age: "16.5 – 19.5 Years",
+        lastDate: "20 Jan 2027",
+        fee: "₹100 (SC/ST/Female: Free)",
+        status: "Closing Soon",
+        posted: "1 day ago",
+        process: ["Written Exam (Maths 300 + GAT 600)", "5-Day SSB Interview", "Medical Board", "All-India Merit"]
+      },
+      {
+        id: "j3",
+        category: "Admit Card",
+        title: "Indian Air Force Agniveervayu Admit Card Released",
+        org: "CASB / Indian Air Force",
+        vacancies: "3,500+ Expected",
+        qualification: "12th PCM / Diploma (50%)",
+        age: "17.5 – 21 Years",
+        lastDate: "Exam: 18 Jan 2027",
+        fee: "Download Free",
+        status: "Admit Card",
+        posted: "2 days ago",
+        process: ["Phase-I Online Test", "Phase-II Physical & Adaptability Test", "Medical Exam"]
+      },
+      {
+        id: "j4",
+        category: "Recruitment",
+        title: "SSC GD Constable CAPF / SSF / Assam Rifles",
+        org: "Staff Selection Commission",
+        vacancies: "39,481 Posts",
+        qualification: "10th Pass from Recognized Board",
+        age: "18 – 23 Years (+Relaxation)",
+        lastDate: "05 Feb 2027",
+        fee: "₹100 (Women/SC/ST: Free)",
+        status: "Active",
+        posted: "3 days ago",
+        process: ["CBT Online Exam (160 Marks)", "PET / PST Running (5 km / 1.6 km)", "Detailed Medical Exam"]
+      },
+      {
+        id: "j5",
+        category: "Result",
+        title: "UPSC CDS (II) Final Written Result & Cutoff",
+        org: "Union Public Service Commission",
+        vacancies: "457 Posts (IMA/INA/AFA/OTA)",
+        qualification: "Graduation (B.Sc/B.Tech for INA/AFA)",
+        age: "19 – 25 Years",
+        lastDate: "SSB Starts Soon",
+        fee: "View Merit PDF",
+        status: "Result",
+        posted: "4 days ago",
+        process: ["Written Merit Released", "Register on Join Indian Army", "SSB Interview Call Letter"]
+      },
+      {
+        id: "j6",
+        category: "Answer Key",
+        title: "Indian Coast Guard Navik (GD/DB) Official Answer Key",
+        org: "Indian Coast Guard",
+        vacancies: "320 Posts",
+        qualification: "10th / 12th with Maths & Physics",
+        age: "18 – 22 Years",
+        lastDate: "Objections: 04 Jan 2027",
+        fee: "Check Online",
+        status: "Answer Key",
+        posted: "5 days ago",
+        process: ["Stage-I Computer Test", "Stage-II Physical & Docs", "Stage-III INS Chilka Verification"]
+      }
+    ];
+
+    const PDF_LIBRARY = [
+      {
+        id: "p1",
+        title: "Monthly Defence Current Affairs Digest",
+        subject: "Current Affairs",
+        format: "Free PDF",
+        type: "free",
+        price: 0,
+        pages: 48,
+        size: "4.2 MB",
+        lang: "Bilingual",
+        color: "#2F5233",
+        previewText: [
+          "1. Exercise Yudh Abhyas & Malabar Highlights — Key participating nations, host locations, and strategic takeaways asked in CDS/NDA.",
+          "2. Indigenous Defence Updates — HAL Tejas Mk1A, Pinaka Mk2 rocket tests, and INS Vikrant operational milestones.",
+          "3. Top 30 One-Liner MCQs — Quick exam-eve revision with bold answers and date anchors."
+        ]
+      },
+      {
+        id: "p2",
+        title: "500 Most Repeated Static GK One-Liners",
+        subject: "GK / GS",
+        format: "Free PDF",
+        type: "free",
+        price: 0,
+        pages: 34,
+        size: "2.8 MB",
+        lang: "Hindi + English",
+        color: "#1E3A5F",
+        previewText: [
+          "• Army Day: 15 January | Air Force Day: 8 October | Navy Day: 4 December | Vijay Diwas: 16 December.",
+          "• Highest Wartime Award: Param Vir Chakra | Highest Peacetime Award: Ashoka Chakra.",
+          "• Tri-Service Commands, Military Academies (NDA, IMA, OTA, INA, AFA) & their exact locations."
+        ]
+      },
+      {
+        id: "p3",
+        title: "NDA Maths Complete Formula Handbook",
+        subject: "Maths",
+        format: "e-Book",
+        type: "paid",
+        price: 149,
+        pages: 162,
+        size: "11.5 MB",
+        lang: "English",
+        color: "#8B5E1A",
+        previewText: [
+          "Chapter 1: Matrices & Determinants — Properties of adj(A), |kA| = kⁿ|A|, Cayley-Hamilton shortcuts.",
+          "Chapter 2: Trigonometry — Compound angles, sin/cos max-min values, height & distance templates.",
+          "Chapter 3: Calculus Quick Sheet — Standard integrals, King's property, and area bounded formulas."
+        ]
+      },
+      {
+        id: "p4",
+        title: "Agniveer GD & Tradesman Master e-Book",
+        subject: "Defence Special",
+        format: "e-Book",
+        type: "paid",
+        price: 99,
+        pages: 210,
+        size: "14.8 MB",
+        lang: "Hindi + English",
+        color: "#5C2A24",
+        previewText: [
+          "Section A: General Knowledge (History, Geography, Polity, Sports, Defence Awards).",
+          "Section B: General Science (1000+ MCQs from Physics, Chemistry & Biology NCERT base).",
+          "Section C: 15 Solved Previous-Year Style Practice Papers with full solutions."
+        ]
+      },
+      {
+        id: "p5",
+        title: "English 250 Root Words & Idioms Pack",
+        subject: "English",
+        format: "Free PDF",
+        type: "free",
+        price: 0,
+        pages: 26,
+        size: "1.9 MB",
+        lang: "EN / HI Meanings",
+        color: "#1F6F50",
+        previewText: [
+          "• BELL (War): Bellicose, Belligerent, Antebellum, Rebellion.",
+          "• FORT (Strength): Fortitude, Fortify, Effort, Forte.",
+          "• Top 50 Idioms asked repeatedly in CDS, AFCAT, and Airforce Group X/Y."
+        ]
+      },
+      {
+        id: "p6",
+        title: "Reasoning Shortcuts & Speed Workbook",
+        subject: "Reasoning",
+        format: "Paid PDF",
+        type: "paid",
+        price: 79,
+        pages: 92,
+        size: "6.4 MB",
+        lang: "Bilingual",
+        color: "#3F4A59",
+        previewText: [
+          "• Blood Relations, Coding-Decoding, Syllogism Venn Rules, and Clock/Calendar 10-second tricks.",
+          "• Non-verbal paper folding, mirror image & embedded figure practice set (300 Qs)."
+        ]
+      }
+    ];
+
+    const LEADERBOARD = [
+      { name: "Rohan Singh", state: "UP", xp: 680, accuracy: "96%" },
+      { name: "Priya Chauhan", state: "Uttarakhand", xp: 640, accuracy: "92%" },
+      { name: "Vikash Yadav", state: "Haryana", xp: 590, accuracy: "90%" },
+      { name: "Aman Rathore", state: "Rajasthan", xp: 520, accuracy: "88%" },
+      { name: "Karan Thakur", state: "HP", xp: 470, accuracy: "85%" }
+    ];
+
+    // ---------------- Persisted App State ----------------
+    const DEFAULT_STATE = {
+      lang: "en",
+      tab: "home",
+      search: "",
+      courseFilter: "all",
+      courseExam: "All",
+      testFilter: "all",
+      testExam: "All",
+      jobFilter: "All",
+      pdfFilter: "all",
+      pdfSubject: "All",
+      libSub: "courses",
+      adminSub: "courses",
+      sessionRole: null,
+      sessionEmail: null,
+      ytSubscribers: "19K+",
+      socialLinks: {
+        youtube: "https://youtube.com/@hsp_defence_academy",
+        instagram: "https://www.instagram.com/victorymindset_official",
+        facebook: "https://www.facebook.com/share/1JvbW2ZmCe/",
+        telegram: "https://t.me/hspdefenceacademy"
+      },
+      paymentConfig: {
+        upiId: "",
+        payeeName: "HSP Defence Academy",
+        whatsapp: "",
+        qrDataUrl: "",
+        razorpayLink: ""
+      },
+      paymentRequests: [],
+      userName: "Cadet Arjun",
+      userExam: "NDA / CDS",
+      xp: 420,
+      streak: 5,
+      enrolledCourses: ["c1"],
+      purchasedTests: [],
+      unlockedPdfs: ["p1"],
+      savedPdfs: ["p1", "p2"],
+      savedJobs: ["j1"],
+      testHistory: [
+        { testId: "t1", title: "Agniveer Army GD All-India Free Mock #1", score: "10.0 / 12", acc: "83%", date: "Sample" }
+      ]
+    };
+
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem("hsp_academy_state_v1");
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        const merged = {
+          ...DEFAULT_STATE,
+          ...parsed,
+          socialLinks: { ...DEFAULT_STATE.socialLinks, ...(parsed.socialLinks || {}) }
+        };
+        if (!merged.socialLinks.youtube) merged.socialLinks.youtube = "https://youtube.com/@hsp_defence_academy";
+        if (!merged.socialLinks.instagram) merged.socialLinks.instagram = "https://www.instagram.com/victorymindset_official";
+        if (!merged.socialLinks.facebook) merged.socialLinks.facebook = "https://www.facebook.com/share/1JvbW2ZmCe/";
+        if (!merged.socialLinks.telegram) merged.socialLinks.telegram = "https://t.me/hspdefenceacademy";
+        if (!merged.ytSubscribers || merged.ytSubscribers === "50K+") merged.ytSubscribers = "19K+";
+        merged.paymentConfig = { ...DEFAULT_STATE.paymentConfig, ...(parsed.paymentConfig || {}) };
+        if (!Array.isArray(merged.paymentRequests)) merged.paymentRequests = [];
+        return merged;
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    })();
+
+    function saveState() {
+      try { localStorage.setItem("hsp_academy_state_v1", JSON.stringify(state)); } catch {}
+    }
+
+    // Active runtime state for Quiz & Mock Test
+    let activeQuiz = null;
+    let activeMock = null;
+    let mockTimerId = null;
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "en" ? "hi" : "en";
+      saveState();
+      renderAll();
+      showToast(state.lang === "hi" ? "भाषा हिंदी में बदली गई" : "Switched to English");
+    }
+
+    function switchTab(tab, opts = {}) {
+      state.tab = tab;
+      if (opts.courseFilter) state.courseFilter = opts.courseFilter;
+      if (opts.testFilter) state.testFilter = opts.testFilter;
+      if (opts.pdfFilter) state.pdfFilter = opts.pdfFilter;
+      if (opts.jobFilter) state.jobFilter = opts.jobFilter;
+      activeQuiz = null;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------------- Navigation ----------------
+    const NAV_ITEMS = [
+      { id: "home", key: "nav_home", icon: `<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>` },
+      { id: "courses", key: "nav_courses", icon: `<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/>` },
+      { id: "tests", key: "nav_tests", icon: `<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>` },
+      { id: "quiz", key: "nav_quiz", icon: `<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>` },
+      { id: "jobs", key: "nav_jobs", icon: `<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>` },
+      { id: "pdfs", key: "nav_pdfs", icon: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>` },
+      { id: "library", key: "nav_library", icon: `<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/>` },
+      { id: "admin", key: "nav_admin", icon: `<path d="M12 3l8 4v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V7l8-4z"/><path d="M9 12l2 2 4-4"/>` }
+    ];
+
+    function renderNavs() {
+      const desktop = document.getElementById("desktop-nav");
+      desktop.innerHTML = NAV_ITEMS.map(item => `
+        <button onclick="switchTab('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition ${state.tab === item.id ? 'nav-active' : 'text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]'}">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+          <span class="truncate">${t(item.key)}</span>
+          ${item.id === 'quiz' ? `<span class="ml-auto text-xs font-semibold px-1.5 py-0.5 rounded badge-alert">Live</span>` : ''}
+        </button>
+      `).join("");
+
+      const mobile = document.getElementById("mobile-nav");
+      const mobileItems = NAV_ITEMS.slice(0, 6);
+      mobile.innerHTML = mobileItems.map(item => `
+        <button onclick="switchTab('${item.id}')" class="flex flex-col items-center justify-center py-1 rounded-lg text-xs transition ${state.tab === item.id ? 'font-semibold' : 'text-[var(--muted-foreground)]'}" style="${state.tab === item.id ? 'color: var(--hsp-gold);' : ''}">
+          <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+          <span class="truncate max-w-full px-0.5" style="font-size: 11px;">${t(item.key).split(" ")[0]}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("sidebar-streak").textContent = `${state.streak} ${state.lang === 'hi' ? 'दिन' : 'Days'}`;
+      document.getElementById("sidebar-xp").textContent = `${state.xp} XP`;
+      document.getElementById("sidebar-xp-bar").style.width = `${Math.min(100, (state.xp % 1000) / 10)}%`;
+      document.getElementById("sidebar-user-name").textContent = state.userName;
+      document.getElementById("sidebar-user-exam").textContent = `Target: ${state.userExam}`;
+      const initials = state.userName.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase() || "HD";
+      document.getElementById("sidebar-avatar").textContent = initials;
+      document.getElementById("mobile-avatar").textContent = initials;
+      document.getElementById("global-search").placeholder = t("search_ph");
+      document.getElementById("global-search-mobile").placeholder = t("search_ph");
+      document.getElementById("lang-toggle").textContent = state.lang === "en" ? "EN / हिं" : "हिं / EN";
+      const authBtn = document.getElementById("auth-header-btn");
+      if (authBtn) {
+        if (state.sessionRole === "admin") {
+          authBtn.innerHTML = '<span>Admin ✓</span>';
+          authBtn.onclick = () => switchTab('admin');
+        } else if (state.sessionRole === "student") {
+          authBtn.innerHTML = '<span>' + (state.userName.split(" ")[0] || "Account") + '</span>';
+          authBtn.onclick = () => openAuthModal();
+        } else {
+          authBtn.innerHTML = '<span>' + (state.lang === 'hi' ? 'लॉगिन' : 'Login') + '</span>';
+          authBtn.onclick = () => openAuthModal();
+        }
+      }
+    }
+
+    // ---------------- Helpers ----------------
+    function matchesSearch(str) {
+      if (!state.search.trim()) return true;
+      return str.toLowerCase().includes(state.search.trim().toLowerCase());
+    }
+
+    function courseCardHTML(c) {
+      const isEnrolled = state.enrolledCourses.includes(c.id);
+      const title = state.lang === "hi" ? c.titleHi : c.title;
+      return `
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col card-hover">
+          <div class="p-4 text-white relative" style="background: linear-gradient(135deg, ${c.accent} 0%, #151B16 100%);">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-black/35">${c.exam}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md ${c.type === 'free' ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-neutral-900'}">${c.type === 'free' ? t('free') : '₹' + c.price}</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug line-clamp-2 min-h-[2.75rem]">${title}</h3>
+            <div class="mt-2 text-xs text-white/80">${c.instructor}</div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-3">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div><div class="font-semibold tabular">${c.lectures}</div><div class="text-[var(--muted-foreground)]">Classes</div></div>
+              <div><div class="font-semibold tabular">${c.hours}</div><div class="text-[var(--muted-foreground)]">Content</div></div>
+              <div><div class="font-semibold tabular">★ ${c.rating}</div><div class="text-[var(--muted-foreground)]">${c.students}</div></div>
+            </div>
+            <div class="mt-auto flex items-center justify-between gap-2 pt-1">
+              <div>
+                ${c.type === 'free'
+                  ? `<span class="font-bold text-sm" style="color: var(--hsp-emerald);">${t('free')}</span>`
+                  : `<span class="font-bold text-base tabular">₹${c.price}</span> <span class="text-xs line-through text-[var(--muted-foreground)] tabular">₹${c.mrp}</span>`}
+              </div>
+              <button onclick="openCourseModal('${c.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${isEnrolled ? 'btn-olive' : 'btn-gold'}">
+                ${isEnrolled ? t('enrolled') + ' ✓' : (c.type === 'free' ? t('start_free') : t('enroll_now'))}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function jobBadgeClass(status) {
+      if (status === "Active") return "badge-free";
+      if (status === "Closing Soon") return "badge-alert";
+      if (status === "Admit Card") return "badge-navy";
+      if (status === "Result") return "badge-paid";
+      return "badge-amber";
+    }
+
+    // ---------------- Tab Views ----------------
+    function renderHome() {
+      const quickTiles = [
+        { label: state.lang === 'hi' ? "फ्री कोर्स" : "Free Courses", sub: "3 Batches", color: "#1F8A5B", action: "switchTab('courses', { courseFilter: 'free' })", icon: "▶" },
+        { label: state.lang === 'hi' ? "पेड बैच" : "Paid Batches", sub: "5 Batches", color: "#C8962E", action: "switchTab('courses', { courseFilter: 'paid' })", icon: "★" },
+        { label: state.lang === 'hi' ? "फ्री मॉक टेस्ट" : "Free Tests", sub: "Live Now", color: "#1F8A5B", action: "switchTab('tests', { testFilter: 'free' })", icon: "✎" },
+        { label: state.lang === 'hi' ? "पेड टेस्ट सीरीज़" : "Paid Series", sub: "120+ Tests", color: "#2F5233", action: "switchTab('tests', { testFilter: 'paid' })", icon: "▤" },
+        { label: state.lang === 'hi' ? "डेली लाइव क्विज़" : "Daily Quiz", sub: "+20 XP/Q", color: "#C0392B", action: "switchTab('quiz')", icon: "⚡" },
+        { label: state.lang === 'hi' ? "सरकारी जॉब" : "Govt Jobs", sub: "6 Updates", color: "#1E3A5F", action: "switchTab('jobs')", icon: "◉" },
+        { label: state.lang === 'hi' ? "फ्री PDF नोट्स" : "Free PDFs", sub: "Notes & GK", color: "#1F8A5B", action: "switchTab('pdfs', { pdfFilter: 'free' })", icon: "⤓" },
+        { label: state.lang === 'hi' ? "पेड ई-बुक्स" : "e-Books", sub: "Handbooks", color: "#C97A16", action: "switchTab('pdfs', { pdfFilter: 'ebook' })", icon: "▣" }
+      ];
+
+      const featured = COURSES.slice(0, 3);
+      const topJobs = JOB_UPDATES.slice(0, 3);
+
+      return `
+        <div class="space-y-6 fade-in">
+          <!-- Hero Banner with real generated image -->
+          <section class="relative rounded-2xl overflow-hidden border border-[var(--border)] min-h-[250px] sm:min-h-[290px] flex items-end sm:items-center">
+            <img src="${HERO_IMAGE}" alt="HSP Defence Academy" class="absolute inset-0 w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 hero-scrim"></div>
+            <div class="relative z-10 p-5 sm:p-8 w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 text-white">
+              <div class="max-w-xl space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-widest" style="color: #E8BA52;">HSP Defence Academy • Official Learning App</div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">${t('hero_title')}</h1>
+              <p class="text-sm text-white/85 leading-relaxed">${t('hero_sub')}</p>
+              <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                <button onclick="switchTab('courses')" class="btn-gold px-4 py-2.5 rounded-xl text-sm">${t('explore_courses')}</button>
+                <button onclick="switchTab('quiz')" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/25 text-white transition">${t('start_quiz')}</button>
+                <button onclick="openYoutubeModal()" class="px-3.5 py-2.5 rounded-xl text-sm font-medium bg-black/35 hover:bg-black/50 border border-white/20 text-white transition">YouTube Channel</button>
+              </div>
+              </div>
+              <div class="hidden sm:flex shrink-0 items-center justify-center">
+                <img src="${LOGO_IMAGE}" alt="HSP Defence Academy Official Logo" class="w-36 h-36 md:w-44 md:h-44 rounded-full object-cover shadow-2xl" style="border: 3px solid #E8BA52;" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Compact KPI Strip -->
+          <section class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            ${[
+              [state.ytSubscribers || "19K+", state.lang === 'hi' ? "यूट्यूब परिवार" : "YouTube Subscribers"],
+              ["120+", state.lang === 'hi' ? "मॉक टेस्ट" : "Mock Tests"],
+              ["350+", state.lang === 'hi' ? "PDF व ई-बुक" : "PDFs & e-Books"],
+              ["Daily", state.lang === 'hi' ? "लाइव क्विज़ व जॉब अलर्ट" : "Quiz & Job Alerts"]
+            ].map(([n, label]) => `
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-center justify-between gap-2">
+                <span class="text-xl font-extrabold tabular" style="color: var(--hsp-gold);">${n}</span>
+                <span class="text-xs text-[var(--muted-foreground)] text-right leading-tight">${label}</span>
+              </div>
+            `).join("")}
+          </section>
+
+          <!-- Quick Access Tiles -->
+          <section class="space-y-3">
+            <h2 class="text-base font-bold">${t('quick_access')}</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${quickTiles.map(tile => `
+                <button onclick="${tile.action}" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-center gap-3 text-left card-hover">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-base font-bold shrink-0" style="background: ${tile.color};">${tile.icon}</div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold truncate">${tile.label}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">${tile.sub}</div>
+                  </div>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- Featured Courses -->
+          <section class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">${t('featured_courses')}</h2>
+              <button onclick="switchTab('courses')" class="text-xs font-semibold hover:underline" style="color: var(--hsp-gold);">${t('view_all')} →</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${featured.map(courseCardHTML).join("")}
+            </div>
+          </section>
+
+          <!-- Job Updates + Daily Quiz Split -->
+          <section class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+            <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-bold">${t('latest_jobs')}</h2>
+                <button onclick="switchTab('jobs')" class="text-xs font-semibold hover:underline" style="color: var(--hsp-gold);">${t('view_all')} →</button>
+              </div>
+              <div class="divide-y divide-[var(--border)]">
+                ${topJobs.map(j => `
+                  <button onclick="openJobModal('${j.id}')" class="w-full py-3 first:pt-1 last:pb-1 flex items-start justify-between gap-3 text-left hover:opacity-85 transition">
+                    <div class="min-w-0">
+                      <div class="text-sm font-semibold leading-snug">${j.title}</div>
+                      <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${j.org} • ${j.vacancies} • ${j.lastDate}</div>
+                    </div>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-md shrink-0 ${jobBadgeClass(j.status)}">${j.status}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col">
+              <div class="relative h-36">
+                <img src="${TRAINING_IMAGE}" alt="Morning Physical Training" class="w-full h-full object-cover" />
+                <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(12,17,13,0.88) 100%);"></div>
+                <div class="absolute bottom-3 left-4 right-4 text-white">
+                  <div class="text-xs font-semibold" style="color: #E8BA52;">${t('today_challenge')}</div>
+                  <div class="font-bold text-base">5 Defence & GK Questions • +100 XP</div>
+                </div>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                  ${state.lang === 'hi'
+                    ? 'हर सुबह नया लाइव क्विज़ और फिजिकल ट्रेनिंग गाइड। सही जवाब पर तुरंत व्याख्या और लीडरबोर्ड रैंक।'
+                    : 'Daily live quiz updated every morning with instant explanations, streak tracking, and all-India leaderboard ranking.'}
+                </p>
+                <div class="flex items-center gap-2">
+                  <button onclick="switchTab('quiz'); startQuiz('q_daily')" class="btn-gold flex-1 py-2.5 rounded-xl text-sm">${t('start_quiz')}</button>
+                  <button onclick="switchTab('tests'); startMock('t1')" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition">Free Mock</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          ${renderSocialBar()}
+          <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2">
+            ${t('demo_note')}
+          </footer>
+        </div>
+      `;
+    }
+
+    function renderCourses() {
+      const exams = ["All", "NDA", "CDS", "Agniveer", "Airforce / Navy", "SSC GD"];
+      const filtered = COURSES.filter(c => {
+        const typeOk = state.courseFilter === "all" || c.type === state.courseFilter;
+        const examOk = state.courseExam === "All" || c.exam === state.courseExam;
+        const qOk = matchesSearch(c.title + " " + c.titleHi + " " + c.exam + " " + c.instructor);
+        return typeOk && examOk && qOk;
+      });
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h1 class="text-xl font-bold">${t('nav_courses')}</h1>
+              <p class="text-xs text-[var(--muted-foreground)]">${state.lang === 'hi' ? 'फ्री फाउंडेशन और पेड टारगेट बैच चुनें' : 'Browse free YouTube foundation playlists & paid structured batches'}</p>
+            </div>
+            <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 self-start">
+              ${[["all", t('all')], ["free", t('free')], ["paid", t('paid')]].map(([v, label]) => `
+                <button onclick="state.courseFilter='${v}'; renderAll()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${state.courseFilter === v ? 'btn-gold' : 'text-[var(--muted-foreground)]'}">${label}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${exams.map(ex => `
+              <button onclick="state.courseExam='${ex}'; renderAll()" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition ${state.courseExam === ex ? 'border-[var(--hsp-gold)] text-[var(--foreground)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--card)]'}" style="${state.courseExam === ex ? 'background: var(--hsp-gold-soft);' : ''}">${ex}</button>
+            `).join("")}
+          </div>
+
+          ${filtered.length ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              ${filtered.map(courseCardHTML).join("")}
+            </div>
+          ` : emptyState("No matching courses found.")}
+        </div>
+      `;
+    }
+
+    function renderTests() {
+      const exams = ["All", "Agniveer", "NDA", "CDS", "Airforce / Navy"];
+      const filtered = TEST_SERIES.filter(ts => {
+        const typeOk = state.testFilter === "all" || ts.type === state.testFilter;
+        const examOk = state.testExam === "All" || ts.exam === state.testExam;
+        const qOk = matchesSearch(ts.title + " " + ts.titleHi + " " + ts.exam);
+        return typeOk && examOk && qOk;
+      });
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h1 class="text-xl font-bold">${t('nav_tests')} & Mock Tests</h1>
+              <p class="text-xs text-[var(--muted-foreground)]">${state.lang === 'hi' ? 'टाइमर, निगेटिव मार्किंग और तुरंत रिजल्ट एनालिसिस के साथ असली मॉक टेस्ट दें' : 'Real exam interface with timer, negative marking, question palette & instant solutions'}</p>
+            </div>
+            <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 self-start">
+              ${[["all", t('all')], ["free", t('free')], ["paid", t('paid')]].map(([v, label]) => `
+                <button onclick="state.testFilter='${v}'; renderAll()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${state.testFilter === v ? 'btn-gold' : 'text-[var(--muted-foreground)]'}">${label}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${exams.map(ex => `
+              <button onclick="state.testExam='${ex}'; renderAll()" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition ${state.testExam === ex ? 'border-[var(--hsp-gold)] text-[var(--foreground)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--card)]'}" style="${state.testExam === ex ? 'background: var(--hsp-gold-soft);' : ''}">${ex}</button>
+            `).join("")}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${filtered.map(ts => {
+              const unlocked = ts.type === "free" || state.purchasedTests.includes(ts.id);
+              const lastAttempt = state.testHistory.find(h => h.testId === ts.id);
+              return `
+                <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col gap-4 card-hover">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1 min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${ts.type === 'free' ? 'badge-free' : 'badge-paid'}">${ts.type === 'free' ? t('free') : '₹' + ts.price}</span>
+                        <span class="text-xs text-[var(--muted-foreground)]">${ts.exam} • ${ts.lang}</span>
+                      </div>
+                      <h3 class="font-bold text-base leading-snug">${state.lang === 'hi' ? ts.titleHi : ts.title}</h3>
+                    </div>
+                    <span class="text-xs font-semibold px-2 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] shrink-0 tabular">${ts.totalTests} ${ts.totalTests > 1 ? 'Tests' : 'Mock'}</span>
+                  </div>
+
+                  <div class="grid grid-cols-4 gap-2 text-center text-xs py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                    <div><div class="font-semibold tabular">${ts.questionsCount}</div><div class="text-[var(--muted-foreground)]">Demo Qs</div></div>
+                    <div><div class="font-semibold tabular">${ts.durationMin}m</div><div class="text-[var(--muted-foreground)]">Time</div></div>
+                    <div><div class="font-semibold tabular">-${ts.negMark}</div><div class="text-[var(--muted-foreground)]">Neg Mark</div></div>
+                    <div><div class="font-semibold tabular">${ts.attempts}</div><div class="text-[var(--muted-foreground)]">Taken</div></div>
+                  </div>
+
+                  <div class="mt-auto flex items-center justify-between gap-2">
+                    <div class="text-xs">
+                      ${lastAttempt
+                        ? `<span class="text-[var(--muted-foreground)]">Last:</span> <span class="font-semibold tabular" style="color: var(--hsp-emerald);">${lastAttempt.score} (${lastAttempt.acc})</span>`
+                        : `<span class="text-[var(--muted-foreground)]">Full solutions included</span>`}
+                    </div>
+                    ${unlocked
+                      ? `<button onclick="startMock('${ts.id}')" class="btn-gold px-4 py-2 rounded-xl text-xs">${lastAttempt ? t('retake_test') : t('start_test')}</button>`
+                      : `<div class="flex gap-2">
+                           <button onclick="startMock('${ts.id}')" class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition">Try Demo</button>
+                           <button onclick="unlockTestSeries('${ts.id}')" class="btn-gold px-3.5 py-2 rounded-xl text-xs">Unlock ₹${ts.price}</button>
+                         </div>`}
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      if (activeQuiz) {
+        const set = QUIZ_SETS.find(s => s.id === activeQuiz.setId);
+        if (activeQuiz.done) {
+          const pct = Math.round((activeQuiz.correct / set.questions.length) * 100);
+          return `
+            <div class="max-w-2xl mx-auto fade-in space-y-4">
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center space-y-4">
+                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--hsp-gold);">Quiz Completed</div>
+                <h2 class="text-2xl font-extrabold">${activeQuiz.correct} / ${set.questions.length} Correct</h2>
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+                  <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                    <div class="text-lg font-bold tabular" style="color: var(--hsp-emerald);">${pct}%</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Accuracy</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                    <div class="text-lg font-bold tabular" style="color: var(--hsp-gold);">+${activeQuiz.earnedXp}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">XP Earned</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                    <div class="text-lg font-bold tabular">${state.xp}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Total XP</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 pt-2">
+                  <button onclick="startQuiz('${set.id}')" class="btn-gold px-5 py-2.5 rounded-xl text-sm">Play Again</button>
+                  <button onclick="activeQuiz=null; renderAll()" class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border)] bg-[var(--background)]">Back to Quiz Hub</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const q = set.questions[activeQuiz.idx];
+        const answered = activeQuiz.selected !== null;
+        return `
+          <div class="max-w-2xl mx-auto fade-in space-y-4">
+            <div class="flex items-center justify-between">
+              <button onclick="activeQuiz=null; renderAll()" class="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]">← Exit Quiz</button>
+              <span class="text-xs font-semibold tabular px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)]">Q ${activeQuiz.idx + 1} / ${set.questions.length}</span>
+            </div>
+
+            <div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden">
+              <div class="h-full transition-all duration-300" style="width: ${((activeQuiz.idx + 1) / set.questions.length) * 100}%; background: var(--hsp-gold);"></div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5">
+              <div class="space-y-1.5">
+                <div class="text-xs font-semibold" style="color: var(--hsp-gold);">${state.lang === 'hi' ? set.titleHi : set.title} • +${set.xpPerQ} XP</div>
+                <h2 class="text-lg font-bold leading-snug">${state.lang === 'hi' ? q.qHi : q.q}</h2>
+                <div class="text-xs text-[var(--muted-foreground)]">${state.lang === 'hi' ? q.q : q.qHi}</div>
+              </div>
+
+              <div class="space-y-2.5">
+                ${q.opts.map((opt, i) => {
+                  let cls = "bg-[var(--background)] border-[var(--border)] hover:border-[var(--hsp-gold)]";
+                  if (answered) {
+                    if (i === q.ans) cls = "border-emerald-500 bg-emerald-500/15 font-semibold";
+                    else if (i === activeQuiz.selected) cls = "border-red-500 bg-red-500/15";
+                    else cls = "bg-[var(--background)] border-[var(--border)] opacity-60";
+                  }
+                  return `
+                    <button ${answered ? "disabled" : ""} onclick="answerQuiz(${i})" class="w-full text-left px-4 py-3 rounded-xl border transition flex items-center gap-3 text-sm ${cls}">
+                      <span class="w-6 h-6 rounded-full border border-current flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + i)}</span>
+                      <span class="flex-1">${opt}</span>
+                      ${answered && i === q.ans ? `<span class="text-xs font-bold" style="color: var(--hsp-emerald);">✓</span>` : ''}
+                      ${answered && i === activeQuiz.selected && i !== q.ans ? `<span class="text-xs font-bold" style="color: var(--hsp-crimson);">✕</span>` : ''}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+
+              ${answered ? `
+                <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs leading-relaxed">
+                  <span class="font-bold" style="color: ${activeQuiz.selected === q.ans ? 'var(--hsp-emerald)' : 'var(--hsp-crimson)'};">
+                    ${activeQuiz.selected === q.ans ? 'Correct! +' + set.xpPerQ + ' XP — ' : 'Incorrect — '}
+                  </span>
+                  ${q.exp}
+                </div>
+                <div class="flex justify-end">
+                  <button onclick="nextQuizQ()" class="btn-gold px-5 py-2.5 rounded-xl text-sm">${activeQuiz.idx + 1 === set.questions.length ? 'View Result' : 'Next Question →'}</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      const board = [...LEADERBOARD, { name: state.userName + " (You)", state: state.userExam, xp: state.xp, accuracy: "Live", me: true }]
+        .sort((a, b) => b.xp - a.xp);
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-xl font-bold">${t('nav_quiz')}</h1>
+              <p class="text-xs text-[var(--muted-foreground)]">${state.lang === 'hi' ? 'रोज़ नया लाइव क्विज़ खेलें, व्याख्या पढ़ें और रैंक बढ़ाएँ' : 'Play live daily defence quizzes, earn XP, and climb the academy leaderboard'}</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold tabular">Streak: ${state.streak}d</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold tabular" style="color: var(--hsp-gold);">XP: ${state.xp}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${QUIZ_SETS.map(set => `
+              <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col gap-4 card-hover">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-md ${set.id === 'q_daily' ? 'badge-alert' : 'badge-paid'}">${set.tag}</span>
+                  <span class="text-xs text-[var(--muted-foreground)] tabular">${set.players} playing</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg">${state.lang === 'hi' ? set.titleHi : set.title}</h3>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-1">${set.questions.length} Bilingual Questions • +${set.xpPerQ} XP each • Instant Solutions</p>
+                </div>
+                <button onclick="startQuiz('${set.id}')" class="btn-gold w-full py-2.5 rounded-xl text-sm mt-auto">Start Quiz Now</button>
+              </article>
+            `).join("")}
+          </div>
+
+          <!-- Leaderboard -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-[var(--border)] flex items-center justify-between">
+              <h2 class="font-bold text-sm">Today's Top Aspirants Leaderboard</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">Updated live</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="text-xs text-[var(--muted-foreground)] border-b border-[var(--border)] bg-[var(--background)]">
+                    <th class="text-left px-5 py-2.5 font-medium">Rank</th>
+                    <th class="text-left px-5 py-2.5 font-medium">Aspirant</th>
+                    <th class="text-left px-5 py-2.5 font-medium">State / Target</th>
+                    <th class="text-right px-5 py-2.5 font-medium">XP</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  ${board.map((row, idx) => `
+                    <tr class="${row.me ? 'font-semibold' : ''}" style="${row.me ? 'background: var(--hsp-gold-soft);' : ''}">
+                      <td class="px-5 py-2.5 tabular font-semibold">#${idx + 1}</td>
+                      <td class="px-5 py-2.5">${row.name}</td>
+                      <td class="px-5 py-2.5 text-xs text-[var(--muted-foreground)]">${row.state}</td>
+                      <td class="px-5 py-2.5 text-right tabular font-semibold" style="color: var(--hsp-gold);">${row.xp}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderJobs() {
+      const cats = ["All", "Recruitment", "Admit Card", "Result", "Answer Key"];
+      const filtered = JOB_UPDATES.filter(j => {
+        const catOk = state.jobFilter === "All" || j.category === state.jobFilter;
+        const qOk = matchesSearch(j.title + " " + j.org + " " + j.category + " " + j.qualification);
+        return catOk && qOk;
+      });
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div>
+            <h1 class="text-xl font-bold">${t('nav_jobs')} (Sarkari Bharti Alerts)</h1>
+            <p class="text-xs text-[var(--muted-foreground)]">${state.lang === 'hi' ? 'भर्ती नोटिफिकेशन, एडमिट कार्ड, आंसर-की और रिजल्ट एक जगह (सैंपल डेमो)' : 'Latest defence & government recruitments, admit cards, results & answer keys (sample demo alerts)'}</p>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${cats.map(c => `
+              <button onclick="state.jobFilter='${c}'; renderAll()" class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition ${state.jobFilter === c ? 'border-[var(--hsp-gold)] text-[var(--foreground)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--card)]'}" style="${state.jobFilter === c ? 'background: var(--hsp-gold-soft);' : ''}">${c}</button>
+            `).join("")}
+          </div>
+
+          <div class="space-y-3">
+            ${filtered.map(j => {
+              const saved = state.savedJobs.includes(j.id);
+              return `
+                <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 card-hover">
+                  <div class="space-y-1.5 min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${jobBadgeClass(j.status)}">${j.status}</span>
+                      <span class="text-xs text-[var(--muted-foreground)]">${j.org} • Posted ${j.posted}</span>
+                    </div>
+                    <h3 class="font-bold text-base leading-snug">${j.title}</h3>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+                      <span>Vacancies: <strong class="text-[var(--foreground)]">${j.vacancies}</strong></span>
+                      <span>Age: <strong class="text-[var(--foreground)]">${j.age}</strong></span>
+                      <span>Last Date: <strong class="text-[var(--foreground)]">${j.lastDate}</strong></span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="toggleSaveJob('${j.id}')" class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition">
+                      ${saved ? 'Saved ★' : 'Save ☆'}
+                    </button>
+                    <button onclick="openJobModal('${j.id}')" class="btn-gold px-4 py-2 rounded-xl text-xs">View Details</button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPdfs() {
+      const subjects = ["All", "Current Affairs", "GK / GS", "Maths", "English", "Reasoning", "Defence Special"];
+      const filtered = PDF_LIBRARY.filter(p => {
+        const fOk =
+          state.pdfFilter === "all" ||
+          (state.pdfFilter === "free" && p.type === "free") ||
+          (state.pdfFilter === "paid" && p.type === "paid") ||
+          (state.pdfFilter === "ebook" && p.format === "e-Book");
+        const sOk = state.pdfSubject === "All" || p.subject === state.pdfSubject;
+        const qOk = matchesSearch(p.title + " " + p.subject + " " + p.format);
+        return fOk && sOk && qOk;
+      });
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h1 class="text-xl font-bold">${t('nav_pdfs')}</h1>
+              <p class="text-xs text-[var(--muted-foreground)]">${state.lang === 'hi' ? 'फ्री PDF नोट्स, पेड हैंडबुक और ई-बुक्स तुरंत पढ़ें या सेव करें' : 'Read sample previews, save free study PDFs, and browse paid exam e-Books'}</p>
+            </div>
+            <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 self-start overflow-x-auto max-w-full">
+              ${[["all", t('all')], ["free", "Free PDF"], ["paid", "Paid"], ["ebook", "e-Books"]].map(([v, label]) => `
+                <button onclick="state.pdfFilter='${v}'; renderAll()" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${state.pdfFilter === v ? 'btn-gold' : 'text-[var(--muted-foreground)]'}">${label}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${subjects.map(s => `
+              <button onclick="state.pdfSubject='${s}'; renderAll()" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition ${state.pdfSubject === s ? 'border-[var(--hsp-gold)] text-[var(--foreground)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--card)]'}" style="${state.pdfSubject === s ? 'background: var(--hsp-gold-soft);' : ''}">${s}</button>
+            `).join("")}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+            ${filtered.map(p => {
+              const unlocked = p.type === "free" || state.unlockedPdfs.includes(p.id);
+              const saved = state.savedPdfs.includes(p.id);
+              return `
+                <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col card-hover">
+                  <div class="p-4 text-white flex gap-3 items-start book-cover-pattern" style="background-color: ${p.color};">
+                    <div class="w-12 h-16 rounded-md bg-black/25 border border-white/25 flex flex-col items-center justify-center shrink-0 text-xs font-bold">
+                      <span>${p.format === 'e-Book' ? 'BOOK' : 'PDF'}</span>
+                      <span class="opacity-80 font-normal" style="font-size: 11px;">${p.pages}p</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-xs opacity-85 truncate">${p.subject}</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-black/30 shrink-0">${p.type === 'free' ? t('free') : '₹' + p.price}</span>
+                      </div>
+                      <h3 class="font-bold text-sm leading-snug line-clamp-2">${p.title}</h3>
+                      <div class="text-xs opacity-80 mt-1.5">${p.lang} • ${p.size}</div>
+                    </div>
+                  </div>
+                  <div class="p-3.5 flex items-center justify-between gap-2 mt-auto">
+                    <button onclick="toggleSavePdf('${p.id}')" class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition">
+                      ${saved ? 'Saved ★' : 'Save'}
+                    </button>
+                    <button onclick="openPdfModal('${p.id}')" class="btn-gold flex-1 py-2 rounded-xl text-xs">
+                      ${unlocked ? 'Read Preview / Download' : 'Preview & Unlock ₹' + p.price}
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLibrary() {
+      const enrolled = COURSES.filter(c => state.enrolledCourses.includes(c.id));
+      const savedPdfs = PDF_LIBRARY.filter(p => state.savedPdfs.includes(p.id) || state.unlockedPdfs.includes(p.id));
+      const savedJobs = JOB_UPDATES.filter(j => state.savedJobs.includes(j.id));
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl flex items-center justify-center font-extrabold text-lg shrink-0" style="background: var(--hsp-olive); color: #F4F7F4;">
+                ${state.userName.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase() || "HD"}
+              </div>
+              <div>
+                <h1 class="text-lg font-bold">${state.userName}</h1>
+                <div class="text-xs text-[var(--muted-foreground)]">Target Exam: ${state.userExam} • Streak: ${state.streak} Days</div>
+              </div>
+            </div>
+            <button onclick="openProfileModal()" class="btn-gold px-4 py-2 rounded-xl text-xs self-start sm:self-center">Edit Profile</button>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            ${[
+              [enrolled.length, "Enrolled Courses"],
+              [state.testHistory.length, "Tests Taken"],
+              [state.xp + " XP", "Quiz Points"],
+              [savedPdfs.length, "Saved PDFs"]
+            ].map(([val, lbl]) => `
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+                <div class="text-xl font-extrabold tabular" style="color: var(--hsp-gold);">${val}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${lbl}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-[var(--border)] pb-2">
+            ${[
+              ["courses", `Courses (${enrolled.length})`],
+              ["tests", `Test History (${state.testHistory.length})`],
+              ["pdfs", `PDFs & e-Books (${savedPdfs.length})`],
+              ["jobs", `Saved Jobs (${savedJobs.length})`]
+            ].map(([id, lbl]) => `
+              <button onclick="state.libSub='${id}'; renderAll()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${state.libSub === id ? 'btn-gold' : 'text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)]'}">${lbl}</button>
+            `).join("")}
+          </div>
+
+          ${state.libSub === 'courses' ? (
+            enrolled.length
+              ? `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">${enrolled.map(courseCardHTML).join("")}</div>`
+              : emptyState("You haven't enrolled in any course yet.")
+          ) : ''}
+
+          ${state.libSub === 'tests' ? (
+            state.testHistory.length ? `
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl divide-y divide-[var(--border)]">
+                ${state.testHistory.map(h => `
+                  <div class="p-4 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="font-semibold text-sm">${h.title}</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">${h.date} • Accuracy: ${h.acc}</div>
+                    </div>
+                    <div class="text-right">
+                      <div class="font-bold tabular text-sm" style="color: var(--hsp-emerald);">${h.score}</div>
+                      <button onclick="startMock('${h.testId}')" class="text-xs font-semibold hover:underline" style="color: var(--hsp-gold);">Retake</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : emptyState("No mock tests attempted yet.")
+          ) : ''}
+
+          ${state.libSub === 'pdfs' ? (
+            savedPdfs.length ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${savedPdfs.map(p => `
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="font-semibold text-sm truncate">${p.title}</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">${p.format} • ${p.pages} pages • ${p.subject}</div>
+                    </div>
+                    <button onclick="openPdfModal('${p.id}')" class="btn-gold px-3 py-1.5 rounded-lg text-xs shrink-0">Open</button>
+                  </div>
+                `).join("")}
+              </div>
+            ` : emptyState("No saved PDFs or e-Books yet.")
+          ) : ''}
+
+          ${state.libSub === 'jobs' ? (
+            savedJobs.length ? `
+              <div class="space-y-3">
+                ${savedJobs.map(j => `
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="font-semibold text-sm truncate">${j.title}</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">${j.org} • ${j.lastDate}</div>
+                    </div>
+                    <button onclick="openJobModal('${j.id}')" class="btn-gold px-3 py-1.5 rounded-lg text-xs shrink-0">Details</button>
+                  </div>
+                `).join("")}
+              </div>
+            ` : emptyState("No bookmarked job alerts yet.")
+          ) : ''}
+        </div>
+      `;
+    }
+
+    function emptyState(text) {
+      return `<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center text-sm text-[var(--muted-foreground)]">${text}</div>`;
+    }
+
+    // ---------------- Modal System ----------------
+    function openModal(html) {
+      const root = document.getElementById("modal-root");
+      root.innerHTML = html;
+      root.classList.remove("hidden");
+      root.classList.add("flex");
+      root.onclick = (e) => { if (e.target === root) closeModal(); };
+    }
+
+    function closeModal() {
+      if (mockTimerId) { clearInterval(mockTimerId); mockTimerId = null; }
+      activeMock = null;
+      const root = document.getElementById("modal-root");
+      root.classList.add("hidden");
+      root.classList.remove("flex");
+      root.innerHTML = "";
+    }
+
+    function openCourseModal(id) {
+      const c = COURSES.find(x => x.id === id);
+      const enrolled = state.enrolledCourses.includes(c.id);
+      openModal(`
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl fade-in">
+          <div class="p-5 text-white flex items-start justify-between gap-3" style="background: linear-gradient(135deg, ${c.accent} 0%, #151B16 100%);">
+            <div>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-black/35">${c.exam} • ${c.type === 'free' ? 'FREE' : '₹' + c.price}</span>
+              <h2 class="text-lg font-bold mt-2">${state.lang === 'hi' ? c.titleHi : c.title}</h2>
+              <div class="text-xs text-white/80 mt-1">${c.instructor} • ${c.lectures} Classes • ${c.validity}</div>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-black/30 hover:bg-black/50 text-white text-sm shrink-0">✕</button>
+          </div>
+          <div class="p-5 space-y-4">
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${c.summary}</p>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--hsp-gold);">Course Syllabus & Highlights</div>
+              <ul class="space-y-1.5 text-sm">
+                ${c.syllabus.map(s => `<li class="flex items-start gap-2"><span style="color: var(--hsp-emerald);">✓</span><span>${s}</span></li>`).join("")}
+              </ul>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
+              <div>
+                ${c.type === 'free'
+                  ? `<div class="font-bold text-base" style="color: var(--hsp-emerald);">Free Forever</div>`
+                  : `<div class="font-extrabold text-lg tabular">₹${c.price} <span class="text-xs font-normal line-through text-[var(--muted-foreground)]">₹${c.mrp}</span></div>`}
+                <div class="text-xs text-[var(--muted-foreground)]">${c.type === "free" ? "Instant free access" : "0% fee Direct UPI / Payment Link"}</div>
+              </div>
+              <button onclick="enrollCourse('${c.id}')" class="px-5 py-2.5 rounded-xl text-sm ${enrolled ? 'btn-olive' : 'btn-gold'}">
+                ${enrolled ? 'Already Enrolled ✓' : (c.type === 'free' ? 'Start Free Now' : 'Enroll (Demo)')}
+              </button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function enrollCourse(id) {
+      const c = COURSES.find(x => x.id === id);
+      if (!c) return;
+      if (state.enrolledCourses.includes(id)) {
+        showToast("Opening enrolled course in My Library");
+        closeModal();
+        switchTab("library");
+        return;
+      }
+      if (c.type === "paid" && c.price > 0 && state.sessionRole !== "admin") {
+        openPaymentModal("course", c.id, c.title, c.price);
+        return;
+      }
+      state.enrolledCourses.push(id);
+      state.xp += 15;
+      saveState();
+      showToast("Course added to My Library! (+15 XP)");
+      closeModal();
+      renderAll();
+    }
+
+    function unlockTestSeries(id) {
+      const ts = TEST_SERIES.find(x => x.id === id);
+      if (!ts) return;
+      if (state.purchasedTests.includes(id)) {
+        startMock(id);
+        return;
+      }
+      if (ts.type === "paid" && ts.price > 0 && state.sessionRole !== "admin") {
+        openPaymentModal("test", ts.id, ts.title, ts.price);
+        return;
+      }
+      state.purchasedTests.push(id);
+      saveState();
+      showToast("Test series unlocked!");
+      renderAll();
+    }
+
+    function toggleSaveJob(id) {
+      const idx = state.savedJobs.indexOf(id);
+      if (idx >= 0) { state.savedJobs.splice(idx, 1); showToast("Removed from saved jobs"); }
+      else { state.savedJobs.push(id); showToast("Job alert bookmarked!"); }
+      saveState();
+      renderAll();
+    }
+
+    function openJobModal(id) {
+      const j = JOB_UPDATES.find(x => x.id === id);
+      const saved = state.savedJobs.includes(j.id);
+      openModal(`
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl fade-in p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${jobBadgeClass(j.status)}">${j.status}</span>
+              <h2 class="text-lg font-bold mt-2 leading-snug">${j.title}</h2>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${j.org}</div>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full border border-[var(--border)] text-sm shrink-0">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            ${[
+              ["Vacancies", j.vacancies],
+              ["Qualification", j.qualification],
+              ["Age Limit", j.age],
+              ["Last Date", j.lastDate],
+              ["Application Fee", j.fee],
+              ["Posted", j.posted]
+            ].map(([k, v]) => `
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">${k}</div>
+                <div class="font-semibold mt-0.5">${v}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--hsp-gold);">Selection Stages</div>
+            <ol class="space-y-1.5 text-sm">
+              ${j.process.map((step, i) => `<li class="flex items-start gap-2"><span class="font-bold tabular" style="color: var(--hsp-gold);">${i+1}.</span><span>${step}</span></li>`).join("")}
+            </ol>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-[var(--border)]">
+            <button onclick="toggleSaveJob('${j.id}'); openJobModal('${j.id}')" class="px-4 py-2.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">${saved ? 'Saved ★' : 'Save Alert ☆'}</button>
+            <button onclick="showToast('Demo link — connect official URL in admin panel!')" class="btn-gold flex-1 py-2.5 rounded-xl text-xs">Official Notification / Apply (Demo)</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function toggleSavePdf(id) {
+      const idx = state.savedPdfs.indexOf(id);
+      if (idx >= 0) { state.savedPdfs.splice(idx, 1); showToast("Removed from saved PDFs"); }
+      else { state.savedPdfs.push(id); showToast("Saved to My Library!"); }
+      saveState();
+      renderAll();
+    }
+
+    function openPdfModal(id) {
+      const p = PDF_LIBRARY.find(x => x.id === id);
+      const unlocked = p.type === "free" || state.unlockedPdfs.includes(p.id);
+      openModal(`
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl fade-in">
+          <div class="p-5 text-white flex items-start justify-between gap-3" style="background: ${p.color};">
+            <div>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-black/30">${p.format} • ${p.subject}</span>
+              <h2 class="text-lg font-bold mt-2">${p.title}</h2>
+              <div class="text-xs opacity-85 mt-1">${p.pages} Pages • ${p.size} • ${p.lang}</div>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-black/30 text-white text-sm shrink-0">✕</button>
+          </div>
+          <div class="p-5 space-y-4">
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--hsp-gold);">Sample Reader Preview</div>
+              ${p.previewText.map(line => `<p class="text-sm leading-relaxed">${line}</p>`).join("")}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${unlocked ? `
+                <button onclick="downloadSampleNote('${p.id}')" class="btn-gold flex-1 py-2.5 rounded-xl text-sm">Download Sample Notes</button>
+                <button onclick="toggleSavePdf('${p.id}'); openPdfModal('${p.id}')" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border)] bg-[var(--background)]">${state.savedPdfs.includes(p.id) ? 'Saved ★' : 'Save'}</button>
+              ` : `
+                <button onclick="unlockPdf('${p.id}')" class="btn-gold flex-1 py-2.5 rounded-xl text-sm">Unlock ${p.format} — ₹${p.price} (Demo)</button>
+              `}
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function unlockPdf(id) {
+      const p = PDF_LIBRARY.find(x => x.id === id);
+      if (!p) return;
+      if (p.type === "paid" && p.price > 0 && state.sessionRole !== "admin") {
+        openPaymentModal("pdf", p.id, p.title, p.price);
+        return;
+      }
+      if (!state.unlockedPdfs.includes(id)) state.unlockedPdfs.push(id);
+      if (!state.savedPdfs.includes(id)) state.savedPdfs.push(id);
+      saveState();
+      showToast("Unlocked in My Library!");
+      openPdfModal(id);
+      renderAll();
+    }
+
+    function downloadSampleNote(id) {
+      const p = PDF_LIBRARY.find(x => x.id === id);
+      const text = `HSP DEFENCE ACADEMY — SAMPLE NOTES\nTitle: ${p.title}\nSubject: ${p.subject}\n\n` + p.previewText.join("\n\n");
+      const blob = new Blob([text], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${p.title.replace(/[^a-z0-9]/gi, "_").toLowerCase()}_sample.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Sample notes downloaded!");
+    }
+
+    function openProfileModal() {
+      openModal(`
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl fade-in">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">Student Profile</h2>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full border border-[var(--border)] text-sm">✕</button>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs font-medium text-[var(--muted-foreground)] block mb-1">Student Name</label>
+              <input id="prof-name" type="text" value="${state.userName}" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-medium text-[var(--muted-foreground)] block mb-1">Target Defence Exam</label>
+              <select id="prof-exam" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm">
+                ${["NDA / CDS", "Agniveer Army", "Airforce X / Y", "Indian Navy SSR/MR", "SSC GD Constable"].map(e => `<option ${state.userExam === e ? 'selected' : ''}>${e}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">Cancel</button>
+            <button onclick="saveProfile()" class="btn-gold px-4 py-2 rounded-xl text-xs">Save Profile</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveProfile() {
+      const n = document.getElementById("prof-name").value.trim();
+      const e = document.getElementById("prof-exam").value;
+      if (n) state.userName = n;
+      state.userExam = e;
+      saveState();
+      closeModal();
+      renderAll();
+      showToast("Profile updated!");
+    }
+
+    function openYoutubeModal() {
+      openModal(`
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-md w-full overflow-hidden shadow-2xl fade-in">
+          <div class="relative h-36">
+            <img src="${HERO_IMAGE}" alt="HSP Defence Academy YouTube" class="w-full h-full object-cover" />
+            <button onclick="closeModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white text-sm">✕</button>
+          </div>
+          <div class="px-5 -mt-10 relative z-10 flex items-end gap-3">
+            <img src="${LOGO_IMAGE}" alt="HSP Defence Academy" class="w-20 h-20 rounded-full object-cover shadow-xl" style="border: 3px solid var(--hsp-gold);" />
+          </div>
+          <div class="p-5 pt-3 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--hsp-crimson);">Official YouTube Integration</div>
+            <h2 class="text-lg font-bold">HSP Defence Academy</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Connect your real YouTube channel ID, playlists, Telegram PDF group, and WhatsApp helpline here so students can watch live classes directly from the app.
+            </p>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold">Daily 7:00 AM</div><div class="text-[var(--muted-foreground)]">Current Affairs Live</div></div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold">Daily 8:00 PM</div><div class="text-[var(--muted-foreground)]">Mock Test Discussion</div></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${safeSocialUrl((state.socialLinks || {}).youtube)
+                ? `<a href="${escapeHtml(safeSocialUrl(state.socialLinks.youtube))}" target="_blank" rel="noopener noreferrer" class="btn-gold flex-1 py-2.5 rounded-xl text-sm text-center">Open YouTube Channel</a>`
+                : `<button onclick="closeModal(); openSocialSetupHint('YouTube')" class="btn-gold flex-1 py-2.5 rounded-xl text-sm">Add YouTube Link</button>`}
+              ${safeSocialUrl((state.socialLinks || {}).telegram)
+                ? `<a href="${escapeHtml(safeSocialUrl(state.socialLinks.telegram))}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border)] bg-[var(--background)]">Telegram</a>`
+                : ``}
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    // ---------------- Interactive Daily Quiz Logic ----------------
+    function startQuiz(setId) {
+      state.tab = "quiz";
+      activeQuiz = { setId, idx: 0, selected: null, correct: 0, earnedXp: 0, done: false };
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function answerQuiz(optIdx) {
+      if (!activeQuiz || activeQuiz.selected !== null) return;
+      const set = QUIZ_SETS.find(s => s.id === activeQuiz.setId);
+      const q = set.questions[activeQuiz.idx];
+      activeQuiz.selected = optIdx;
+      if (optIdx === q.ans) {
+        activeQuiz.correct += 1;
+        activeQuiz.earnedXp += set.xpPerQ;
+        state.xp += set.xpPerQ;
+        saveState();
+      }
+      renderAll();
+    }
+
+    function nextQuizQ() {
+      const set = QUIZ_SETS.find(s => s.id === activeQuiz.setId);
+      if (activeQuiz.idx + 1 >= set.questions.length) {
+        activeQuiz.done = true;
+      } else {
+        activeQuiz.idx += 1;
+        activeQuiz.selected = null;
+      }
+      renderAll();
+    }
+
+    // ---------------- Interactive Mock Test Runner ----------------
+    function startMock(testId) {
+      const ts = TEST_SERIES.find(x => x.id === testId);
+      if (!ts) return;
+      activeMock = {
+        testId,
+        idx: 0,
+        answers: {},
+        marked: {},
+        remainingSec: ts.durationMin * 60,
+        submitted: false
+      };
+      renderMockModal();
+      if (mockTimerId) clearInterval(mockTimerId);
+      mockTimerId = setInterval(() => {
+        if (!activeMock || activeMock.submitted) return;
+        activeMock.remainingSec -= 1;
+        const timerEl = document.getElementById("mock-timer");
+        if (timerEl) timerEl.textContent = fmtTime(activeMock.remainingSec);
+        if (activeMock.remainingSec <= 0) submitMock();
+      }, 1000);
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, sec);
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function selectMockOpt(i) {
+      if (!activeMock || activeMock.submitted) return;
+      activeMock.answers[activeMock.idx] = i;
+      renderMockModal();
+    }
+
+    function clearMockOpt() {
+      delete activeMock.answers[activeMock.idx];
+      renderMockModal();
+    }
+
+    function toggleMarkMock() {
+      activeMock.marked[activeMock.idx] = !activeMock.marked[activeMock.idx];
+      renderMockModal();
+    }
+
+    function submitMock() {
+      if (!activeMock || activeMock.submitted) return;
+      if (mockTimerId) { clearInterval(mockTimerId); mockTimerId = null; }
+      const ts = TEST_SERIES.find(x => x.id === activeMock.testId);
+      const perMark = ts.marks / ts.questions.length;
+      let correct = 0, wrong = 0, skipped = 0;
+      ts.questions.forEach((q, idx) => {
+        if (activeMock.answers[idx] === undefined) skipped++;
+        else if (activeMock.answers[idx] === q.ans) correct++;
+        else wrong++;
+      });
+      const rawScore = Math.max(0, correct * perMark - wrong * ts.negMark);
+      const attempted = correct + wrong;
+      const acc = attempted ? Math.round((correct / attempted) * 100) + "%" : "0%";
+      activeMock.submitted = true;
+      activeMock.result = { correct, wrong, skipped, score: rawScore.toFixed(2), total: ts.marks, acc };
+
+      state.testHistory.unshift({
+        testId: ts.id,
+        title: ts.title,
+        score: `${rawScore.toFixed(1)} / ${ts.marks}`,
+        acc,
+        date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" })
+      });
+      state.xp += 30;
+      saveState();
+      renderMockModal();
+      renderNavs();
+    }
+
+    function renderMockModal() {
+      const ts = TEST_SERIES.find(x => x.id === activeMock.testId);
+      if (activeMock.submitted) {
+        const r = activeMock.result;
+        openModal(`
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-5 fade-in">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--hsp-emerald);">Mock Test Submitted • +30 XP</div>
+                <h2 class="text-lg font-bold mt-1">${ts.title}</h2>
+              </div>
+              <button onclick="closeModal(); renderAll();" class="w-8 h-8 rounded-full border border-[var(--border)] text-sm">✕</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-lg font-extrabold tabular" style="color: var(--hsp-gold);">${r.score}/${r.total}</div><div class="text-xs text-[var(--muted-foreground)]">Final Score</div></div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-lg font-extrabold tabular" style="color: var(--hsp-emerald);">${r.correct}</div><div class="text-xs text-[var(--muted-foreground)]">Correct</div></div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-lg font-extrabold tabular" style="color: var(--hsp-crimson);">${r.wrong}</div><div class="text-xs text-[var(--muted-foreground)]">Wrong</div></div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="text-lg font-extrabold tabular">${r.acc}</div><div class="text-xs text-[var(--muted-foreground)]">Accuracy</div></div>
+            </div>
+            <div class="space-y-3">
+              <h3 class="text-sm font-bold">Detailed Solution Review</h3>
+              ${ts.questions.map((q, idx) => {
+                const picked = activeMock.answers[idx];
+                const ok = picked === q.ans;
+                return `
+                  <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs space-y-1">
+                    <div class="font-semibold text-sm">Q${idx+1}. ${state.lang === 'hi' ? q.qHi : q.q}</div>
+                    <div>Your Answer: <strong style="color: ${picked === undefined ? 'var(--muted-foreground)' : (ok ? 'var(--hsp-emerald)' : 'var(--hsp-crimson)')};">${picked === undefined ? 'Skipped' : q.opts[picked]}</strong> • Correct: <strong style="color: var(--hsp-emerald);">${q.opts[q.ans]}</strong></div>
+                    <div class="text-[var(--muted-foreground)]">${q.exp}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            <div class="flex justify-end gap-2">
+              <button onclick="startMock('${ts.id}')" class="px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">Retake Test</button>
+              <button onclick="closeModal(); renderAll();" class="btn-gold px-5 py-2 rounded-xl text-xs">Done</button>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      const q = ts.questions[activeMock.idx];
+      const picked = activeMock.answers[activeMock.idx];
+      openModal(`
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col fade-in">
+          <div class="px-5 py-3.5 border-b border-[var(--border)] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate">${ts.title}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Marks: +${(ts.marks / ts.questions.length).toFixed(1)} | Negative: -${ts.negMark}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="mock-timer" class="px-2.5 py-1 rounded-lg text-xs font-bold tabular border border-[var(--border)] bg-[var(--background)]" style="color: var(--hsp-gold);">${fmtTime(activeMock.remainingSec)}</span>
+              <button onclick="closeModal()" class="w-8 h-8 rounded-full border border-[var(--border)] text-xs">✕</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 flex-1">
+            <div class="md:col-span-3 p-5 space-y-4">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">Question ${activeMock.idx + 1} of ${ts.questions.length}</div>
+              <div class="space-y-1">
+                <div class="text-base font-bold leading-snug">${state.lang === 'hi' ? q.qHi : q.q}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${state.lang === 'hi' ? q.q : q.qHi}</div>
+              </div>
+              <div class="space-y-2">
+                ${q.opts.map((opt, i) => `
+                  <button onclick="selectMockOpt(${i})" class="w-full text-left px-4 py-2.5 rounded-xl border text-sm transition flex items-center gap-3 ${picked === i ? 'border-[var(--hsp-gold)] font-semibold' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)]'}" style="${picked === i ? 'background: var(--hsp-gold-soft);' : ''}">
+                    <span class="w-6 h-6 rounded-full border border-current flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + i)}</span>
+                    <span>${opt}</span>
+                  </button>
+                `).join("")}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
+                <div class="flex gap-2">
+                  <button onclick="toggleMarkMock()" class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">${activeMock.marked[activeMock.idx] ? 'Unmark ★' : 'Mark Review'}</button>
+                  <button onclick="clearMockOpt()" class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">Clear</button>
+                </div>
+                <div class="flex gap-2">
+                  ${activeMock.idx > 0 ? `<button onclick="activeMock.idx--; renderMockModal()" class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">← Prev</button>` : ''}
+                  ${activeMock.idx + 1 < ts.questions.length
+                    ? `<button onclick="activeMock.idx++; renderMockModal()" class="btn-gold px-4 py-2 rounded-lg text-xs">Save & Next →</button>`
+                    : `<button onclick="submitMock()" class="btn-olive px-4 py-2 rounded-lg text-xs">Submit Test</button>`}
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t md:border-t-0 md:border-l border-[var(--border)] p-4 bg-[var(--background)] space-y-4">
+              <div class="text-xs font-bold">Question Palette</div>
+              <div class="grid grid-cols-5 md:grid-cols-3 gap-2">
+                ${ts.questions.map((_, i) => {
+                  const ans = activeMock.answers[i] !== undefined;
+                  const mk = activeMock.marked[i];
+                  let bg = "bg-[var(--card)] border-[var(--border)]";
+                  if (mk) bg = "border-amber-500 bg-amber-500/20";
+                  else if (ans) bg = "border-emerald-600 bg-emerald-600/20";
+                  return `<button onclick="activeMock.idx=${i}; renderMockModal()" class="h-9 rounded-lg border text-xs font-bold tabular ${bg} ${activeMock.idx === i ? 'ring-2 ring-[var(--hsp-gold)]' : ''}">${i + 1}</button>`;
+                }).join("")}
+              </div>
+              <div class="space-y-1 text-xs text-[var(--muted-foreground)]">
+                <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-emerald-600/40 mr-1.5"></span>Answered</div>
+                <div><span class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-500/40 mr-1.5"></span>Marked</div>
+                <div><span class="inline-block w-2.5 h-2.5 rounded-sm border border-[var(--border)] mr-1.5"></span>Not Visited</div>
+              </div>
+              <button onclick="submitMock()" class="btn-olive w-full py-2.5 rounded-xl text-xs">Submit Test</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+
+    // ---------------- Free Local Auth & Admin Panel (Zero Paid Services) ----------------
+    const AUTH_KEY = "hsp_academy_auth_v1";
+    const CATALOG_KEY = "hsp_academy_catalog_v1";
+
+    // Snapshot initial seed data for clean reset
+    const SEED_CATALOG = JSON.parse(JSON.stringify({ COURSES, JOB_UPDATES, PDF_LIBRARY, QUIZ_SETS }));
+
+    function loadCatalog() {
+      try {
+        const raw = localStorage.getItem(CATALOG_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.COURSES)) COURSES.splice(0, COURSES.length, ...parsed.COURSES);
+        if (Array.isArray(parsed.JOB_UPDATES)) JOB_UPDATES.splice(0, JOB_UPDATES.length, ...parsed.JOB_UPDATES);
+        if (Array.isArray(parsed.PDF_LIBRARY)) PDF_LIBRARY.splice(0, PDF_LIBRARY.length, ...parsed.PDF_LIBRARY);
+        if (Array.isArray(parsed.QUIZ_SETS)) QUIZ_SETS.splice(0, QUIZ_SETS.length, ...parsed.QUIZ_SETS);
+      } catch {}
+    }
+
+    function saveCatalog() {
+      try {
+        localStorage.setItem(CATALOG_KEY, JSON.stringify({ COURSES, JOB_UPDATES, PDF_LIBRARY, QUIZ_SETS }));
+      } catch {}
+    }
+
+    function loadAuthStore() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        return raw ? JSON.parse(raw) : { admin: null, students: [] };
+      } catch {
+        return { admin: null, students: [] };
+      }
+    }
+
+    function saveAuthStore(store) {
+      try { localStorage.setItem(AUTH_KEY, JSON.stringify(store)); } catch {}
+    }
+
+    function randomSalt() {
+      const arr = new Uint8Array(12);
+      if (window.crypto && crypto.getRandomValues) {
+        crypto.getRandomValues(arr);
+      } else {
+        for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+      }
+      return Array.from(arr, b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    // Pure SHA-256 via Web Crypto with deterministic fallback for restricted file:// contexts
+    async function hashSecret(password, salt) {
+      const input = salt + ":" + password;
+      if (window.crypto && crypto.subtle && window.TextEncoder) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+        return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, "0")).join("");
+      }
+      // Simple multi-round fallback mixer (non-empty deterministic digest for local demo only)
+      let h1 = 0xdeadbeef ^ input.length, h2 = 0x41c6ce57 ^ input.length;
+      for (let i = 0; i < input.length; i++) {
+        const ch = input.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+    }
+
+
+    function safeSocialUrl(url) {
+      if (!url || !url.trim()) return "";
+      const u = url.trim();
+      if (/^https?:\/\//i.test(u)) return u;
+      return "https://" + u;
+    }
+
+    function renderSocialBar() {
+      const s = state.socialLinks || {};
+      const items = [
+        { key: "youtube", label: "YouTube", color: "#E03131", url: safeSocialUrl(s.youtube), icon: `<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3-5 3z"/>` },
+        { key: "instagram", label: "Instagram", color: "#D6336C", url: safeSocialUrl(s.instagram), icon: `<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1"/>` },
+        { key: "facebook", label: "Facebook", color: "#1877F2", url: safeSocialUrl(s.facebook), icon: `<path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1z"/>` },
+        { key: "telegram", label: "Telegram", color: "#229ED9", url: safeSocialUrl(s.telegram), icon: `<path d="M21 4L3 11l6 2 2 6 3-4 4 3 3-14z"/>` }
+      ];
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs">
+            <div class="font-bold text-sm">Connect with HSP Defence Academy</div>
+            <div class="text-[var(--muted-foreground)]">Join YouTube, Instagram, Facebook &amp; Telegram for free classes &amp; PDFs</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            ${items.map(it => it.url ? `
+              <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white transition hover:opacity-90" style="background:${it.color};">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">${it.icon}</svg>
+                <span>${it.label}</span>
+              </a>
+            ` : `
+              <button onclick="openSocialSetupHint('${it.label}')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" style="color:${it.color};">${it.icon}</svg>
+                <span>${it.label}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function openSocialSetupHint(platform) {
+      if (state.sessionRole === "admin") {
+        state.adminSub = "auth";
+        switchTab("admin");
+        showToast("Add your " + platform + " link in Social Links below.");
+      } else {
+        showToast(platform + " link not set yet — send it in chat or set in Admin Panel.");
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    let authModalMode = "student_login";
+
+    function openAuthModal(mode) {
+      const store = loadAuthStore();
+      if (mode) authModalMode = mode;
+      else if (state.sessionRole) authModalMode = "account";
+      else authModalMode = "student_login";
+      renderAuthModal(store);
+    }
+
+    function renderAuthModal(store = loadAuthStore()) {
+      const isHi = state.lang === "hi";
+      if (authModalMode === "account" && state.sessionRole) {
+        openModal(`
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl fade-in">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold">${state.sessionRole === 'admin' ? 'Admin Account' : 'Student Account'}</h2>
+              <button onclick="closeModal()" class="w-8 h-8 rounded-full border border-[var(--border)] text-sm">✕</button>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <img src="${LOGO_IMAGE}" alt="HSP" class="w-12 h-12 rounded-full object-cover shrink-0" style="border: 2px solid var(--hsp-gold);" />
+              <div class="min-w-0">
+                <div class="font-bold text-sm truncate">${escapeHtml(state.sessionRole === 'admin' ? (store.admin?.name || 'Academy Admin') : state.userName)}</div>
+                <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(state.sessionEmail || '')}</div>
+                <span class="inline-block mt-1 text-xs font-semibold px-2 py-0.5 rounded ${state.sessionRole === 'admin' ? 'badge-paid' : 'badge-free'}">${state.sessionRole.toUpperCase()}</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${state.sessionRole === 'admin'
+                ? `<button onclick="closeModal(); switchTab('admin')" class="btn-gold flex-1 py-2.5 rounded-xl text-sm">Open Admin Panel</button>`
+                : `<button onclick="closeModal(); switchTab('library')" class="btn-gold flex-1 py-2.5 rounded-xl text-sm">Open My Library</button>`}
+              <button onclick="logoutSession()" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[var(--border)] bg-[var(--background)]">Logout</button>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+              Local browser auth (100% free). For multi-device live accounts later, connect a free open-source backend like PocketBase or Supabase.
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      const tabCls = (m) => authModalMode === m ? "btn-gold" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      const adminConfigured = Boolean(store.admin);
+
+      openModal(`
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl fade-in">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <img src="${LOGO_IMAGE}" alt="HSP" class="w-9 h-9 rounded-full object-cover" style="border: 1.5px solid var(--hsp-gold);" />
+              <div>
+                <h2 class="text-base font-bold leading-tight">${isHi ? 'HSP लॉगिन और अकाउंट' : 'HSP Login & Access'}</h2>
+                <div class="text-xs text-[var(--muted-foreground)]">${isHi ? '100% फ्री लोकल ऑथेंटिकेशन' : '100% free local SHA-256 auth'}</div>
+              </div>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full border border-[var(--border)] text-sm shrink-0">✕</button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-semibold">
+            <button onclick="authModalMode='student_login'; renderAuthModal()" class="py-1.5 rounded-lg transition ${tabCls('student_login')}">Student</button>
+            <button onclick="authModalMode='student_signup'; renderAuthModal()" class="py-1.5 rounded-lg transition ${tabCls('student_signup')}">Sign Up</button>
+            <button onclick="authModalMode='admin'; renderAuthModal()" class="py-1.5 rounded-lg transition ${tabCls('admin')}">Admin</button>
+          </div>
+
+          ${authModalMode === 'student_login' ? `
+            <form onsubmit="handleStudentLogin(event)" class="space-y-3">
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">Email / Mobile ID</label>
+                <input id="sl-email" type="text" required placeholder="e.g. arjun@student.in" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">Password</label>
+                <input id="sl-pass" type="password" required placeholder="Enter password" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+              </div>
+              <button type="submit" class="btn-gold w-full py-2.5 rounded-xl text-sm">Login as Student</button>
+              <div id="auth-err" class="text-xs hidden" style="color: var(--hsp-crimson);"></div>
+            </form>
+          ` : ''}
+
+          ${authModalMode === 'student_signup' ? `
+            <form onsubmit="handleStudentSignup(event)" class="space-y-3">
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">Full Name</label>
+                <input id="ss-name" type="text" required placeholder="e.g. Rohit Kumar" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">Email / Mobile ID</label>
+                <input id="ss-email" type="text" required placeholder="e.g. rohit@student.in" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">Create Password (min 6 chars)</label>
+                <input id="ss-pass" type="password" minlength="6" required placeholder="Choose a strong password" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+              </div>
+              <button type="submit" class="btn-gold w-full py-2.5 rounded-xl text-sm">Create Free Student Account</button>
+              <div id="auth-err" class="text-xs hidden" style="color: var(--hsp-crimson);"></div>
+            </form>
+          ` : ''}
+
+          ${authModalMode === 'admin' ? (
+            !adminConfigured ? `
+              <form onsubmit="handleAdminSetup(event)" class="space-y-3">
+                <div class="p-3 rounded-xl text-xs leading-relaxed" style="background: var(--hsp-gold-soft); border: 1px solid rgba(200,150,46,0.35);">
+                  <strong>First-Time Admin Setup:</strong> Create your own private Admin Login ID &amp; Password right now. Nothing is hardcoded.
+                </div>
+                <div>
+                  <label class="text-xs text-[var(--muted-foreground)] block mb-1">Admin Display Name</label>
+                  <input id="ad-name" type="text" required value="HSP Admin" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                </div>
+                <div>
+                  <label class="text-xs text-[var(--muted-foreground)] block mb-1">Admin Login ID / Email</label>
+                  <input id="ad-email" type="text" required placeholder="e.g. admin@hspdefence.in" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                </div>
+                <div>
+                  <label class="text-xs text-[var(--muted-foreground)] block mb-1">Create Admin Password (min 6 chars)</label>
+                  <input id="ad-pass" type="password" minlength="6" required placeholder="Set your password" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                </div>
+                <button type="submit" class="btn-gold w-full py-2.5 rounded-xl text-sm">Save Admin Account &amp; Enter Panel</button>
+                <div id="auth-err" class="text-xs hidden" style="color: var(--hsp-crimson);"></div>
+              </form>
+            ` : `
+              <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+                <div>
+                  <label class="text-xs text-[var(--muted-foreground)] block mb-1">Admin Login ID / Email</label>
+                  <input id="ad-login-email" type="text" required value="${escapeHtml(store.admin.email)}" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                </div>
+                <div>
+                  <label class="text-xs text-[var(--muted-foreground)] block mb-1">Admin Password</label>
+                  <input id="ad-login-pass" type="password" required placeholder="Enter admin password" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                </div>
+                <button type="submit" class="btn-gold w-full py-2.5 rounded-xl text-sm">Login to Admin Panel</button>
+                <div id="auth-err" class="text-xs hidden" style="color: var(--hsp-crimson);"></div>
+              </form>
+            `
+          ) : ''}
+
+          <div class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)] leading-relaxed">
+            ${isHi
+              ? 'नोट: यह ब्राउज़र-आधारित फ्री ऑथेंटिकेशन है (डेटा आपके डिवाइस पर SHA-256 हैश के साथ सेव होता है)। असली लाइव सर्वर के लिए आप बाद में फ्री PocketBase या Supabase जोड़ सकते हैं।'
+              : 'Note: Runs locally in your browser using salted SHA-256 hashing. When publishing live for real students, pair this exported data with free open-source PocketBase or Supabase.'}
+          </div>
+        </div>
+      `);
+    }
+
+    function showAuthErr(msg) {
+      const el = document.getElementById("auth-err");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    async function handleStudentSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById("ss-name").value.trim();
+      const email = document.getElementById("ss-email").value.trim().toLowerCase();
+      const pass = document.getElementById("ss-pass").value;
+      const store = loadAuthStore();
+      if (store.students.some(s => s.email === email)) return showAuthErr("Account already exists with this ID.");
+      const salt = randomSalt();
+      const hash = await hashSecret(pass, salt);
+      store.students.push({ name, email, salt, hash, joined: new Date().toLocaleDateString("en-IN") });
+      saveAuthStore(store);
+      state.sessionRole = "student";
+      state.sessionEmail = email;
+      state.userName = name;
+      saveState();
+      closeModal();
+      renderAll();
+      showToast("Student account created & logged in!");
+    }
+
+    async function handleStudentLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("sl-email").value.trim().toLowerCase();
+      const pass = document.getElementById("sl-pass").value;
+      const store = loadAuthStore();
+      const acc = store.students.find(s => s.email === email);
+      if (!acc) return showAuthErr("No student account found. Please Sign Up first.");
+      const hash = await hashSecret(pass, acc.salt);
+      if (hash !== acc.hash) return showAuthErr("Incorrect password.");
+      state.sessionRole = "student";
+      state.sessionEmail = acc.email;
+      state.userName = acc.name;
+      saveState();
+      closeModal();
+      renderAll();
+      showToast("Welcome back, " + acc.name + "!");
+    }
+
+    async function handleAdminSetup(e) {
+      e.preventDefault();
+      const name = document.getElementById("ad-name").value.trim() || "HSP Admin";
+      const email = document.getElementById("ad-email").value.trim().toLowerCase();
+      const pass = document.getElementById("ad-pass").value;
+      const store = loadAuthStore();
+      const salt = randomSalt();
+      const hash = await hashSecret(pass, salt);
+      store.admin = { name, email, salt, hash, createdAt: new Date().toISOString() };
+      saveAuthStore(store);
+      state.sessionRole = "admin";
+      state.sessionEmail = email;
+      state.tab = "admin";
+      saveState();
+      closeModal();
+      renderAll();
+      showToast("Admin account created! Full dashboard unlocked.");
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("ad-login-email").value.trim().toLowerCase();
+      const pass = document.getElementById("ad-login-pass").value;
+      const store = loadAuthStore();
+      if (!store.admin || store.admin.email !== email) return showAuthErr("Admin Login ID not found.");
+      const hash = await hashSecret(pass, store.admin.salt);
+      if (hash !== store.admin.hash) return showAuthErr("Incorrect admin password.");
+      state.sessionRole = "admin";
+      state.sessionEmail = store.admin.email;
+      state.tab = "admin";
+      saveState();
+      closeModal();
+      renderAll();
+      showToast("Admin logged in!");
+    }
+
+    function logoutSession() {
+      state.sessionRole = null;
+      state.sessionEmail = null;
+      if (state.tab === "admin") state.tab = "home";
+      saveState();
+      closeModal();
+      renderAll();
+      showToast("Logged out.");
+    }
+
+    // ---------------- Admin Dashboard View ----------------
+    function renderAdmin() {
+      const store = loadAuthStore();
+      if (state.sessionRole !== "admin") {
+        return `
+          <div class="max-w-lg mx-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center space-y-4 fade-in">
+            <img src="${LOGO_IMAGE}" alt="HSP Defence Academy" class="w-16 h-16 rounded-full object-cover mx-auto" style="border: 2px solid var(--hsp-gold);" />
+            <h1 class="text-xl font-bold">${store.admin ? 'Admin Login Required' : 'Setup Your Free Admin Account'}</h1>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              ${store.admin
+                ? 'Sign in with your Admin ID and password to add or delete Courses, Mock/Quiz Questions, Sarkari Job Updates, PDFs, and manage backups.'
+                : 'No Google Cloud needed. Create your own Admin Login ID and Password right here to unlock full content management (Courses, Jobs, PDFs, Quizzes & JSON Backup).'}
+            </p>
+            <button onclick="openAuthModal('admin')" class="btn-gold px-6 py-2.5 rounded-xl text-sm">${store.admin ? 'Login as Admin' : 'Create Admin Account'}</button>
+          </div>
+        `;
+      }
+
+      const subTabs = [
+        ["courses", `Courses (${COURSES.length})`],
+        ["jobs", `Jobs (${JOB_UPDATES.length})`],
+        ["pdfs", `PDFs (${PDF_LIBRARY.length})`],
+        ["quiz", `Quiz Qs (${QUIZ_SETS[0]?.questions.length || 0})`],
+        ["payments", `Payments (${state.paymentRequests.filter(r => r.status === "Pending").length})`],
+        ["auth", "Auth & Backup"]
+      ];
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="${LOGO_IMAGE}" alt="Admin" class="w-11 h-11 rounded-full object-cover shrink-0" style="border: 2px solid var(--hsp-gold);" />
+              <div>
+                <div class="flex items-center gap-2">
+                  <h1 class="text-lg font-bold">Admin Dashboard</h1>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded badge-paid">Local Auth</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(store.admin?.email || '')} • ${store.students.length} registered student(s)</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="exportAcademyJson()" class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-gold)] transition">Export JSON</button>
+              <button onclick="logoutSession()" class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--hsp-crimson)] transition">Logout</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${subTabs.map(([id, lbl]) => `
+              <button onclick="state.adminSub='${id}'; renderAll()" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${state.adminSub === id ? 'btn-gold' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'}">${lbl}</button>
+            `).join("")}
+          </div>
+
+          ${state.adminSub === 'courses' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+              <form onsubmit="adminAddCourse(event)" class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 h-fit">
+                <h2 class="font-bold text-sm">Add New Course</h2>
+                <input id="ac-title" required placeholder="Course Title" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="ac-exam" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm">
+                    <option>NDA</option><option>CDS</option><option>Agniveer</option><option>Airforce / Navy</option><option>SSC GD</option>
+                  </select>
+                  <select id="ac-type" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm">
+                    <option value="free">FREE</option><option value="paid">PAID</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="ac-price" type="number" min="0" value="0" placeholder="Price (₹)" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                  <input id="ac-lectures" type="number" min="1" value="30" placeholder="Classes" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                </div>
+                <input id="ac-inst" value="HSP Sir & Team" placeholder="Instructor" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <button type="submit" class="btn-gold w-full py-2.5 rounded-xl text-sm">+ Add Course</button>
+              </form>
+              <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl divide-y divide-[var(--border)] h-fit">
+                ${COURSES.map(c => `
+                  <div class="p-3.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="font-semibold text-sm truncate">${escapeHtml(c.title)}</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">${c.exam} • ${c.type === 'free' ? 'FREE' : '₹' + c.price} • ${c.lectures} Classes</div>
+                    </div>
+                    <button onclick="adminDeleteItem('courses','${c.id}')" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg badge-alert shrink-0">Delete</button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.adminSub === 'jobs' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+              <form onsubmit="adminAddJob(event)" class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 h-fit">
+                <h2 class="font-bold text-sm">Post Sarkari Job Update</h2>
+                <input id="aj-title" required placeholder="Notification Title" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <input id="aj-org" required placeholder="Organization (e.g. Join Indian Army)" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="aj-cat" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm">
+                    <option>Recruitment</option><option>Admit Card</option><option>Result</option><option>Answer Key</option>
+                  </select>
+                  <input id="aj-vac" placeholder="Vacancies" value="1,200 Posts" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="aj-qual" placeholder="Qualification" value="12th Pass" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                  <input id="aj-date" placeholder="Last Date" value="30 Mar 2027" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                </div>
+                <button type="submit" class="btn-gold w-full py-2.5 rounded-xl text-sm">+ Publish Job Update</button>
+              </form>
+              <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl divide-y divide-[var(--border)] h-fit">
+                ${JOB_UPDATES.map(j => `
+                  <div class="p-3.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="font-semibold text-sm truncate">${escapeHtml(j.title)}</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">${j.category} • ${j.vacancies} • ${j.lastDate}</div>
+                    </div>
+                    <button onclick="adminDeleteItem('jobs','${j.id}')" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg badge-alert shrink-0">Delete</button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.adminSub === 'pdfs' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+              <form onsubmit="adminAddPdf(event)" class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 h-fit">
+                <h2 class="font-bold text-sm">Add PDF Note or e-Book</h2>
+                <input id="ap-title" required placeholder="PDF / e-Book Title" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="ap-sub" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm">
+                    <option>Current Affairs</option><option>GK / GS</option><option>Maths</option><option>English</option><option>Reasoning</option><option>Defence Special</option>
+                  </select>
+                  <select id="ap-format" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm">
+                    <option value="Free PDF">Free PDF</option><option value="Paid PDF">Paid PDF</option><option value="e-Book">e-Book</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="ap-price" type="number" min="0" value="0" placeholder="Price (₹)" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                  <input id="ap-pages" type="number" min="1" value="40" placeholder="Pages" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                </div>
+                <textarea id="ap-preview" rows="2" placeholder="Sample note text / summary..." class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm"></textarea>
+                <button type="submit" class="btn-gold w-full py-2.5 rounded-xl text-sm">+ Add to Library</button>
+              </form>
+              <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl divide-y divide-[var(--border)] h-fit">
+                ${PDF_LIBRARY.map(p => `
+                  <div class="p-3.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="font-semibold text-sm truncate">${escapeHtml(p.title)}</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">${p.format} • ${p.subject} • ${p.type === 'free' ? 'FREE' : '₹' + p.price}</div>
+                    </div>
+                    <button onclick="adminDeleteItem('pdfs','${p.id}')" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg badge-alert shrink-0">Delete</button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.adminSub === 'quiz' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+              <form onsubmit="adminAddQuizQ(event)" class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 h-fit">
+                <h2 class="font-bold text-sm">Add Daily Live Quiz Question</h2>
+                <input id="aq-en" required placeholder="Question (English)" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <input id="aq-hi" placeholder="प्रश्न (Hindi - optional)" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="aq-o0" required placeholder="Option A" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                  <input id="aq-o1" required placeholder="Option B" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                  <input id="aq-o2" required placeholder="Option C" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                  <input id="aq-o3" required placeholder="Option D" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                </div>
+                <select id="aq-ans" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm">
+                  <option value="0">Correct: Option A</option>
+                  <option value="1">Correct: Option B</option>
+                  <option value="2">Correct: Option C</option>
+                  <option value="3">Correct: Option D</option>
+                </select>
+                <input id="aq-exp" required placeholder="Short explanation" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <button type="submit" class="btn-gold w-full py-2.5 rounded-xl text-sm">+ Add Question</button>
+              </form>
+              <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl divide-y divide-[var(--border)] h-fit">
+                ${(QUIZ_SETS[0]?.questions || []).map((q, idx) => `
+                  <div class="p-3.5 flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="font-semibold text-sm">Q${idx + 1}. ${escapeHtml(q.q)}</div>
+                      <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Ans: ${escapeHtml(q.opts[q.ans])}</div>
+                    </div>
+                    <button onclick="adminDeleteQuizQ(${idx})" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg badge-alert shrink-0">Delete</button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.adminSub === 'payments' ? (() => {
+            const pc = state.paymentConfig || {};
+            const totalApproved = state.paymentRequests
+              .filter(r => r.status === "Approved")
+              .reduce((sum, r) => sum + Number(r.amount || 0), 0);
+            const pendingCount = state.paymentRequests.filter(r => r.status === "Pending").length;
+            return `
+              <div class="space-y-4">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+                    <div class="text-xl font-extrabold tabular" style="color: var(--hsp-emerald);">₹${totalApproved}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Approved Revenue</div>
+                  </div>
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+                    <div class="text-xl font-extrabold tabular" style="color: var(--hsp-amber);">${pendingCount}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Pending Verifications</div>
+                  </div>
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 col-span-2 sm:col-span-1">
+                    <div class="text-sm font-bold truncate">${pc.upiId ? escapeHtml(pc.upiId) : 'Not Set Yet'}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Direct Bank UPI ID (0% fee)</div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                  <form onsubmit="adminSavePaymentConfig(event)" class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 h-fit">
+                    <h2 class="font-bold text-sm">Your Direct Payment Account (0% Fee)</h2>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                      Enter your own UPI ID so money goes <strong>directly to your bank account</strong> via PhonePe / GPay / Paytm / BHIM.
+                    </p>
+                    <div>
+                      <label class="text-xs text-[var(--muted-foreground)] block mb-1">Your UPI ID (e.g. name@ybl / mobile@paytm)</label>
+                      <input id="pay-upi" value="${escapeHtml(pc.upiId || '')}" placeholder="yourname@okaxis" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                    </div>
+                    <div>
+                      <label class="text-xs text-[var(--muted-foreground)] block mb-1">Account / Academy Name</label>
+                      <input id="pay-name" value="${escapeHtml(pc.payeeName || 'HSP Defence Academy')}" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                    </div>
+                    <div>
+                      <label class="text-xs text-[var(--muted-foreground)] block mb-1">WhatsApp No. for Screenshot Proof (with 91)</label>
+                      <input id="pay-wa" value="${escapeHtml(pc.whatsapp || '')}" placeholder="e.g. 919876543210" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                    </div>
+                    <div>
+                      <label class="text-xs text-[var(--muted-foreground)] block mb-1">Optional: Razorpay Payment Page Link</label>
+                      <input id="pay-rzp" value="${escapeHtml(pc.razorpayLink || '')}" placeholder="https://rzp.io/l/..." class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                    </div>
+                    <div>
+                      <label class="text-xs text-[var(--muted-foreground)] block mb-1">Optional: Upload Your UPI QR Code Image</label>
+                      <input id="pay-qr-file" type="file" accept="image/*" onchange="adminUploadQr(event)" class="w-full text-xs text-[var(--muted-foreground)]" />
+                      ${pc.qrDataUrl ? `<div class="mt-2 flex items-center gap-2"><img src="${pc.qrDataUrl}" alt="QR" class="w-16 h-16 rounded-lg border border-[var(--border)] object-contain bg-white p-1" /><button type="button" onclick="state.paymentConfig.qrDataUrl=''; saveState(); renderAll()" class="text-xs badge-alert px-2 py-1 rounded">Remove QR</button></div>` : ''}
+                    </div>
+                    <button type="submit" class="btn-gold w-full py-2.5 rounded-xl text-sm">Save Payment Settings</button>
+                  </form>
+
+                  <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 h-fit">
+                    <h2 class="font-bold text-sm">Student Payment Orders (Verify UTR &amp; Unlock)</h2>
+                    ${state.paymentRequests.length ? `
+                      <div class="divide-y divide-[var(--border)]">
+                        ${state.paymentRequests.map(req => `
+                          <div class="py-3 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="min-w-0">
+                              <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-semibold text-sm truncate">${escapeHtml(req.itemTitle)}</span>
+                                <span class="text-xs font-bold tabular px-2 py-0.5 rounded badge-paid">₹${req.amount}</span>
+                                <span class="text-xs font-semibold px-2 py-0.5 rounded ${req.status === 'Approved' ? 'badge-free' : (req.status === 'Rejected' ? 'badge-alert' : 'badge-amber')}">${req.status}</span>
+                              </div>
+                              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">
+                                ${escapeHtml(req.studentName)} (${escapeHtml(req.contact)}) • UTR: <strong class="text-[var(--foreground)] tabular">${escapeHtml(req.utr)}</strong> • ${req.date}
+                              </div>
+                            </div>
+                            ${req.status === 'Pending' ? `
+                              <div class="flex gap-1.5 shrink-0">
+                                <button onclick="adminReviewPayment('${req.id}', 'Approved')" class="btn-olive px-3 py-1.5 rounded-lg text-xs">Approve &amp; Unlock</button>
+                                <button onclick="adminReviewPayment('${req.id}', 'Rejected')" class="badge-alert px-2.5 py-1.5 rounded-lg text-xs font-semibold">Reject</button>
+                              </div>
+                            ` : ''}
+                          </div>
+                        `).join("")}
+                      </div>
+                    ` : `<div class="text-xs text-[var(--muted-foreground)] py-6 text-center">No student payment requests yet. When a student buys a paid course, test series, or e-Book via UPI and submits their 12-digit UTR number, it appears here for your approval.</div>`}
+                  </div>
+                </div>
+              </div>
+            `;
+          })() : ''}
+
+          ${state.adminSub === 'auth' ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <form onsubmit="adminUpdateCredentials(event)" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+                <h2 class="font-bold text-sm">Update Admin Login ID &amp; Password</h2>
+                <input id="up-ad-email" required value="${escapeHtml(store.admin?.email || '')}" placeholder="New Admin Email/ID" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <input id="up-ad-pass" required minlength="6" type="password" placeholder="New Password (min 6 chars)" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                <button type="submit" class="btn-gold px-4 py-2 rounded-xl text-xs">Save New Credentials</button>
+                <p class="text-xs text-[var(--muted-foreground)]">Stored locally with random salt + SHA-256 hash. Zero external servers or fees.</p>
+              </form>
+
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+                <h2 class="font-bold text-sm">Backup, Import &amp; Free Hosting Path</h2>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="exportAcademyJson()" class="btn-gold px-4 py-2 rounded-xl text-xs">Download JSON Backup</button>
+                  <label class="px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--hsp-gold)] transition">
+                    Import JSON
+                    <input type="file" accept="application/json" onchange="importAcademyJson(event)" class="hidden" />
+                  </label>
+                  <button onclick="resetAcademyData()" class="px-4 py-2 rounded-xl text-xs font-semibold badge-alert">Reset Demo Data</button>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] leading-relaxed pt-2 border-t border-[var(--border)]">
+                  <strong>Registered Local Students (${store.students.length}):</strong>
+                  ${store.students.length
+                    ? store.students.map(s => `<div class="mt-1">• ${escapeHtml(s.name)} (${escapeHtml(s.email)}) — ${s.joined}</div>`).join("")
+                    : '<div class="mt-1">No students signed up yet. Students can use the Login → Sign Up button.</div>'}
+                </div>
+              </div>
+
+              <form onsubmit="adminSaveSocial(event)" class="md:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+                <h2 class="font-bold text-sm">YouTube Stats &amp; Social Media Links</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div>
+                    <label class="text-xs text-[var(--muted-foreground)] block mb-1">YouTube Subscribers Text</label>
+                    <input id="soc-subs" value="${escapeHtml(state.ytSubscribers || '19K+')}" placeholder="e.g. 19.2K" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                  </div>
+                  <div>
+                    <label class="text-xs text-[var(--muted-foreground)] block mb-1">YouTube Channel URL</label>
+                    <input id="soc-yt" value="${escapeHtml((state.socialLinks || {}).youtube || '')}" placeholder="https://youtube.com/@..." class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                  </div>
+                  <div>
+                    <label class="text-xs text-[var(--muted-foreground)] block mb-1">Instagram URL</label>
+                    <input id="soc-ig" value="${escapeHtml((state.socialLinks || {}).instagram || '')}" placeholder="https://instagram.com/..." class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                  </div>
+                  <div>
+                    <label class="text-xs text-[var(--muted-foreground)] block mb-1">Facebook URL</label>
+                    <input id="soc-fb" value="${escapeHtml((state.socialLinks || {}).facebook || '')}" placeholder="https://facebook.com/..." class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                  </div>
+                  <div>
+                    <label class="text-xs text-[var(--muted-foreground)] block mb-1">Telegram Channel URL</label>
+                    <input id="soc-tg" value="${escapeHtml((state.socialLinks || {}).telegram || '')}" placeholder="https://t.me/..." class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+                  </div>
+                </div>
+                <button type="submit" class="btn-gold px-5 py-2 rounded-xl text-xs">Save Links &amp; Subscriber Count</button>
+              </form>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function adminAddCourse(e) {
+      e.preventDefault();
+      const type = document.getElementById("ac-type").value;
+      const price = type === "free" ? 0 : Math.max(0, parseInt(document.getElementById("ac-price").value || "0", 10));
+      const title = document.getElementById("ac-title").value.trim();
+      const lectures = Math.max(1, parseInt(document.getElementById("ac-lectures").value || "20", 10));
+      COURSES.unshift({
+        id: "c_" + Date.now(),
+        title,
+        titleHi: title,
+        exam: document.getElementById("ac-exam").value,
+        type,
+        price,
+        mrp: type === "free" ? 0 : price * 2,
+        instructor: document.getElementById("ac-inst").value.trim() || "HSP Sir & Team",
+        lectures,
+        hours: Math.round(lectures * 0.9) + " hrs",
+        rating: 5.0,
+        students: "New",
+        validity: type === "free" ? "Lifetime" : "12 Months",
+        accent: type === "free" ? "#1F8A5B" : "#C8962E",
+        summary: "Added from HSP Defence Academy Admin Panel.",
+        syllabus: ["Live + Recorded Classes", "Chapter-wise PDF Notes", "Weekly Doubt & Practice Drills"]
+      });
+      saveCatalog();
+      renderAll();
+      showToast("Course published live in app!");
+    }
+
+    function adminAddJob(e) {
+      e.preventDefault();
+      const cat = document.getElementById("aj-cat").value;
+      JOB_UPDATES.unshift({
+        id: "j_" + Date.now(),
+        category: cat,
+        title: document.getElementById("aj-title").value.trim(),
+        org: document.getElementById("aj-org").value.trim(),
+        vacancies: document.getElementById("aj-vac").value.trim() || "See Notice",
+        qualification: document.getElementById("aj-qual").value.trim() || "10th / 12th",
+        age: "As per notification",
+        lastDate: document.getElementById("aj-date").value.trim() || "TBA",
+        fee: "Check official notice",
+        status: cat === "Recruitment" ? "Active" : cat,
+        posted: "Just now",
+        process: ["Written Exam", "Physical / Skill Test", "Medical & Document Verification"]
+      });
+      saveCatalog();
+      renderAll();
+      showToast("Job update published!");
+    }
+
+    function adminAddPdf(e) {
+      e.preventDefault();
+      const format = document.getElementById("ap-format").value;
+      const isFree = format === "Free PDF";
+      const price = isFree ? 0 : Math.max(1, parseInt(document.getElementById("ap-price").value || "99", 10));
+      const preview = document.getElementById("ap-preview").value.trim() || "Study notes uploaded via HSP Defence Academy Admin Panel.";
+      PDF_LIBRARY.unshift({
+        id: "p_" + Date.now(),
+        title: document.getElementById("ap-title").value.trim(),
+        subject: document.getElementById("ap-sub").value,
+        format,
+        type: isFree ? "free" : "paid",
+        price,
+        pages: Math.max(1, parseInt(document.getElementById("ap-pages").value || "30", 10)),
+        size: "3.5 MB",
+        lang: "Bilingual",
+        color: isFree ? "#2F5233" : "#8B5E1A",
+        previewText: [preview]
+      });
+      saveCatalog();
+      renderAll();
+      showToast("PDF / e-Book added!");
+    }
+
+    function adminAddQuizQ(e) {
+      e.preventDefault();
+      const en = document.getElementById("aq-en").value.trim();
+      const hi = document.getElementById("aq-hi").value.trim() || en;
+      QUIZ_SETS[0].questions.push({
+        q: en,
+        qHi: hi,
+        opts: [
+          document.getElementById("aq-o0").value.trim(),
+          document.getElementById("aq-o1").value.trim(),
+          document.getElementById("aq-o2").value.trim(),
+          document.getElementById("aq-o3").value.trim()
+        ],
+        ans: parseInt(document.getElementById("aq-ans").value, 10),
+        exp: document.getElementById("aq-exp").value.trim()
+      });
+      saveCatalog();
+      renderAll();
+      showToast("Quiz question added!");
+    }
+
+    function adminDeleteItem(kind, id) {
+      const map = { courses: COURSES, jobs: JOB_UPDATES, pdfs: PDF_LIBRARY };
+      const arr = map[kind];
+      const idx = arr.findIndex(x => x.id === id);
+      if (idx >= 0) { arr.splice(idx, 1); saveCatalog(); renderAll(); showToast("Item deleted."); }
+    }
+
+    function adminDeleteQuizQ(idx) {
+      if (QUIZ_SETS[0].questions.length <= 1) return showToast("Keep at least 1 question.");
+      QUIZ_SETS[0].questions.splice(idx, 1);
+      saveCatalog();
+      renderAll();
+      showToast("Question removed.");
+    }
+
+    async function adminUpdateCredentials(e) {
+      e.preventDefault();
+      const email = document.getElementById("up-ad-email").value.trim().toLowerCase();
+      const pass = document.getElementById("up-ad-pass").value;
+      const store = loadAuthStore();
+      const salt = randomSalt();
+      const hash = await hashSecret(pass, salt);
+      store.admin = { ...(store.admin || { name: "HSP Admin" }), email, salt, hash, updatedAt: new Date().toISOString() };
+      saveAuthStore(store);
+      state.sessionEmail = email;
+      saveState();
+      renderAll();
+      showToast("Admin Login ID & Password updated!");
+    }
+
+    function exportAcademyJson() {
+      const payload = JSON.stringify({ COURSES, JOB_UPDATES, PDF_LIBRARY, QUIZ_SETS, exportedAt: new Date().toISOString() }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hsp_defence_academy_backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON downloaded!");
+    }
+
+    function importAcademyJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.COURSES)) COURSES.splice(0, COURSES.length, ...data.COURSES);
+          if (Array.isArray(data.JOB_UPDATES)) JOB_UPDATES.splice(0, JOB_UPDATES.length, ...data.JOB_UPDATES);
+          if (Array.isArray(data.PDF_LIBRARY)) PDF_LIBRARY.splice(0, PDF_LIBRARY.length, ...data.PDF_LIBRARY);
+          if (Array.isArray(data.QUIZ_SETS)) QUIZ_SETS.splice(0, QUIZ_SETS.length, ...data.QUIZ_SETS);
+          saveCatalog();
+          renderAll();
+          showToast("Backup imported!");
+        } catch {
+          showToast("Invalid JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAcademyData() {
+      COURSES.splice(0, COURSES.length, ...JSON.parse(JSON.stringify(SEED_CATALOG.COURSES)));
+      JOB_UPDATES.splice(0, JOB_UPDATES.length, ...JSON.parse(JSON.stringify(SEED_CATALOG.JOB_UPDATES)));
+      PDF_LIBRARY.splice(0, PDF_LIBRARY.length, ...JSON.parse(JSON.stringify(SEED_CATALOG.PDF_LIBRARY)));
+      QUIZ_SETS.splice(0, QUIZ_SETS.length, ...JSON.parse(JSON.stringify(SEED_CATALOG.QUIZ_SETS)));
+      localStorage.removeItem(CATALOG_KEY);
+      renderAll();
+      showToast("Reset to default sample data.");
+    }
+
+
+
+    function openPaymentModal(itemType, itemId, itemTitle, amount) {
+      const pc = state.paymentConfig || {};
+      const upiId = (pc.upiId || "").trim();
+      const payee = encodeURIComponent(pc.payeeName || "HSP Defence Academy");
+      const note = encodeURIComponent(itemTitle.slice(0, 40));
+      const upiDeepLink = upiId
+        ? `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${payee}&am=${Number(amount).toFixed(2)}&cu=INR&tn=${note}`
+        : "";
+      const waClean = (pc.whatsapp || "").replace(/\D/g, "");
+      const hasRzp = pc.razorpayLink && /^https?:\/\//i.test(pc.razorpayLink.trim());
+
+      openModal(`
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl fade-in p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold px-2 py-0.5 rounded badge-free">Direct Payment • 0% Fee</span>
+              <h2 class="text-lg font-bold mt-1.5 leading-snug">${escapeHtml(itemTitle)}</h2>
+              <div class="text-sm font-extrabold tabular mt-0.5" style="color: var(--hsp-gold);">Amount Payable: ₹${amount}</div>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full border border-[var(--border)] text-sm shrink-0">✕</button>
+          </div>
+
+          ${upiId ? `
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--hsp-gold);">Step 1: Pay directly via UPI (PhonePe / GPay / Paytm)</div>
+              <div class="flex flex-col sm:flex-row items-center gap-3">
+                ${pc.qrDataUrl ? `<img src="${pc.qrDataUrl}" alt="UPI QR Code" class="w-32 h-32 rounded-xl border border-[var(--border)] bg-white p-1.5 object-contain shrink-0" />` : ''}
+                <div class="flex-1 w-full space-y-2">
+                  <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                    <div class="min-w-0">
+                      <div class="text-xs text-[var(--muted-foreground)]">UPI ID</div>
+                      <div class="font-bold text-sm truncate">${escapeHtml(upiId)}</div>
+                    </div>
+                    <button type="button" onclick="copyUpiId('${escapeHtml(upiId)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold btn-gold shrink-0">Copy</button>
+                  </div>
+                  <a href="${upiDeepLink}" class="btn-olive w-full py-2.5 rounded-xl text-sm flex items-center justify-center gap-2">
+                    <span>Open UPI App &amp; Pay ₹${amount}</span>
+                  </a>
+                </div>
+              </div>
+              ${hasRzp ? `
+                <div class="pt-2 border-t border-[var(--border)] text-center">
+                  <a href="${escapeHtml(pc.razorpayLink.trim())}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold hover:underline" style="color: var(--hsp-gold);">Or pay by Card / NetBanking via Razorpay →</a>
+                </div>
+              ` : ''}
+            </div>
+          ` : `
+            <div class="p-4 rounded-xl border border-[var(--border)] text-xs space-y-2" style="background: var(--hsp-amber-soft);">
+              <div class="font-bold text-sm">UPI ID Abhi Set Nahi Hai</div>
+              <p class="leading-relaxed">Admin Panel → <strong>Payments</strong> mein jakar apna PhonePe/GPay/Paytm UPI ID (aur optional QR code + WhatsApp number) daalein — paisa seedha aapke bank account mein 0% fee par aayega!</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="closeModal(); state.adminSub='payments'; openAuthModal('admin')" class="btn-gold px-3.5 py-2 rounded-lg text-xs">Setup UPI in Admin Panel</button>
+                ${hasRzp ? `<a href="${escapeHtml(pc.razorpayLink.trim())}" target="_blank" rel="noopener noreferrer" class="btn-olive px-3.5 py-2 rounded-lg text-xs">Pay via Razorpay Link</a>` : ''}
+              </div>
+            </div>
+          `}
+
+          <form onsubmit="submitUpiOrder(event, '${itemType}', '${itemId}', '${escapeHtml(itemTitle).replace(/'/g, "&#39;")}', ${amount})" class="space-y-3 pt-1 border-t border-[var(--border)]">
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--hsp-gold);">Step 2: Enter Payment UTR for Verification</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="chk-name" required value="${escapeHtml(state.userName || '')}" placeholder="Student Full Name" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+              <input id="chk-contact" required value="${escapeHtml(state.sessionEmail || '')}" placeholder="Mobile No. / Email" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm" />
+            </div>
+            <input id="chk-utr" required minlength="6" maxlength="24" placeholder="12-digit UPI UTR / Transaction Ref No." class="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm tabular" />
+            <div class="flex flex-wrap gap-2">
+              <button type="submit" class="btn-gold flex-1 py-2.5 rounded-xl text-sm">Submit Payment Request</button>
+              ${waClean ? `<button type="button" onclick="sendPaymentWhatsapp('${escapeHtml(itemTitle).replace(/'/g, "&#39;")}', ${amount}, '${waClean}')" class="btn-olive px-3.5 py-2.5 rounded-xl text-xs">Send on WhatsApp</button>` : ''}
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Payment verify hote hi course/test/PDF <strong>My Library</strong> mein unlock ho jaayega. (Note: live multi-device verification ke liye PocketBase/Supabase backend joda jaata hai.)
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function copyUpiId(upi) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(upi).then(() => showToast("UPI ID copied: " + upi)).catch(() => showToast(upi));
+      } else {
+        showToast("UPI ID: " + upi);
+      }
+    }
+
+    function sendPaymentWhatsapp(title, amount, waNo) {
+      const name = (document.getElementById("chk-name")?.value || state.userName || "").trim();
+      const utr = (document.getElementById("chk-utr")?.value || "Pending").trim();
+      const msg = encodeURIComponent(`Namaste HSP Defence Academy! Maine "${title}" ke liye Rs.${amount} UPI pay kiya hai.\nName: ${name}\nUTR: ${utr}\nPlease verify & unlock.`);
+      window.open(`https://wa.me/${waNo}?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
+
+    function submitUpiOrder(e, itemType, itemId, itemTitle, amount) {
+      e.preventDefault();
+      const studentName = document.getElementById("chk-name").value.trim();
+      const contact = document.getElementById("chk-contact").value.trim();
+      const utr = document.getElementById("chk-utr").value.trim();
+      state.paymentRequests.unshift({
+        id: "pay_" + Date.now(),
+        itemType,
+        itemId,
+        itemTitle,
+        amount: Number(amount),
+        studentName,
+        contact,
+        utr,
+        status: "Pending",
+        date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" })
+      });
+      saveState();
+      closeModal();
+      renderAll();
+      showToast("Payment submitted! Admin will verify UTR & unlock soon.");
+    }
+
+    function adminSavePaymentConfig(e) {
+      e.preventDefault();
+      state.paymentConfig = {
+        ...state.paymentConfig,
+        upiId: document.getElementById("pay-upi").value.trim(),
+        payeeName: document.getElementById("pay-name").value.trim() || "HSP Defence Academy",
+        whatsapp: document.getElementById("pay-wa").value.trim(),
+        razorpayLink: document.getElementById("pay-rzp").value.trim()
+      };
+      saveState();
+      renderAll();
+      showToast("Payment settings saved! Direct UPI is live.");
+    }
+
+    function adminUploadQr(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.paymentConfig.qrDataUrl = reader.result;
+        saveState();
+        renderAll();
+        showToast("UPI QR Code uploaded!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function adminReviewPayment(reqId, decision) {
+      const req = state.paymentRequests.find(r => r.id === reqId);
+      if (!req) return;
+      req.status = decision;
+      if (decision === "Approved") {
+        if (req.itemType === "course" && !state.enrolledCourses.includes(req.itemId)) state.enrolledCourses.push(req.itemId);
+        if (req.itemType === "test" && !state.purchasedTests.includes(req.itemId)) state.purchasedTests.push(req.itemId);
+        if (req.itemType === "pdf" && !state.unlockedPdfs.includes(req.itemId)) {
+          state.unlockedPdfs.push(req.itemId);
+          if (!state.savedPdfs.includes(req.itemId)) state.savedPdfs.push(req.itemId);
+        }
+        showToast("Approved & unlocked for " + req.studentName + "!");
+      } else {
+        showToast("Payment request marked Rejected.");
+      }
+      saveState();
+      renderAll();
+    }
+
+    function adminSaveSocial(e) {
+      e.preventDefault();
+      state.ytSubscribers = document.getElementById("soc-subs").value.trim() || "19K+";
+      state.socialLinks = {
+        youtube: document.getElementById("soc-yt").value.trim(),
+        instagram: document.getElementById("soc-ig").value.trim(),
+        facebook: document.getElementById("soc-fb").value.trim(),
+        telegram: document.getElementById("soc-tg").value.trim()
+      };
+      saveState();
+      renderAll();
+      showToast("Social links & subscriber count updated!");
+    }
+
+    loadCatalog();
+
+    // ---------------- Render Loop ----------------
+    function renderAll() {
+      renderNavs();
+      const main = document.getElementById("main-content");
+      if (state.tab === "home") main.innerHTML = renderHome();
+      else if (state.tab === "courses") main.innerHTML = renderCourses();
+      else if (state.tab === "tests") main.innerHTML = renderTests();
+      else if (state.tab === "quiz") main.innerHTML = renderQuiz();
+      else if (state.tab === "jobs") main.innerHTML = renderJobs();
+      else if (state.tab === "pdfs") main.innerHTML = renderPdfs();
+      else if (state.tab === "library") main.innerHTML = renderLibrary();
+      else if (state.tab === "admin") main.innerHTML = renderAdmin();
+    }
+
+    // Bind live search inputs
+    ["global-search", "global-search-mobile"].forEach(id => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        state.search = e.target.value;
+        document.getElementById("global-search").value = state.search;
+        document.getElementById("global-search-mobile").value = state.search;
+        if (state.tab === "home" && state.search.trim().length > 1) state.tab = "courses";
+        renderAll();
+      });
+    });
+
+    renderAll();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
