@@ -946,9 +946,9 @@
               [String(freeTestCnt + paidTestCnt), state.lang === 'hi' ? "मॉक टेस्ट" : "Mock Tests"],
               [String(PDF_LIBRARY.length), state.lang === 'hi' ? "PDF व ई-बुक" : "PDFs & e-Books"]
             ].map(([n, label]) => `
-              <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-center justify-between gap-2">
+              <div class="bg-[var(--card)] border border-neutral-300 rounded-xl p-4 flex items-center justify-between gap-2 shadow-sm">
                 <span class="text-xl font-extrabold tabular" style="color: var(--hsp-gold);">${n}</span>
-                <span class="text-xs text-[var(--muted-foreground)] text-right leading-tight">${label}</span>
+                <span class="text-xs sm:text-sm font-bold text-right leading-tight" style="color: #111111;">${label}</span>
               </div>
             `).join("")}
           </section>
