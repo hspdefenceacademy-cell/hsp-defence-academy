@@ -1007,7 +1007,7 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div class="flex flex-wrap items-center gap-2 pb-1">
             ${exams.map(ex => `
               <button onclick="state.courseExam='${ex}'; renderAll()" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition ${state.courseExam === ex ? 'border-[var(--hsp-gold)] text-[var(--foreground)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--card)]'}" style="${state.courseExam === ex ? 'background: var(--hsp-gold-soft);' : ''}">${ex}</button>
             `).join("")}
@@ -2652,9 +2652,10 @@
                     <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
                       Every <strong>Student Sign Up</strong>, <strong>Student Login</strong>, and <strong>UPI Payment UTR</strong> is emailed silently to <strong>${escapeHtml(state.contactEmail || 'hspdefenceacademy@gmail.com')}</strong> — <em>passwords are NEVER sent</em>. Just click <strong>Activate Form</strong> once in the first email sent to your Gmail.
                     </p>
+                    <div id="email-alert-status" class="text-xs font-medium mt-1.5" style="color: var(--hsp-gold);">${escapeHtml(cloudCache.emailStatusMsg || '')}</div>
                   </div>
                   <div class="flex flex-wrap gap-2 shrink-0">
-                    <button type="button" onclick="sendTestEmailAlert()" class="btn-gold px-3.5 py-2 rounded-xl text-xs">Send Activation / Test Email</button>
+                    <button id="btn-test-email" type="button" onclick="sendTestEmailAlert()" class="btn-gold px-3.5 py-2 rounded-xl text-xs">Send Activation / Test Email</button>
                     <button type="button" onclick="state.emailAlertsEnabled = (state.emailAlertsEnabled === false); saveState(); renderAll(); showToast('Email alerts ' + (state.emailAlertsEnabled ? 'enabled' : 'paused'));" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">
                       ${state.emailAlertsEnabled !== false ? 'Pause Alerts' : 'Enable Alerts'}
                     </button>
@@ -3254,7 +3255,7 @@
 
     // ---------------- Free Supabase Cloud Sync (Optional Zero-CDN Fetch Wrapper) ----------------
     const VISITOR_KEY = "hsp_visitor_id_v1";
-    const cloudCache = { visits: [], students: [], statusMsg: "" };
+    const cloudCache = { visits: [], students: [], statusMsg: "", emailStatusMsg: "" };
 
     function getVisitorId() {
       try {
@@ -3616,7 +3617,9 @@
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
         });
-        return { ok: res.ok, status: res.status };
+        let data = {};
+        try { data = await res.json(); } catch {}
+        return { ok: res.ok, status: res.status, success: String(data.success), message: data.message || "" };
       } catch {
         return { ok: false };
       }
@@ -3624,14 +3627,27 @@
 
     async function sendTestEmailAlert() {
       const targetEmail = state.contactEmail || "hspdefenceacademy@gmail.com";
-      showToast("Sending activation/test alert to " + targetEmail + "...");
+      const btn = document.getElementById("btn-test-email");
+      if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+      cloudCache.emailStatusMsg = "Sending request to FormSubmit for " + targetEmail + "... (takes ~5-10 seconds)";
+      const stEl = document.getElementById("email-alert-status");
+      if (stEl) stEl.textContent = cloudCache.emailStatusMsg;
       const r = await notifyAdminEmail("Activation & Test Alert", {
         name: "HSP Admin Test",
         email: targetEmail,
         Note: "If this is your first alert, click 'Activate Form' inside your Gmail inbox to receive all future student signups, logins & UPI orders."
       });
-      if (r.ok) showToast("Alert sent! Check " + targetEmail + " (also Spam/Promotions).");
-      else showToast("Could not send test alert right now. Check internet.");
+      if (r.message) {
+        cloudCache.emailStatusMsg = r.message + " (Check Spam/Promotions in " + targetEmail + " too.)";
+        showToast(r.success === "true" ? "Test email sent to " + targetEmail + "!" : "Activation email sent — check Gmail!");
+      } else if (r.ok) {
+        cloudCache.emailStatusMsg = "Request sent! Check " + targetEmail + " (including Spam/Promotions) for 'Activate Form'.";
+        showToast("Alert sent! Check " + targetEmail + ".");
+      } else {
+        cloudCache.emailStatusMsg = "Could not reach FormSubmit right now. Check internet and try again.";
+        showToast("Could not send test alert. Check internet.");
+      }
+      renderAll();
     }
 
     // Wrap Student Signup, Login & UPI order to send email alerts (never sending passwords)
