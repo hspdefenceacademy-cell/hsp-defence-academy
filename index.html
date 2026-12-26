@@ -649,12 +649,12 @@
       paymentRequests: [],
       localVisits: [],
       supabaseConfig: {
-        url: "",
-        anonKey: ""
+        url: "https://smjtdosswxcycflhihut.supabase.co",
+        anonKey: "sb_publishable_lzhJaI61IUpk9ctOLfB4Zg_Dk-_FMY9"
       },
       sbAccessToken: "",
       sbUserId: "",
-      emailAlertsEnabled: true,
+      emailAlertsEnabled: false,
       userName: "Cadet Arjun",
       userExam: "NDA / CDS",
       xp: 420,
@@ -688,6 +688,8 @@
         if (!Array.isArray(merged.paymentRequests)) merged.paymentRequests = [];
         if (!Array.isArray(merged.localVisits)) merged.localVisits = [];
         merged.supabaseConfig = { ...DEFAULT_STATE.supabaseConfig, ...(parsed.supabaseConfig || {}) };
+        if (!merged.supabaseConfig.url) merged.supabaseConfig.url = "https://smjtdosswxcycflhihut.supabase.co";
+        if (!merged.supabaseConfig.anonKey) merged.supabaseConfig.anonKey = "sb_publishable_lzhJaI61IUpk9ctOLfB4Zg_Dk-_FMY9";
         return merged;
       } catch {
         return { ...DEFAULT_STATE };
@@ -2475,7 +2477,7 @@
 
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             ${subTabs.map(([id, lbl]) => `
-              <button onclick="state.adminSub='${id}'; renderAll()" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${state.adminSub === id ? 'btn-gold' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'}">${lbl}</button>
+              <button onclick="state.adminSub='${id}'; renderAll(); if (isSupabaseReady() && state.sbAccessToken && ('${id}'==='analytics' || '${id}'==='payments')) refreshCloudDashboard();" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${state.adminSub === id ? 'btn-gold' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'}">${lbl}</button>
             `).join("")}
           </div>
 
@@ -3283,13 +3285,18 @@
 
     function sbHeaders(extra = {}) {
       const sc = state.supabaseConfig || {};
-      const bearer = state.sbAccessToken || sc.anonKey;
-      return {
-        "apikey": sc.anonKey.trim(),
-        "Authorization": "Bearer " + bearer.trim(),
+      const key = (sc.anonKey || "").trim();
+      const hdr = {
+        "apikey": key,
         "Content-Type": "application/json",
         ...extra
       };
+      if (state.sbAccessToken && state.sbAccessToken.trim()) {
+        hdr["Authorization"] = "Bearer " + state.sbAccessToken.trim();
+      } else if (key.startsWith("eyJ")) {
+        hdr["Authorization"] = "Bearer " + key;
+      }
+      return hdr;
     }
 
     async function sbFetch(path, opts = {}) {
@@ -3693,6 +3700,12 @@
       });
     };
 
+    if (!localStorage.getItem("hsp_supabase_live_v1")) {
+      state.emailAlertsEnabled = false;
+      state.supabaseConfig = { url: "https://smjtdosswxcycflhihut.supabase.co", anonKey: "sb_publishable_lzhJaI61IUpk9ctOLfB4Zg_Dk-_FMY9" };
+      saveState();
+      localStorage.setItem("hsp_supabase_live_v1", "1");
+    }
     if (!localStorage.getItem("hsp_catalog_cleanup_v2")) {
       localStorage.removeItem(CATALOG_KEY);
       localStorage.setItem("hsp_catalog_cleanup_v2", "1");
