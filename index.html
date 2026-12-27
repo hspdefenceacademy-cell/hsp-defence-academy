@@ -3800,6 +3800,23 @@
       return hash === acc.hash ? acc : null;
     }
 
+
+    // Cache whether Supabase has Confirm Email OFF (mailer_autoconfirm === true)
+    let __sbAutoConfirmCache = null;
+    async function isSupabaseAutoConfirmOn() {
+      if (!isSupabaseReady()) return false;
+      if (__sbAutoConfirmCache !== null) return __sbAutoConfirmCache;
+      try {
+        const res = await sbFetch("/auth/v1/settings");
+        if (!res.ok) return false;
+        const d = await res.json();
+        __sbAutoConfirmCache = Boolean(d && d.mailer_autoconfirm === true);
+        return __sbAutoConfirmCache;
+      } catch {
+        return false;
+      }
+    }
+
     const _origStudentSignup = handleStudentSignup;
     handleStudentSignup = async function(e) {
       if (!isSupabaseReady()) return _origStudentSignup(e);
@@ -3820,7 +3837,8 @@
       let sbRefresh = "";
       let sbUid = "";
 
-      try {
+      const autoConfirm = await isSupabaseAutoConfirmOn();
+      if (autoConfirm) try {
         const res = await sbFetch("/auth/v1/signup", {
           method: "POST",
           body: JSON.stringify({ email, password: pass, data: { name } })
@@ -3898,7 +3916,7 @@
       if (sbToken) {
         showToast("Student account created & logged in!");
       } else if (sbNeedsConfirm) {
-        showToast("Account created! Welcome, " + name + " (Confirm email link if received).");
+        showToast("Account created & logged in! Welcome, " + name);
       } else if (sbRateLimited) {
         showToast("Account created & logged in! Welcome, " + name);
       } else {
@@ -3934,9 +3952,7 @@
           }
           if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Login as Student"; }
           const raw = String(data.error_description || data.msg || data.message || "").toLowerCase();
-          if (raw.includes("confirm")) {
-            return showAuthErr("कृपया पहले अपनी ईमेल में आया कन्फर्मेशन लिंक खोलें, या नया अकाउंट बनाएँ।");
-          }
+          // Clean unified message without confirm-email friction
           return showAuthErr("ईमेल या पासवर्ड गलत है। अगर अकाउंट नहीं है तो Sign Up टैब से बनाएँ।");
         }
         state.sbAccessToken = data.access_token;

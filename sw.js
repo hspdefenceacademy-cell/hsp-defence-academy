@@ -1,4 +1,4 @@
-const CACHE_NAME = "hsp-defence-v30";
+const CACHE_NAME = "hsp-defence-v31";
 const CORE_ASSETS = [
   "./manifest.json",
   "./assets/hero.jpg",
