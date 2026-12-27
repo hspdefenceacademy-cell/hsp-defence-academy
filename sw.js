@@ -1,7 +1,5 @@
-const CACHE_NAME = "hsp-defence-v29";
+const CACHE_NAME = "hsp-defence-v30";
 const CORE_ASSETS = [
-  "./",
-  "./index.html",
   "./manifest.json",
   "./assets/hero.jpg",
   "./assets/training.jpg",
@@ -28,6 +26,29 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const reqUrl = new URL(event.request.url);
+  // Never intercept cross-origin API calls (Supabase / FormSubmit / YouTube)
+  if (reqUrl.origin !== self.location.origin) return;
+
+  const isHtml = event.request.mode === "navigate"
+    || reqUrl.pathname.endsWith("/")
+    || reqUrl.pathname.endsWith(".html");
+
+  if (isHtml) {
+    event.respondWith(
+      fetch(event.request, { cache: "no-store" })
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const network = fetch(event.request)

@@ -3772,13 +3772,20 @@
 
 
     // Auto-bridge auth actions to Supabase Auth with seamless instant-login fallback
-    async function saveLocalStudent(name, email, pass) {
+    async function saveLocalStudent(name, email, pass, forceUpdate = false) {
       const store = loadAuthStore();
       if (!Array.isArray(store.students)) store.students = [];
       const existing = store.students.find(s => s.email === email);
-      if (existing) return existing;
+      if (existing && !forceUpdate) return existing;
       const salt = randomSalt();
       const hash = await hashSecret(pass, salt);
+      if (existing) {
+        existing.name = name || existing.name;
+        existing.salt = salt;
+        existing.hash = hash;
+        saveAuthStore(store);
+        return existing;
+      }
       const rec = { name, email, salt, hash, joined: new Date().toLocaleDateString("en-IN") };
       store.students.push(rec);
       saveAuthStore(store);
@@ -3822,7 +3829,7 @@
         if (!res.ok) {
           const code = String(data.error_code || data.code || "").toLowerCase();
           const msg = String(data.msg || data.error_description || data.message || "").toLowerCase();
-          if (code.includes("user_already_exists") || msg.includes("already registered") || msg.includes("already exists")) {
+          if (res.status === 422 || code.includes("user_already_exists") || msg.includes("already registered") || msg.includes("already exists")) {
             // If user already has matching local account, log in directly; otherwise tell them to Login
             const localMatch = await verifyLocalStudent(email, pass);
             if (localMatch) {
@@ -3838,7 +3845,7 @@
             if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Create Free Student Account"; }
             return showAuthErr("यह ईमेल पहले से रजिस्टर्ड है — कृपया Student टैब से Login करें।");
           }
-          if (res.status === 429 || code.includes("rate_limit") || msg.includes("rate limit")) {
+          if (res.status === 429 || code.includes("rate_limit") || msg.includes("rate limit") || msg.includes("security purposes") || msg.includes("only request this after")) {
             sbRateLimited = true;
           } else if (res.status === 400 && (msg.includes("invalid") || msg.includes("weak") || msg.includes("password"))) {
             if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Create Free Student Account"; }
@@ -3938,7 +3945,7 @@
         state.sessionRole = "student";
         state.sessionEmail = email;
         state.userName = data.user?.user_metadata?.name || email.split("@")[0];
-        await saveLocalStudent(state.userName, email, pass);
+        await saveLocalStudent(state.userName, email, pass, true);
         if (!window.__sbTablesMissing) {
           sbFetch("/rest/v1/profiles", {
             method: "POST",
