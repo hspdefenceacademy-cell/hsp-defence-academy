@@ -1,4 +1,4 @@
-const CACHE_NAME = "hsp-defence-v28";
+const CACHE_NAME = "hsp-defence-v29";
 const CORE_ASSETS = [
   "./",
   "./index.html",

@@ -3771,7 +3771,28 @@
 
 
 
-    // Auto-bridge auth actions to Supabase Auth when configured (hardened)
+    // Auto-bridge auth actions to Supabase Auth with seamless instant-login fallback
+    async function saveLocalStudent(name, email, pass) {
+      const store = loadAuthStore();
+      if (!Array.isArray(store.students)) store.students = [];
+      const existing = store.students.find(s => s.email === email);
+      if (existing) return existing;
+      const salt = randomSalt();
+      const hash = await hashSecret(pass, salt);
+      const rec = { name, email, salt, hash, joined: new Date().toLocaleDateString("en-IN") };
+      store.students.push(rec);
+      saveAuthStore(store);
+      return rec;
+    }
+
+    async function verifyLocalStudent(email, pass) {
+      const store = loadAuthStore();
+      const acc = (store.students || []).find(s => s.email === email);
+      if (!acc) return null;
+      const hash = await hashSecret(pass, acc.salt);
+      return hash === acc.hash ? acc : null;
+    }
+
     const _origStudentSignup = handleStudentSignup;
     handleStudentSignup = async function(e) {
       if (!isSupabaseReady()) return _origStudentSignup(e);
@@ -3779,51 +3800,102 @@
       const name = document.getElementById("ss-name").value.trim();
       const email = document.getElementById("ss-email").value.trim().toLowerCase();
       const pass = document.getElementById("ss-pass").value;
-      if (!email.includes("@")) return showAuthErr("Please enter a valid email address (e.g. name@gmail.com).");
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (!name) return showAuthErr("कृपया अपना पूरा नाम लिखें।");
+      if (!email.includes("@")) return showAuthErr("कृपया सही ईमेल पता लिखें (जैसे name@gmail.com)।");
+      if (pass.length < 6) return showAuthErr("पासवर्ड कम से कम 6 अक्षरों का रखें।");
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Creating account..."; }
+
+      let sbOk = false;
+      let sbNeedsConfirm = false;
+      let sbRateLimited = false;
+      let sbToken = "";
+      let sbRefresh = "";
+      let sbUid = "";
+
       try {
         const res = await sbFetch("/auth/v1/signup", {
           method: "POST",
           body: JSON.stringify({ email, password: pass, data: { name } })
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          const msg = data.msg || data.error_description || data.message || "Signup failed.";
-          return showAuthErr(msg);
+          const code = String(data.error_code || data.code || "").toLowerCase();
+          const msg = String(data.msg || data.error_description || data.message || "").toLowerCase();
+          if (code.includes("user_already_exists") || msg.includes("already registered") || msg.includes("already exists")) {
+            // If user already has matching local account, log in directly; otherwise tell them to Login
+            const localMatch = await verifyLocalStudent(email, pass);
+            if (localMatch) {
+              state.sessionRole = "student";
+              state.sessionEmail = email;
+              state.userName = localMatch.name;
+              saveState();
+              closeModal();
+              renderAll();
+              showToast("Welcome back, " + localMatch.name + "!");
+              return;
+            }
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Create Free Student Account"; }
+            return showAuthErr("यह ईमेल पहले से रजिस्टर्ड है — कृपया Student टैब से Login करें।");
+          }
+          if (res.status === 429 || code.includes("rate_limit") || msg.includes("rate limit")) {
+            sbRateLimited = true;
+          } else if (res.status === 400 && (msg.includes("invalid") || msg.includes("weak") || msg.includes("password"))) {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Create Free Student Account"; }
+            return showAuthErr(data.msg || data.error_description || "कृपया सही ईमेल और मजबूत पासवर्ड (6+ अक्षर) डालें।");
+          } else {
+            sbRateLimited = true; // network / SMTP / project issue -> do not block student signup!
+          }
+        } else {
+          sbOk = true;
+          if (data.access_token) {
+            sbToken = data.access_token;
+            sbRefresh = data.refresh_token || "";
+            sbUid = data.user?.id || "";
+          } else {
+            sbNeedsConfirm = true;
+          }
         }
-        if (data.access_token) {
-          state.sbAccessToken = data.access_token;
-          state.sbUserId = data.user?.id || "";
-        if (data.refresh_token) state.sbRefreshToken = data.refresh_token;
-          await sbFetch("/rest/v1/profiles", {
+      } catch {
+        sbRateLimited = true;
+      }
+
+      // Always save a salted SHA-256 local copy so signup & re-login NEVER break even if Confirm Email is ON or SMTP hits rate limit
+      await saveLocalStudent(name, email, pass);
+
+      if (sbToken) {
+        state.sbAccessToken = sbToken;
+        state.sbUserId = sbUid;
+        if (sbRefresh) state.sbRefreshToken = sbRefresh;
+        if (!window.__sbTablesMissing) {
+          sbFetch("/rest/v1/profiles", {
             method: "POST",
             headers: { "Prefer": "resolution=merge-duplicates" },
             body: JSON.stringify({
-              id: state.sbUserId,
+              id: sbUid,
               name,
               email,
               target_exam: state.userExam || "NDA / CDS",
               last_seen: new Date().toISOString()
             })
-          }).catch(() => {});
-          state.sessionRole = "student";
-          state.sessionEmail = email;
-          state.userName = name;
-          saveState();
-          closeModal();
-          renderAll();
-          showToast("Cloud student account created & logged in!");
-        } else {
-          // Email confirmation is ON in Supabase — do not create a broken half-logged-in session
-          const errEl = document.getElementById("auth-err");
-          if (errEl) {
-            errEl.style.color = "var(--hsp-emerald)";
-            errEl.textContent = "Account created! Please check your email inbox (or Spam) and click the confirmation link, then log in.";
-            errEl.classList.remove("hidden");
-          }
-          showToast("Confirm your email to complete signup!");
+          }).then(r => { if (r && r.status === 404) window.__sbTablesMissing = true; }).catch(() => {});
         }
-      } catch {
-        showAuthErr("Could not reach Supabase Auth. Check your internet connection.");
+      }
+
+      state.sessionRole = "student";
+      state.sessionEmail = email;
+      state.userName = name;
+      saveState();
+      closeModal();
+      renderAll();
+      if (sbToken) {
+        showToast("Student account created & logged in!");
+      } else if (sbNeedsConfirm) {
+        showToast("Account created! Welcome, " + name + " (Confirm email link if received).");
+      } else if (sbRateLimited) {
+        showToast("Account created & logged in! Welcome, " + name);
+      } else {
+        showToast("Account created & logged in! Welcome, " + name);
       }
     };
 
@@ -3833,25 +3905,32 @@
       e.preventDefault();
       const email = document.getElementById("sl-email").value.trim().toLowerCase();
       const pass = document.getElementById("sl-pass").value;
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Logging in..."; }
       try {
         const res = await sbFetch("/auth/v1/token?grant_type=password", {
           method: "POST",
           body: JSON.stringify({ email, password: pass })
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          const raw = (data.error_description || data.msg || data.message || "").toLowerCase();
-          if (raw.includes("confirm")) {
-            return showAuthErr("Please confirm your email first (check Inbox/Spam).");
-          }
-          // Try local fallback if student had registered locally earlier
-          const store = loadAuthStore();
-          const localAcc = (store.students || []).find(s => s.email === email);
+          const localAcc = await verifyLocalStudent(email, pass);
           if (localAcc) {
-            const h = await hashSecret(pass, localAcc.salt);
-            if (h === localAcc.hash) return _origStudentLogin(e);
+            state.sessionRole = "student";
+            state.sessionEmail = localAcc.email;
+            state.userName = localAcc.name;
+            saveState();
+            closeModal();
+            renderAll();
+            showToast("Welcome back, " + localAcc.name + "!");
+            return;
           }
-          return showAuthErr(data.error_description || data.msg || "Invalid email or password.");
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Login as Student"; }
+          const raw = String(data.error_description || data.msg || data.message || "").toLowerCase();
+          if (raw.includes("confirm")) {
+            return showAuthErr("कृपया पहले अपनी ईमेल में आया कन्फर्मेशन लिंक खोलें, या नया अकाउंट बनाएँ।");
+          }
+          return showAuthErr("ईमेल या पासवर्ड गलत है। अगर अकाउंट नहीं है तो Sign Up टैब से बनाएँ।");
         }
         state.sbAccessToken = data.access_token;
         state.sbUserId = data.user?.id || "";
@@ -3859,24 +3938,38 @@
         state.sessionRole = "student";
         state.sessionEmail = email;
         state.userName = data.user?.user_metadata?.name || email.split("@")[0];
-        // Ensure student profile exists in public.profiles even if signup required email confirm
-        sbFetch("/rest/v1/profiles", {
-          method: "POST",
-          headers: { "Prefer": "resolution=merge-duplicates" },
-          body: JSON.stringify({
-            id: state.sbUserId,
-            name: state.userName,
-            email,
-            target_exam: state.userExam || "NDA / CDS",
-            last_seen: new Date().toISOString()
-          })
-        }).catch(() => {});
+        await saveLocalStudent(state.userName, email, pass);
+        if (!window.__sbTablesMissing) {
+          sbFetch("/rest/v1/profiles", {
+            method: "POST",
+            headers: { "Prefer": "resolution=merge-duplicates" },
+            body: JSON.stringify({
+              id: state.sbUserId,
+              name: state.userName,
+              email,
+              target_exam: state.userExam || "NDA / CDS",
+              last_seen: new Date().toISOString()
+            })
+          }).then(r => { if (r && r.status === 404) window.__sbTablesMissing = true; }).catch(() => {});
+        }
         saveState();
         closeModal();
         renderAll();
         showToast("Logged in! Welcome, " + state.userName);
       } catch {
-        showAuthErr("Could not reach Supabase Auth. Check your internet connection.");
+        const localAcc = await verifyLocalStudent(email, pass);
+        if (localAcc) {
+          state.sessionRole = "student";
+          state.sessionEmail = localAcc.email;
+          state.userName = localAcc.name;
+          saveState();
+          closeModal();
+          renderAll();
+          showToast("Welcome back, " + localAcc.name + "!");
+          return;
+        }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Login as Student"; }
+        showAuthErr("इंटरनेट कनेक्शन चेक करें या दोबारा कोशिश करें।");
       }
     };
 
